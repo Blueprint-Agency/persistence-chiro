@@ -171,6 +171,15 @@ logic holds for the title tag, the H1, and any H3 a page uses:
   guess a title/author/year); `<References>` renders it automatically. This was the single
   biggest gap the mychiro.com.my audit found: their post named a reviewer and cited seven
   peer-reviewed sources, this site's blog cited none.
+- [ ] **Citations stay in References; the copy never narrates research.** User instruction,
+  2026-12-01 (see AGENTS.md "No research narration"). No research or evidence H2, no gap-table
+  row built on "actual research figures", and no inline "a review found / a trial of / a lab
+  study found / the evidence is" in the body, Key Takeaways or FAQ. Write the plain takeaway
+  ("many people who slouch have no back pain") and let `Post.citations` carry the source.
+  `content.test.ts` ("posts from December 2026 carry no research narration") fails the build
+  otherwise. The older lessons below that quote numbers in the copy ("say the small number out
+  loud", "Honestly, only a little") predate this rule: for blog posts, the number goes in the
+  citation, and the copy states the plain point.
 - [ ] **`lastReviewed`.** Leave unset unless a named practitioner has genuinely read the
   post's clinical content. Setting it without a real review is exactly the fabricated-review
   problem `registrationsVerified` (`lib/clinic.ts`) and `Condition.lastReviewed` exist to
@@ -392,7 +401,9 @@ It reads the rendered page, every language edition, and checks:
 2. Key Takeaways and FAQ are present, and the FAQ answers real People Also Ask questions
    where Step 5 found any.
 3. Every factual claim is in `citations` or is a clinic fact from `lib/clinic.ts`. Every
-   efficacy line is hedged; nothing promises an outcome.
+   efficacy line is hedged; nothing promises an outcome. The copy never narrates research
+   ("a study found", "in a trial of", trial counts, "the evidence is"): flag any such line,
+   including in the takeaways and FAQ, and give the plain rewrite.
 4. No "treat" family in rendered copy outside the two carve-outs, and no dashes as
    punctuation. The guards catch most of this; the reviewer reads for what they miss.
 5. It covers every gap row the 8b table marked ✅ for "Us", and no competitor is named.

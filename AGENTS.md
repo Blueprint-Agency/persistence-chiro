@@ -196,6 +196,15 @@ each letter:
 - **T — Trust your gut.** Re-read once more after the first four checks. If it still
   reads as AI-written but doesn't fit a category above, fix it anyway.
 
+**No research narration in blog copy.** User instruction, 2026-12-01: readers don't care
+about studies. A blog post is plain, practical advice. Don't give it a "what the research
+says" section, and don't narrate studies inline ("a review of 41 reviews found…", "in a
+small trial of athletes…", "a lab study found…", trial counts, "the evidence is low
+quality"). Say the takeaway plainly instead ("many people who slouch have no back pain").
+The sources still go in `Post.citations`, which renders as the References list at the
+bottom. `content.test.ts` fails the build on study wording in the body, takeaways or FAQs
+of any post published from 2026-12-01.
+
 Since the audience is Malaysian, light local flavor (Malaysian English cadence, the
 occasional lah/word choice) is welcome but should stay subtle — around 10% of the piece,
 not a costume. Never let it collide with the "no treat/treatment" rule above.

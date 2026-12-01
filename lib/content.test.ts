@@ -252,6 +252,43 @@ test('new blog posts carry no promissory claims or stray dashes', async () => {
 })
 
 /**
+ * No research narration in blog copy (user instruction, 2026-12-01: "users don't care about
+ * research"). Posts are plain, practical advice: no "what the research says" section and no
+ * inline "a review of 41 reviews found…", "in a small trial of athletes…", "a lab study
+ * found…". State the takeaway plainly instead. Sources still belong in `Post.citations`,
+ * which renders as the References list and is deliberately NOT checked here.
+ *
+ * Applies to posts published on or after 2026-12-01, the date the rule was set, so older
+ * posts are not retrofitted by a build failure. It reads the MDX body plus every
+ * `keyTakeaways` and `faqs` question and answer, because those render on the page too.
+ */
+const RESEARCH_NARRATION =
+  /\b(stud(y|ies)|trials?|randomi[sz]ed|meta-analys[ie]s|systematic reviews?|scoping reviews?|reviews? of \d+|researchers?|research (shows|suggests|says|found)|evidence)\b/i
+const RESEARCH_RULE_FROM = '2026-12-01'
+
+test('posts from December 2026 carry no research narration', async () => {
+  const { readFileSync } = await import('node:fs')
+  const hits: string[] = []
+  for (const p of publishedPosts()) {
+    if (p.datePublished < RESEARCH_RULE_FROM) continue
+    const body = readFileSync(new URL(`../content/blog/${p.slug}.mdx`, import.meta.url), 'utf8')
+    const strings: [string, string][] = [['body', body]]
+    for (const qa of [...(p.keyTakeaways ?? []), ...(p.faqs ?? [])]) {
+      strings.push(['q&a', `${qa.q} ${qa.a}`])
+    }
+    for (const [where, text] of strings) {
+      const m = text.match(RESEARCH_NARRATION)
+      if (m) hits.push(`blog/${p.slug} (${where}): "${m[0]}"`)
+    }
+  }
+  assert.deepEqual(
+    hits,
+    [],
+    `research narration in post copy; rewrite as a plain statement and keep the source in citations:\n  ${hits.join('\n  ')}`,
+  )
+})
+
+/**
  * `faqs[].links` names a phrase to wrap in a link. The renderer skips a phrase it cannot
  * find rather than throwing, so the page still builds and the visitor still reads the
  * paragraph — which means nothing at runtime would ever tell anyone the link had vanished.
