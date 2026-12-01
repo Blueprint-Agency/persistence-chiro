@@ -571,3 +571,11 @@ activated glue", "hands on work", "at follow up". The fresh review caught them a
 compound modifier before a noun keeps its hyphen (short-term relief, long-term steroid
 medicine, hands-on work); only a dash used as punctuation is banned. Grep the draft for
 `short term|long term|hands on|follow up` before running the gates.
+
+**Kill the old review server before Step 10 (learned 2026-12-01, `yoga-for-stress`).**
+A `next start` left running from the previous post kept serving the build from before the new
+route existed, so the reviewer saw the not-found fallback: the homepage's title, a homepage
+canonical and `noindex`. It read as a metadata bug and cost a debugging round. Before starting
+the review server, run `lsof -ti tcp:<port> | xargs kill` (one port per call; macOS `lsof`
+rejects two `tcp:` arguments), then confirm the new page's `<title>` with curl before handing
+the URL to the reviewer.

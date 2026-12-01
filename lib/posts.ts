@@ -74,6 +74,94 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    // Schedule pc074, built via the persistence-content-builder skill (2026-12-01). Targets
+    // "yoga for stress management" (880/mo in Ubersuggest MY on 2026-12-01, up from 720 on the
+    // schedule; "release stress yoga" 880, "stress yoga" 260). Slug kept as scheduled. The
+    // Malaysian SERP is an AI Overview, a PMC review, a YouTube class and overseas explainers
+    // (Healthline, Stanford, a US digital physio); every routine on page one is floor only and
+    // none has a weekly plan. Angle: a desk routine done in an office chair, a 10 minute evening
+    // routine, one counted breath, a weekly plan, which class type suits stress, and when stress
+    // needs more than yoga with Malaysian support lines (Talian HEAL 15555, 8am to midnight daily,
+    // and Befrienders KL 03-7627 2929, 24 hours; both checked 2026-12-01 via The Star, Malay Mail
+    // and findahelpline.com). No research H2, per the user (see pc059). No mental health outcome
+    // promises. Eight new figures (yoga-stress-*.webp), one character in the house style, made
+    // with Higgsfield Nano Banana 2 on 2026-12-01: a master (breathing) generated with
+    // chair-yoga-side-stretch as the style reference, then every pose with the master as the
+    // character reference. Squeeze, twist and legs up the wall each took a second try (arrows
+    // pointing out, no twist, legs on two walls). AI art, so no alt carries the Cheras modifier. Hero is a real class
+    // photo, so its alt keeps the Cheras modifier. No lastReviewed yet.
+    slug: 'yoga-for-stress',
+    title: 'Yoga for Stress Management: A Calmer Body After a Long Week',
+    description:
+      'Yoga for stress management you can fit into a busy week: a 5-minute desk routine, a 10-minute evening wind-down, one breathing exercise and when to get help.',
+    datePublished: '2026-12-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'yoga-classes',
+    heroImage: {
+      src: '/img/yoga-class-seated-stretch.webp',
+      alt: 'A row of students seated on mats reaching forward over their outstretched legs during a yoga class at Persistence Chiropractic Care in Cheras, Kuala Lumpur',
+    },
+    keyTakeaways: [
+      {
+        q: 'Can yoga help with stress?',
+        a: 'It may. Slow movement and slow breathing can help tight shoulders and a racing mind settle, and many people feel calmer after even one short session. Yoga does not change what is causing the stress, so it works best as one part of how you look after yourself.',
+      },
+      {
+        q: 'What are the best yoga poses for stress?',
+        a: 'Gentle ones you can breathe slowly in: a shoulder squeeze and drop, a seated side stretch and twist, cat-cow, child’s pose and legs up the wall. A long, slow breath out matters as much as the pose itself.',
+      },
+      {
+        q: 'How often should you do yoga for stress?',
+        a: 'A little and often. Five minutes on workdays, ten minutes on three or four evenings, and a gentle class once a week is a realistic plan. If that is too much, start with two or three minutes of slow breathing a day.',
+      },
+      {
+        q: 'Can you do yoga for stress at your desk?',
+        a: 'Yes. A 5-minute routine in your office chair, with slow breathing, a shoulder squeeze, a side stretch and a gentle twist, needs no mat and no change of clothes.',
+      },
+      {
+        q: 'When is stress more than yoga can handle?',
+        a: 'When sleep has been poor for weeks, you are having panic attacks, you feel low most days for two weeks or more, or you have thoughts of harming yourself. Talk to a doctor, call Talian HEAL 15555 or Befrienders KL on 03-7627 2929, or call 999 in an emergency.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which type of yoga is best for stress?',
+        a: 'Slower, gentler styles usually suit stress best: restorative, yin, hatha or chair yoga, where there is time to breathe and rest. Fast or hot classes can feel good as a release for some people, but they can also feel like one more thing to push through.',
+      },
+      {
+        q: 'How long does it take for yoga to help with stress?',
+        a: 'Many people feel a little calmer during or straight after a short session, especially when it includes slow breathing. Feeling less wound up day to day tends to take a few weeks of regular practice, and it varies from person to person.',
+      },
+      {
+        q: 'Can yoga help with anxiety?',
+        a: 'Yoga and slow breathing may help some people feel calmer and more in control of their body when they are anxious. If anxiety is affecting your sleep, work or relationships, speak to a doctor, who can talk you through the options. Yoga can sit alongside that, if it helps.',
+      },
+      {
+        q: 'Is it better to do yoga for stress in the morning or at night?',
+        a: 'Whichever you will actually keep doing. A short morning or desk routine can help you start the day less tense, while a slow evening routine may help you wind down before bed. Many people find a few minutes at both ends of the day works well.',
+      },
+      {
+        q: 'Can I do yoga for stress if I am not flexible?',
+        a: 'Yes. Yoga for stress is about slowing down and breathing, not touching your toes. Use a chair, cushions or a wall for support, bend your knees whenever you need to, and only go as far as feels comfortable.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'A systematic review of 28 randomised trials in healthy adults found that 21 reported a single session of yoga, meditation or breathing exercises reduced acute stress reactivity, measured physically or psychologically.',
+        source: 'Mandlik, Siopis, Nguyen, Ding & Edwards (2023), Stress and Health',
+        url: 'https://doi.org/10.1002/smi.3324',
+      },
+      {
+        claim:
+          'A systematic review of slow breathing techniques (fewer than 10 breaths a minute) in healthy people linked them with changes in heart rate variability and with greater comfort and relaxation and less anxiety and arousal.',
+        source: 'Zaccaro et al. (2018), Frontiers in Human Neuroscience',
+        url: 'https://doi.org/10.3389/fnhum.2018.00353',
+      },
+    ],
+    draft: false,
+  },
+  {
     // Schedule pc059, built via the persistence-content-builder skill (2026-12-01). Targets
     // "kinesiology tape" (4,400/mo, Ubersuggest MY; "kinesio taping" and "kt tape" 4,400 each).
     // The Malaysian SERP is shops at #2 to #4 (Shopee, a pharmacy, a running store) under an AI
