@@ -1,10 +1,12 @@
 import type { MDXComponents } from 'mdx/types'
 
 import { DiscComparison } from '@/components/DiscComparison'
+import { EditorialIndex, TapTiles } from '@/components/EditorialIndex'
 import { FaqList } from '@/components/FaqList'
 import { GonsteadStepList } from '@/components/GonsteadStepList'
 import { InlineQualifier } from '@/components/InlineQualifier'
 import { KeyTakeawayList } from '@/components/KeyTakeawayList'
+import { KneePainMap } from '@/components/KneePainMap'
 import { PostFigure } from '@/components/PostFigure'
 import { PostFigurePair } from '@/components/PostFigurePair'
 
@@ -47,9 +49,12 @@ export function useMDXComponents(): MDXComponents {
       <td className="border-b border-line px-4 py-3 align-top text-ink-muted">{children}</td>
     ),
     DiscComparison,
+    EditorialIndex,
+    TapTiles,
     GonsteadStepList,
     InlineQualifier,
     KeyTakeawayList,
+    KneePainMap,
     FaqList,
     PostFigure,
     PostFigurePair,

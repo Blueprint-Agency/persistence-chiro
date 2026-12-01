@@ -74,6 +74,96 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    // Schedule pc062, built via the persistence-content-builder skill (2026-12-01). Targets
+    // "knee pain and exercises" (480/mo, Ubersuggest MY), plus "physical therapy exercises for
+    // knee pain" (260), "knee pain when squat" (170) and "knee pain on inside of knee" (170). The
+    // Malaysian SERP is an AI Overview, a video, People Also Ask, Arthritis UK, Healthline and NHS
+    // Inform; no Malaysian page. Every ranking page gives one generic list; this one matches
+    // exercises to where the knee hurts (table), adds red flags first, a squatting section with
+    // Malaysian daily life (LRT/MRT stairs, squat toilets, floor sitting), a 0 to 10 pain guide
+    // and a weekly plan. Exercise spoke for the knee pain page (pc064, not built yet): linksTo is
+    // physiotherapy until pc064 ships, then switch it and add a link. Seven new illustrations
+    // (knee-ex-*.webp), one character, Higgsfield Nano Banana 2 from a single master (the hero)
+    // styled on chair-yoga-side-stretch, 2026-12-01. AI art, so no alt carries the Cheras
+    // modifier. No research narration, per AGENTS.md. No lastReviewed yet.
+    slug: 'knee-pain-exercises',
+    title: 'Knee Pain Exercises: What to Do for Where It Hurts',
+    description:
+      'Knee pain exercises matched to where it hurts: gentle starters, strength builders, squatting without pain, how much pain is OK and when to get it checked.',
+    datePublished: '2026-12-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'physiotherapy',
+    heroImage: {
+      src: '/img/knee-ex-hero.webp',
+      alt: 'Illustration of a woman sitting on a wooden chair holding her knee, with a soft golden glow over the front of the knee where it aches',
+    },
+    keyTakeaways: [
+      {
+        q: 'Are exercises good for knee pain?',
+        a: 'For most everyday knee pain, yes. Keeping the knee moving and strengthening the muscles around it tends to ease pain and make stairs and walking easier, once the red flags have been checked.',
+      },
+      {
+        q: 'What are the best exercises for knee pain?',
+        a: 'Start with gentle ones such as quad sets, straight leg raises and sit-to-stands, then build up to step-ups, clamshells for the hip and calf raises. Which to favour depends on where your knee hurts.',
+      },
+      {
+        q: 'How much pain is OK when exercising a sore knee?',
+        a: 'Up to about 5 out of 10 during exercise is acceptable, as long as your knee is no worse the next morning. If it goes higher, do fewer repetitions, slow down or use a smaller range.',
+      },
+      {
+        q: 'How often should you do knee pain exercises?',
+        a: 'Gentle starters every day, strength exercises three days a week with a rest day between, and walking most days. Give it about six weeks before judging how much it has helped.',
+      },
+      {
+        q: 'When should knee pain be checked before exercising?',
+        a: 'Go to the emergency department if the knee is hot, red and swollen with a fever, or you cannot bear weight or the knee looks out of shape after an injury. Get it checked first if it swelled quickly after a twist or locks or gives way. See a doctor the same day if the calf is swollen, warm or tender, and go to the emergency department if you are also short of breath or have chest pain.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What exercises should I avoid with knee pain?',
+        a: 'Avoid whatever pushes your pain past about 5 out of 10 or leaves the knee worse the next day. For many people that means deep squats, kneeling, jumping and lots of stairs at first. Most of these can come back gradually as the knee gets stronger.',
+      },
+      {
+        q: 'Is walking good for knee pain?',
+        a: 'Usually, yes. Walking on flat ground keeps the knee moving and helps the muscles around it. Start with 10 to 15 minutes, wear supportive shoes, and build up slowly. Leave steep hills and long stair climbs until the knee feels stronger.',
+      },
+      {
+        q: 'Is it OK to squat with knee pain?',
+        a: 'Often it is, within limits. Squat to a chair, go only as deep as is comfortable and keep your knees in line with your toes. Build the depth over a few weeks rather than avoiding squats altogether.',
+      },
+      {
+        q: 'Should I use heat or ice on knee pain?',
+        a: 'Ice wrapped in a cloth for 10 to 15 minutes may help a knee that is newly swollen or sore after activity. Heat may suit a long-standing, stiff knee, especially before exercise. Use whichever feels better, and never put either straight on the skin.',
+      },
+      {
+        q: 'Can I do knee exercises if I have arthritis?',
+        a: 'Yes, and exercise is one of the main ways to look after an arthritic knee. Start with the gentle exercises, expect a little more aching for the first week or two, and build up slowly. If a joint is hot and swollen, let it settle and get advice first.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'People with osteoarthritis should be offered therapeutic exercise tailored to their needs, such as local muscle strengthening and general aerobic fitness, and advised that joint pain may increase when they start.',
+        source: 'National Institute for Health and Care Excellence (NICE), guideline NG226, Osteoarthritis in over 16s: diagnosis and management (2022)',
+        url: 'https://www.nice.org.uk/guidance/ng226/chapter/Recommendations',
+      },
+      {
+        claim:
+          'Exercise is recommended for patellofemoral (kneecap) pain, and combining hip and knee exercises is recommended in preference to knee exercises alone.',
+        source: 'Crossley et al. (2016), 2016 Patellofemoral pain consensus statement, part 2, British Journal of Sports Medicine',
+        url: 'https://doi.org/10.1136/bjsports-2016-096268',
+      },
+      {
+        claim:
+          'During exercise for a knee problem, pain of 0 to 5 out of 10 is acceptable; exercise should not make knee pain worse overall, and pain should be no worse the morning after.',
+        source: 'NHS inform (Scotland), "Exercises for knee muscle and joint problems"',
+        url: 'https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/exercises-for-knee-problems/',
+      },
+    ],
+    draft: false,
+  },
+  {
     // Schedule pc060, built via the persistence-content-builder skill (2026-12-01). Targets the
     // "what is chiropractic" cluster in Ubersuggest MY on 2026-12-01: "define chiropractic" 260/mo
     // (the schedule said 480), "what is chiropractic" 170, "what is chiropractic therapy" 170,
