@@ -74,6 +74,95 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    // Schedule pc060, built via the persistence-content-builder skill (2026-12-01). Targets the
+    // "what is chiropractic" cluster in Ubersuggest MY on 2026-12-01: "define chiropractic" 260/mo
+    // (the schedule said 480), "what is chiropractic" 170, "what is chiropractic therapy" 170,
+    // "what does a chiropractor do" 70. The Malaysian SERP is an AI Overview, Wikipedia and
+    // overseas authorities (NCCIH, Johns Hopkins, Ontario and UK associations, Better Health
+    // Victoria); no Malaysian page. Angle: a job table, the adjustment and the pop, a "seen for /
+    // not for" table, normal soreness vs see-a-doctor signs, and Malaysia's T&CM registration.
+    // Kept clear of /blog/chiropractor-vs-doctor (registration detail) and /what-to-expect (the
+    // first-visit timeline) by linking both instead of repeating them; back cracking stays one
+    // paragraph because pc058 owns it. All images are real clinic photos. No research narration,
+    // per AGENTS.md. No lastReviewed yet.
+    slug: 'what-is-chiropractic',
+    title: 'What Is Chiropractic? What a Chiropractor Actually Does',
+    description:
+      'Chiropractic, defined simply: what chiropractors assess and adjust, what an adjustment is, what it is and isn’t for, and how it’s regulated in Malaysia.',
+    datePublished: '2026-12-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'chiropractic-care',
+    heroImage: {
+      src: '/img/hero-adjustment.webp',
+      alt: 'Gonstead chiropractic adjustment at Persistence Chiropractic Care, Cheras Kuala Lumpur',
+    },
+    keyTakeaways: [
+      {
+        q: 'What is chiropractic?',
+        a: 'Chiropractic is a hands-on health profession that looks after problems with the spine, joints and the muscles and nerves around them. Chiropractors adjust joints that are not moving well, by hand, without medicine or surgery.',
+      },
+      {
+        q: 'What does a chiropractor do?',
+        a: 'A chiropractor takes your history, examines how your spine and joints move, adjusts the ones that need it, and gives you exercises and advice. They refer you on when a doctor or another professional is a better fit.',
+      },
+      {
+        q: 'What is a chiropractic adjustment?',
+        a: 'A quick, controlled push by hand to one joint that is not moving freely, to help it move better. The popping sound is gas released inside the joint, not bones going back into place.',
+      },
+      {
+        q: 'What do people see a chiropractor for?',
+        a: 'Mostly back pain, neck pain, joint stiffness and headaches that start in the neck. Chiropractic is not for infections, fractures, chest pain or replacing medical care.',
+      },
+      {
+        q: 'How is chiropractic regulated in Malaysia?',
+        a: 'Chiropractic is a recognised practice area under the Traditional and Complementary Medicine Act, and chiropractors register with the T&CM Council under the Ministry of Health.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is chiropractic the same as physiotherapy?',
+        a: 'No, though they overlap. Chiropractic focuses on how joints, especially in the spine, are moving and uses adjustments by hand. Physiotherapy leans more on exercise, strength and movement retraining. Many people do well with both, and our clinic offers each.',
+      },
+      {
+        q: 'Do chiropractors only work on the back?',
+        a: 'No. The spine is the main focus, but chiropractors also assess and adjust the neck, shoulders, hips, knees, ankles and other joints, and look at how one area affects another.',
+      },
+      {
+        q: 'Does a chiropractic adjustment hurt?',
+        a: 'Usually not. Most people feel pressure and a quick movement, sometimes with a pop. Some feel mild soreness for a day or two afterwards, a bit like after exercise. Tell your chiropractor if anything feels wrong during or after a visit.',
+      },
+      {
+        q: 'Do I need a referral to see a chiropractor in Malaysia?',
+        a: 'No. You can book directly. If you have seen a doctor or had scans for the same problem, bring the reports along, as they help with the assessment.',
+      },
+      {
+        q: 'How many chiropractic sessions will I need?',
+        a: 'It depends on the problem, how long you have had it and how your body responds. Many people come more often at the start and then space visits out. Your chiropractor should explain a plan after the first assessment and review it as you go.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Chiropractic is a licensed health care profession whose care typically involves manual therapy, often including spinal manipulation, usually delivered by hand as a quick and gentle thrust with the purpose of improving joint motion and function.',
+        source: 'National Center for Complementary and Integrative Health (NCCIH), "Chiropractic: In Depth"',
+        url: 'https://www.nccih.nih.gov/health/chiropractic-in-depth',
+      },
+      {
+        claim:
+          'Some people experience mild soreness or discomfort after spinal manipulation, which usually resolves within 12 to 48 hours, and chiropractors refer patients to other health care providers when chiropractic care is not appropriate.',
+        source: 'Better Health Channel, Department of Health, Victoria, "Chiropractic care"',
+        url: 'https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/chiropractic',
+      },
+      {
+        claim:
+          'Under the Traditional and Complementary Medicine (Recognized Practice Areas) Order 2017, chiropractic is a recognised practice area, and practitioners must apply to the T&CM Council for registration.',
+        source: 'Thoo & Partners, "Registration of Traditional and Complementary Medicine Practitioners"',
+        url: 'https://www.thoopartners.com/registration-of-traditional-and-complementary-medicine-practitioners/',
+      },
+    ],
+    draft: false,
+  },
+  {
     // Schedule pc063, built via the persistence-content-builder skill (2026-12-01). Targets
     // "posture corrector" (590/mo, a shopping SERP) and "posture corrector exercises" (140). The
     // Malaysian SERP for "do posture correctors work" is an AI Overview, a Facebook group, a Reddit

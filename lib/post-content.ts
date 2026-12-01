@@ -31,6 +31,7 @@ import LowerBackPainExercises from '@/content/blog/lower-back-pain-exercises.mdx
 import KinesiologyTape from '@/content/blog/kinesiology-tape.mdx'
 import YogaForStress from '@/content/blog/yoga-for-stress.mdx'
 import DoPostureCorrectorsWork from '@/content/blog/do-posture-correctors-work.mdx'
+import WhatIsChiropractic from '@/content/blog/what-is-chiropractic.mdx'
 import ChiropractorVsDoctor from '@/content/blog/chiropractor-vs-doctor.mdx'
 import MigraineVsClusterHeadache from '@/content/blog/migraine-vs-cluster-headache.mdx'
 import ChiropracticVsMassage from '@/content/blog/chiropractic-vs-massage.mdx'
@@ -73,6 +74,7 @@ export const postBodies: Record<string, ComponentType> = {
   'kinesiology-tape': KinesiologyTape,
   'yoga-for-stress': YogaForStress,
   'do-posture-correctors-work': DoPostureCorrectorsWork,
+  'what-is-chiropractic': WhatIsChiropractic,
   'chiropractor-vs-doctor': ChiropractorVsDoctor,
   'migraine-vs-cluster-headache': MigraineVsClusterHeadache,
   'chiropractic-vs-massage': ChiropracticVsMassage,
