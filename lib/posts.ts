@@ -287,7 +287,7 @@ export const posts: Post[] = [
       },
       {
         q: 'Does kinesiology tape work?',
-        a: 'It can give small, short-term pain relief compared with doing nothing. In randomised trials it has done no better than sham taping or other usual care, so it works best as a support to exercise rather than on its own.',
+        a: 'It may take the edge off pain for a while, but it does about as well as a strip of tape stuck on without any stretch, and it does not deal with the cause. It works best as a support to exercise rather than on its own.',
       },
       {
         q: 'Can you sleep with kinesiology tape on?',
