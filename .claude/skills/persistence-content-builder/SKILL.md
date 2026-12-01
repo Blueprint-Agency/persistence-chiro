@@ -610,3 +610,41 @@ about the arrow's centre. Keep the box clear of the face, or the chin edge gets 
 the drawn pose is a valid variant of the exercise (the doorway stretch with elbows slightly
 higher), changing the instructions and alt to match is fine; when it shows the wrong movement,
 fix the picture.
+
+**A wide table with sentences in the cells fails on a phone; use cards or a diagram (learned 2026-12-01, `knee-pain-exercises`).**
+The "where it hurts" table (four columns, a sentence in every cell) squeezed into tall, narrow
+columns on mobile, and the user called it unreadable and not scannable. It became
+`components/KneePainMap.tsx`: an SVG map with numbered spots that link to one card per area.
+Each card has labelled rows and "Start with" chips linking to exercise anchors (a
+`<span id="ex-..." className="block scroll-mt-28" />` before each exercise in the MDX). It is
+a server component with plain anchor links, so it has no JS and every word is in the HTML. Keep
+tables for short comparisons (a few words per cell, at most three columns). Flag anything
+denser at outline stage. Then the user rejected the first version's look as well: bordered
+rounded cards, outlined pill chips and tracked uppercase labels read as a stock AI pattern. The
+shipped version is an editorial index instead. Each row has a large soft-slate numeral matching the
+map, a `border-t border-line` hairline between rows (the site's own segment separator), sentence-case
+labels in a two-column `dl` on wider screens, plain arrow links for the exercises, and a
+`target:bg-brand-aqua` wash on the row a map spot jumps to. Reach for that before any boxed card. The
+user then found plain arrow links too subtle to read as buttons. Links that lead somewhere
+are now white tap tiles on the cream row: the exercise's own illustration as a 48px thumbnail
+(per-image `transformOrigin` and zoom so the figure fills it), the name, a "See how" line and a
+chevron. They use tonal depth, not borders or pills. Two gotchas from the build:
+- An SVG with `role="img"` hides its child links from screen readers, so use `role="group"`.
+- The global link underline reaches SVG `<text>` inside `<a>`; set `textDecoration: 'none'`.
+
+Check the result at phone width with headless Chrome. Use `--window-size=520,<height>`,
+because headless clips layouts narrower than about 500px.
+
+**Use `<EditorialIndex>` and `<TapTiles>` for lists of options and routines (learned 2026-12-01, all five December 1 posts).**
+After the knee post, the user asked for its look on every new post. `components/EditorialIndex.tsx`
+holds it as two MDX components:
+- `<EditorialIndex items={[{ title, subtitle?, rows?: [{label, value}], points?, tiles?, marker?, id? }]} />`
+  makes numbered rows on hairlines. Use it for types, options, areas, Q&A lists and a numbered
+  process. It replaces any table whose cells hold sentences.
+- `<TapTiles items={[{ href, label, note?, img?, focus?: [x, y, zoom] }]} />` makes thumbnail tap
+  targets. Put one at the top of every exercise routine, linking to
+  `<span id="..." className="block scroll-mt-28" />` anchors before each step.
+
+Keep a real table only for short comparisons, such as a weekly plan or a pain scale. Data passed as
+MDX props sits inside the content guards. Data hardcoded in a component (KneePainMap's areas) does
+not, so grep it by hand.
