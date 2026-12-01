@@ -74,6 +74,96 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    // Schedule pc063, built via the persistence-content-builder skill (2026-12-01). Targets
+    // "posture corrector" (590/mo, a shopping SERP) and "posture corrector exercises" (140). The
+    // Malaysian SERP for "do posture correctors work" is an AI Overview, a Facebook group, a Reddit
+    // thread and a brace brand's blog; the informational pages ranking globally (HSS, Healthline,
+    // GoodRx) all say bad posture causes pain. Angle: a types table, "yes while you wear one",
+    // the honest posture and pain point (Swain 2020: no agreement that postures cause back pain),
+    // a how-to-use table with Malaysian heat, four illustrated exercises, and when to get checked.
+    // /services/posture-correction keeps the commercial intent and is linksTo. Six new
+    // illustrations (posture-corrector-*.webp), one character, made with Higgsfield Nano Banana 2
+    // on 2026-12-01 from a single master (the hero) styled on chair-yoga-side-stretch; the brace
+    // image was redone for shoes and the doorway stretch took two tries. AI art, so no alt carries
+    // the Cheras modifier. No research H2, per the user. No lastReviewed yet.
+    slug: 'do-posture-correctors-work',
+    title: 'Do Posture Correctors Work? What a Brace Can and Can’t Do',
+    description:
+      'A posture corrector can pull your shoulders back while you wear it. What happens when it comes off, how to use one, and the exercises that do what it can’t.',
+    datePublished: '2026-12-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'posture-correction',
+    heroImage: {
+      src: '/img/posture-corrector-hero.webp',
+      alt: 'Illustration of a man sitting upright at a desk with a laptop, seen from behind, wearing a black figure-8 posture corrector brace that crosses in an X on his upper back',
+    },
+    keyTakeaways: [
+      {
+        q: 'Do posture correctors work?',
+        a: 'While you wear one, yes: a posture corrector pulls your shoulders back and reminds you to sit up. There is little sign it changes your posture once it comes off, so it works best as a short-term reminder alongside exercise.',
+      },
+      {
+        q: 'Is a posture corrector worth buying?',
+        a: 'It can be, if you want a short-term reminder to sit up during long spells at a desk and you plan to wean off it within a few weeks. If you are hoping it will change your posture or settle pain by itself, the money is better spent on time for exercise and a better desk setup.',
+      },
+      {
+        q: 'How long should you wear a posture corrector each day?',
+        a: 'Start with 15 to 30 minutes and build up to an hour or two at most, during focused desk work. Do not sleep in it, and take it off if your arms tingle or your armpits get sore.',
+      },
+      {
+        q: 'What works better than a posture corrector?',
+        a: 'Moving often through the day, a better desk setup and a few minutes of posture exercises most days, such as chin tucks, wall angels, band pull-aparts and a doorway chest stretch.',
+      },
+      {
+        q: 'When should posture be checked instead of braced?',
+        a: 'When pain, tingling or numbness spreads into an arm, pain keeps coming back, a neck hump is new or growing, or a child or teenager has uneven shoulders or a curve in the back.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should a teenager wear a posture corrector?',
+        a: 'Usually not as a first step. A teenager who slouches is generally better off with more movement, sport and a few posture exercises. Uneven shoulders, one hip higher than the other or a visible curve in the back should be assessed, because that can be scoliosis, which needs a proper check rather than an online brace.',
+      },
+      {
+        q: 'Can I sleep in a posture corrector?',
+        a: 'No. Lying down already takes the load off your spine, and a brace at night can press on nerves and skin without you noticing. A supportive pillow and a comfortable sleeping position matter more.',
+      },
+      {
+        q: 'Can a posture corrector make your posture worse?',
+        a: 'Not directly, but leaning on one for months instead of building strength can leave you feeling slumped the moment it comes off. Used briefly as a reminder, with exercises alongside, it is unlikely to cause problems.',
+      },
+      {
+        q: 'Do posture correctors help a hunchback or scoliosis?',
+        a: 'A posture corrector may remind you to stand taller, but it will not reshape a curve in the bones. A rounded upper back that does not straighten when you stand tall, or a sideways curve, needs proper assessment. Scoliosis braces are a different, prescribed device for growing children.',
+      },
+      {
+        q: 'How long does it take to improve posture?',
+        a: 'Usually weeks to months of regular exercise and more movement through the day, and the change in how you sit tends to be modest. Breaking up long spells of sitting can help from the first day.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'In a randomised trial of 38 overhead athletes with forward-head and rounded-shoulder posture, a tensioned scapular brace reduced the forward shoulder angle while it was being worn, though the changes in muscle activity were highly variable.',
+        source: 'Cole et al. (2013), Journal of Athletic Training',
+        url: 'https://doi.org/10.4085/1062-6050-48.1.13',
+      },
+      {
+        claim:
+          'A scoping review found only six studies of posture-correcting shirts, of poor to fair quality and all in pain-free people, giving very low confidence in the evidence; the authors concluded their use for musculoskeletal pain is not supported.',
+        source: 'Palsson et al. (2019), Scandinavian Journal of Pain',
+        url: 'https://doi.org/10.1515/sjpain-2019-0005',
+      },
+      {
+        claim:
+          'A review of 41 systematic reviews found no consensus that spinal postures or physical exposures such as sitting, standing or bending cause low back pain; associations were reported, but not causation.',
+        source: 'Swain, Pan, Owen, Schmidt & Belavy (2020), Journal of Biomechanics',
+        url: 'https://doi.org/10.1016/j.jbiomech.2019.08.006',
+      },
+    ],
+    draft: false,
+  },
+  {
     // Schedule pc074, built via the persistence-content-builder skill (2026-12-01). Targets
     // "yoga for stress management" (880/mo in Ubersuggest MY on 2026-12-01, up from 720 on the
     // schedule; "release stress yoga" 880, "stress yoga" 260). Slug kept as scheduled. The

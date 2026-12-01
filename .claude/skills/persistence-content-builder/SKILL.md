@@ -579,3 +579,23 @@ canonical and `noindex`. It read as a metadata bug and cost a debugging round. B
 the review server, run `lsof -ti tcp:<port> | xargs kill` (one port per call; macOS `lsof`
 rejects two `tcp:` arguments), then confirm the new page's `<title>` with curl before handing
 the URL to the reviewer.
+
+**A post's figures must be one set: same character, same style (learned 2026-12-01, `yoga-for-stress`).**
+Reusing figures from four older posts gave one page an older woman on a wooden chair, a man on a
+stool, a woman on all fours and a man in child's pose. The user called it inconsistent. Make a
+fresh set instead: generate one master image with Nano Banana 2 (`nano_banana_flash`), passing an
+existing house illustration (e.g. `chair-yoga-side-stretch.webp`) as `--image` for style, then
+generate every other pose with the master as `--image` and a prompt that repeats the character
+(face, hair, clothes). About 1 in 3 poses needs a second try; check arrows point the right way
+and that one wall and one chair stay one wall and one chair.
+
+**Check an arrow against the way the figure faces, not the way you expect (learned 2026-12-01, `do-posture-correctors-work`).**
+The chin tuck render had the man facing left with the arrow pointing left: the chin moving
+forward, the opposite of the exercise. It passed my own check because I assumed he faced right;
+the fresh reviewer caught it. A wrong arrow can be flipped in place with PIL rather than
+regenerated: take the arrow's own pixels (bluish and different from the row's background), paint
+that area with the background colour sampled from the same row, and redraw the pixels mirrored
+about the arrow's centre. Keep the box clear of the face, or the chin edge gets copied too. When
+the drawn pose is a valid variant of the exercise (the doorway stretch with elbows slightly
+higher), changing the instructions and alt to match is fine; when it shows the wrong movement,
+fix the picture.
