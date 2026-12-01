@@ -564,3 +564,10 @@ goes with the old copy.
   chiropractors KL" shipped 2026-08-26 as `best-chiropractor-kuala-lumpur`.)
 - Hard gates live in `lib/content.test.ts`. Read `AGENTS.md` and the two memory files
   (no-medical-outcome-promises, persistence-chiro-content-plan) before writing.
+
+**The no-dash rule is about punctuation, not compound hyphens (learned 2026-12-01, `kinesiology-tape`).**
+Writing to avoid dashes, the first draft also dropped real hyphens: "short term relief", "heat
+activated glue", "hands on work", "at follow up". The fresh review caught them as errors. A
+compound modifier before a noun keeps its hyphen (short-term relief, long-term steroid
+medicine, hands-on work); only a dash used as punctuation is banned. Grep the draft for
+`short term|long term|hands on|follow up` before running the gates.

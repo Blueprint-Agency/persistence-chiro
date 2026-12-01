@@ -28,6 +28,7 @@ import ForwardHeadPosture from '@/content/blog/forward-head-posture.mdx'
 import SciaticaVsPiriformisSyndrome from '@/content/blog/sciatica-vs-piriformis-syndrome.mdx'
 import HowOftenToSeeAChiropractor from '@/content/blog/how-often-to-see-a-chiropractor.mdx'
 import LowerBackPainExercises from '@/content/blog/lower-back-pain-exercises.mdx'
+import KinesiologyTape from '@/content/blog/kinesiology-tape.mdx'
 import ChiropractorVsDoctor from '@/content/blog/chiropractor-vs-doctor.mdx'
 import MigraineVsClusterHeadache from '@/content/blog/migraine-vs-cluster-headache.mdx'
 import ChiropracticVsMassage from '@/content/blog/chiropractic-vs-massage.mdx'
@@ -67,6 +68,7 @@ export const postBodies: Record<string, ComponentType> = {
   'sciatica-vs-piriformis-syndrome': SciaticaVsPiriformisSyndrome,
   'how-often-to-see-a-chiropractor': HowOftenToSeeAChiropractor,
   'lower-back-pain-exercises': LowerBackPainExercises,
+  'kinesiology-tape': KinesiologyTape,
   'chiropractor-vs-doctor': ChiropractorVsDoctor,
   'migraine-vs-cluster-headache': MigraineVsClusterHeadache,
   'chiropractic-vs-massage': ChiropracticVsMassage,

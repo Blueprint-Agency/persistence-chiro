@@ -74,6 +74,97 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    // Schedule pc059, built via the persistence-content-builder skill (2026-12-01). Targets
+    // "kinesiology tape" (4,400/mo, Ubersuggest MY; "kinesio taping" and "kt tape" 4,400 each).
+    // The Malaysian SERP is shops at #2 to #4 (Shopee, a pharmacy, a running store) under an AI
+    // Overview, then overseas explainers (Healthline, HSS, a US ortho group); no Malaysian clinic
+    // page in the top 20. Angle: plain honesty about what tape can do (no better than sham,
+    // Parreira 2014, stated in a takeaway and the bottom line; the research H2 was cut on
+    // 2026-12-01 at the user's request, so the Wu 2022 knee citation went with it), a tape vs
+    // rigid tape vs brace table, a body part table with
+    // "get it checked instead" signs, and Malaysian heat and sweat. Kase (the inventor) was a
+    // chiropractor, per Wikipedia's history of the product; stated, not cited. Craighead 2017 has
+    // a declared conflict (one author advises Performance Health); cited only for the modest skin
+    // blood flow finding, which the post says does not mean faster healing. linksTo physiotherapy,
+    // the first post to do so. Hero is the real clinic taping photo. No lastReviewed yet.
+    slug: 'kinesiology-tape',
+    title: 'Kinesiology Tape: What It Does and When It Helps',
+    description:
+      'What kinesiology tape actually does, what the research says, how to put it on and take it off, and when a sore knee, ankle or shoulder needs more than tape.',
+    datePublished: '2026-12-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'physiotherapy',
+    heroImage: {
+      src: '/img/rehab-ankle.webp',
+      alt: 'Practitioner applying kinesiology tape to a patient’s ankle at Persistence Chiropractic Care in Cheras, Kuala Lumpur',
+    },
+    keyTakeaways: [
+      {
+        q: 'What is kinesiology tape?',
+        a: 'A thin, stretchy cotton tape with a heat-activated glue that moves with your skin. KT tape and kinesio tape are names for the same thing. It was developed in the 1970s by Kenzo Kase, a Japanese chiropractor.',
+      },
+      {
+        q: 'What does kinesiology tape do?',
+        a: 'Most likely it changes the sensations coming from the skin, which may ease pain for a while and make you more aware of how you move.',
+      },
+      {
+        q: 'Does kinesiology tape work?',
+        a: 'It can give small, short-term pain relief compared with doing nothing. In randomised trials it has done no better than sham taping or other usual care, so it works best as a support to exercise rather than on its own.',
+      },
+      {
+        q: 'Can you sleep with kinesiology tape on?',
+        a: 'Yes. Kinesiology tape is made to stay on day and night for several days, so sleeping in it is normal. Take it off if it itches, feels too tight or keeps you awake.',
+      },
+      {
+        q: 'When should you see someone instead of taping?',
+        a: 'When a joint gives way, locks or swells quickly after an injury, when you cannot put weight on it, when pain comes with numbness or weakness, or when you keep taping the same spot for months.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How long can you leave kinesiology tape on?',
+        a: 'Most strips are made to last three to five days, though in Malaysian heat they often start lifting sooner. Take it off earlier if the skin itches, burns or looks red, and give the skin a day or so before putting on a new strip.',
+      },
+      {
+        q: 'Can you shower or swim with kinesiology tape on?',
+        a: 'Yes. The glue is water resistant, so showering is fine once it has had about half an hour to set. Pat it dry with a towel instead of rubbing. Swimming, especially in a chlorinated pool, tends to loosen the edges sooner.',
+      },
+      {
+        q: 'Does the colour of kinesiology tape matter?',
+        a: 'No. Black, beige, blue and pink tape all do the same thing. The colour is purely personal preference, whatever the packaging suggests.',
+      },
+      {
+        q: 'Can kinesiology tape make pain worse?',
+        a: 'Tape rarely makes the underlying problem worse, but it can irritate the skin, especially if the ends were stretched or it stayed on too long, and a small share of people react to the glue. If pain goes up with tape on, take it off. Tape can also make it easier to overdo an activity your body is not ready for yet.',
+      },
+      {
+        q: 'Can I put kinesiology tape on myself, or do I need a physiotherapist?',
+        a: 'You can put it on yourself, and plenty of people do. Having a physiotherapist show you once is worth it, because the useful pattern depends on what is actually wrong, and a quick assessment can also tell you whether tape is the right idea at all.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'A systematic review of 12 randomised trials in people with musculoskeletal conditions found Kinesio Taping was no better than sham taping or active comparisons. Where it came out ahead, the effects were small and probably not clinically significant, or the trials were of low quality.',
+        source: 'Parreira, Costa, Hespanhol, Lopes & Costa (2014), Journal of Physiotherapy',
+        url: 'https://doi.org/10.1016/j.jphys.2013.12.008',
+      },
+      {
+        claim:
+          'A meta-analysis of 17 controlled trials in chronic musculoskeletal pain found Kinesio taping gave better pain relief than minimal intervention, but it was not shown to be better than other approaches for pain or disability.',
+        source: 'Lim & Tay (2015), British Journal of Sports Medicine',
+        url: 'https://doi.org/10.1136/bjsports-2014-094151',
+      },
+      {
+        claim:
+          'In a laboratory study, kinesiology tape modestly increased skin blood flow, regardless of the tension it was applied with.',
+        source: 'Craighead, Shank, Volz & Alexander (2017), Journal of Performance Health Research',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8439387/',
+      },
+    ],
+    draft: false,
+  },
+  {
     // Schedule pc057, built via the persistence-content-builder skill (2026-11-08). Targets "how
     // often should you see a chiropractor" (10/mo, Ubersuggest MY); a conversion piece for bundle
     // buyers. A Cheras neighbour already owns the "honest, no lifetime plan" framing in a long
