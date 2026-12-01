@@ -248,6 +248,13 @@ when the analysis needs to go deeper or when you want the rules restated.
 3. For each: heading hierarchy (every H2), topics covered, depth/length, unique angles, CTAs.
 4. Build a **gap analysis** — what they all miss that we can own.
 5. Present a competitor deep-dive before the outline.
+6. **Note the answer layer, not just the pages.** Whether an AI Overview, featured snippet
+   or People Also Ask appears for the keyword, and what the AI Overview already says. A page
+   that only repeats it earns no click, so the gap analysis says what it leaves out. The
+   People Also Ask questions are the FAQ's first candidates.
+7. **Each language gets its own read.** When the piece ships in Chinese and Malay, search
+   each edition's own keyword: those results pages have other competitors and often no AI
+   Overview, so the English benchmark does not carry over.
 **Never cite or name a competitor in the final content.** Structural analysis only.
 
 **Fact-verification fetches are not competitor analysis.** A session can do several
@@ -372,6 +379,32 @@ brackets. Condition/service/other pages are confident, professional, still human
 existing house voice in `lib/conditions.ts`.
 
 **Word count:** ~1,500–1,800 words for a published blog post; fact density over length.
+
+### Step 10: Fresh review (before reporting done)
+`npm test` proves the page is well formed and free of banned words, not that it is right.
+The session that built the page is the worst judge of that: it remembers what it meant to
+write, not what rendered. Start a subagent that has only the approved outline (8a to 8c)
+and the built page (`npm run build && npm start`, then the route). Not this conversation.
+
+It reads the rendered page, every language edition, and checks:
+
+1. Every H2 opens with its direct answer; the primary keyword is in the first paragraph.
+2. Key Takeaways and FAQ are present, and the FAQ answers real People Also Ask questions
+   where Step 5 found any.
+3. Every factual claim is in `citations` or is a clinic fact from `lib/clinic.ts`. Every
+   efficacy line is hedged; nothing promises an outcome.
+4. No "treat" family in rendered copy outside the two carve-outs, and no dashes as
+   punctuation. The guards catch most of this; the reviewer reads for what they miss.
+5. It covers every gap row the 8b table marked ✅ for "Us", and no competitor is named.
+6. The CTA, `linksTo` link and 2 to 4 internal links are there, with descriptive anchors.
+7. Where the page exists in more than one language, each edition has the same blocks as the
+   English: every table, Key Takeaway, FAQ and image. Compare block by block. A dropped
+   block raises no error and only shows on the page.
+
+It returns defects, each naming the section, what is wrong and the fix. "Make it more
+engaging" is not a defect. "Section 3: the 80% figure has no citation. Add it to
+`citations` or cut it" is. Fix only the sections it names, review those again, **two rounds
+at most**, and put anything still open in the report under **Open** for the user.
 
 ---
 
