@@ -648,3 +648,19 @@ holds it as two MDX components:
 Keep a real table only for short comparisons, such as a weekly plan or a pain scale. Data passed as
 MDX props sits inside the content guards. Data hardcoded in a component (KneePainMap's areas) does
 not, so grep it by hand.
+
+**Reusing a figure from another post: check that its props suit the new context (learned 2026-12-02, `beginner-yoga-poses`).**
+Reusing the yoga-for-stress figures kept the character consistent, but its side stretch sits on a
+wheeled office chair, which suits the desk routine it was drawn for. In a beginner class post where
+every other chair is a wooden folding chair and the copy says "a sturdy chair", the reviewer flagged
+it as a poor model. Regenerate from the same master with the right prop, under a new filename, so
+the older post keeps its own image. Also, one source can back two citations (the WHO 2020
+guideline did here). `References` now keys by claim, not source; before that fix, a shared source
+raised a duplicate-key error.
+
+**State only confirmed facts about the clinic's own classes (same post).** OPEN-ITEMS item 11 says
+the class length and the instructor are not confirmed. The first draft of this post was fine on
+both, but the reviewer still caught "unhurried", "rest whenever you need" and "pay on the day" as
+claims nobody had confirmed. yoga-for-stress had already shipped "About an hour", which was fixed
+here. Before writing about classes, list the confirmed facts in the reviewer's outline file. The
+yoga page's own wording is a safe source.

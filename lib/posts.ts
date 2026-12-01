@@ -74,6 +74,92 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    // Schedule pc075, built via the persistence-content-builder skill (2026-12-02). Targets
+    // "beginner yoga positions", "yoga position for beginners" and "yoga poses for beginners"
+    // (320/mo each, Ubersuggest MY). "yoga for beginners" is not the target: its 49,500 is an
+    // unstable spike. The Malaysian SERP is an AI Overview, Verywell Fit (31 poses), a pose
+    // dictionary, YouTube and Kaiser Permanente; no Malaysian page and no safety section anywhere.
+    // Angle: 8 poses each with an easier chair or cushion version, a timed 15-minute sequence,
+    // which poses to skip or change, and a first class at the clinic built only on confirmed
+    // facts (OPEN-ITEMS 11: no class length, no instructor name). Same character as
+    // yoga-for-stress: four of its figures are reused and four new ones (beginner-yoga-*.webp) were
+    // made with Higgsfield Nano Banana 2 from that post's master on 2026-12-02 (warrior 2 took a
+    // second batch: a third arm, then both knees bent). Hero is a real class photo. Uses
+    // EditorialIndex and TapTiles. No research narration. No lastReviewed yet.
+    slug: 'beginner-yoga-poses',
+    title: 'Beginner Yoga Positions: 8 Poses and How a First Class Runs',
+    description:
+      'Eight beginner yoga positions with easier chair versions, a 15-minute sequence, which poses to skip, and what your first yoga class in Cheras is like.',
+    datePublished: '2026-12-02',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'yoga-classes',
+    heroImage: {
+      src: '/img/yoga-class-side-angle.webp',
+      alt: 'Students in a wide standing lunge with one arm reaching overhead, each beside a folding chair, during a yoga class at Persistence Chiropractic Care in Cheras, Kuala Lumpur',
+    },
+    keyTakeaways: [
+      {
+        q: 'What are the best yoga positions for beginners?',
+        a: 'Mountain pose, a seated side stretch, a chair-supported forward fold, warrior 2, cat-cow, a seated forward bend, child’s pose and lying rest. Each has an easier version with a chair or cushion.',
+      },
+      {
+        q: 'How long should a beginner practise yoga?',
+        a: 'Ten to fifteen minutes, two or three times a week, is a good start. A short, regular routine tends to be easier to keep up than one long session now and then.',
+      },
+      {
+        q: 'Do you need to be flexible to start yoga?',
+        a: 'No. Flexibility tends to come with practice. Bend your knees, use a chair or cushion, and only go as far as feels like a comfortable stretch.',
+      },
+      {
+        q: 'Which yoga poses should beginners avoid?',
+        a: 'Anything that causes sharp pain, deep backbends, and long holds on sore wrists or knees. With high blood pressure, skip head-down poses; after the first trimester of pregnancy, rest on your side instead of your back.',
+      },
+      {
+        q: 'What happens in a first yoga class?',
+        a: 'At our clinic, a small group on a Saturday afternoon, with chairs provided. Tell the instructor about any pain or health condition before you start, and ask for an easier version of any pose.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which type of yoga is best for beginners?',
+        a: 'Gentle, slower styles such as hatha, gentle yoga or chair yoga, where poses are explained and there is time to rest. Hot or fast-flowing classes are better left until you know the basic poses.',
+      },
+      {
+        q: 'How quickly can a beginner build up a yoga routine?',
+        a: 'Slowly. Keep the same short routine for two or three weeks, then add a minute or two, hold poses for a few more breaths, or try a class. Leave a rest day between sessions at first, and use it for a walk.',
+      },
+      {
+        q: 'What should I wear to my first yoga class?',
+        a: 'Comfortable clothes you can stretch in, such as leggings or track pants and a t-shirt. Yoga is usually done barefoot. In Malaysian heat, light breathable fabric and a bottle of water help.',
+      },
+      {
+        q: 'Can I do yoga with back pain?',
+        a: 'Often, yes, with gentle poses and smaller ranges. Stop if pain spreads down a leg or comes with numbness or weakness, and get it checked first if it followed a fall or keeps getting worse.',
+      },
+      {
+        q: 'Should I eat before yoga?',
+        a: 'A light snack an hour or two before is fine. A heavy meal right before can make folding forward or twisting uncomfortable, so leave a bit of a gap after a big lunch.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Adults should do muscle-strengthening activities at moderate or greater intensity that involve all major muscle groups on two or more days a week.',
+        source:
+          'Bull et al. (2020), World Health Organization 2020 guidelines on physical activity and sedentary behaviour, British Journal of Sports Medicine',
+        url: 'https://doi.org/10.1136/bjsports-2020-102955',
+      },
+      {
+        claim:
+          'The World Health Organization recommends that adults aged 65 and over include multicomponent physical activity that emphasises functional balance and strength training on three or more days a week.',
+        source:
+          'Bull et al. (2020), World Health Organization 2020 guidelines on physical activity and sedentary behaviour, British Journal of Sports Medicine',
+        url: 'https://doi.org/10.1136/bjsports-2020-102955',
+      },
+    ],
+    draft: false,
+  },
+  {
     // Schedule pc062, built via the persistence-content-builder skill (2026-12-01). Targets
     // "knee pain and exercises" (480/mo, Ubersuggest MY), plus "physical therapy exercises for
     // knee pain" (260), "knee pain when squat" (170) and "knee pain on inside of knee" (170). The

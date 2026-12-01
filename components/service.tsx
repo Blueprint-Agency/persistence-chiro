@@ -903,8 +903,9 @@ export function References({
       <div className="mx-auto max-w-6xl px-4 py-12">
         <Eyebrow>{dict.page.referencesLabel}</Eyebrow>
         <ol className="mt-5 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-ink-muted">
+          {/* Keyed by claim, not source: one source (a WHO guideline) can back two claims. */}
           {items.map((c) => (
-            <li key={c.source}>
+            <li key={c.claim}>
               {c.claim}{' '}
               <cite className="font-medium not-italic text-ink">
                 {c.url ? (

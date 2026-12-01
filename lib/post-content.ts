@@ -33,6 +33,7 @@ import YogaForStress from '@/content/blog/yoga-for-stress.mdx'
 import DoPostureCorrectorsWork from '@/content/blog/do-posture-correctors-work.mdx'
 import WhatIsChiropractic from '@/content/blog/what-is-chiropractic.mdx'
 import KneePainExercises from '@/content/blog/knee-pain-exercises.mdx'
+import BeginnerYogaPoses from '@/content/blog/beginner-yoga-poses.mdx'
 import ChiropractorVsDoctor from '@/content/blog/chiropractor-vs-doctor.mdx'
 import MigraineVsClusterHeadache from '@/content/blog/migraine-vs-cluster-headache.mdx'
 import ChiropracticVsMassage from '@/content/blog/chiropractic-vs-massage.mdx'
@@ -77,6 +78,7 @@ export const postBodies: Record<string, ComponentType> = {
   'do-posture-correctors-work': DoPostureCorrectorsWork,
   'what-is-chiropractic': WhatIsChiropractic,
   'knee-pain-exercises': KneePainExercises,
+  'beginner-yoga-poses': BeginnerYogaPoses,
   'chiropractor-vs-doctor': ChiropractorVsDoctor,
   'migraine-vs-cluster-headache': MigraineVsClusterHeadache,
   'chiropractic-vs-massage': ChiropracticVsMassage,

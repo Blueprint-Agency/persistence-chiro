@@ -1896,7 +1896,7 @@ export const services: Service[] = [
       'I want better posture and a stronger core',
       'I am a senior, or booking for a parent, and want something gentle',
       'I am pregnant or new to exercise and want a class that starts slow',
-      'I would rather have one to one sessions than a group class',
+      'I would rather have one-to-one sessions than a group class',
       { label: 'I am not sure which class suits me', icon: 'question' },
     ],
     citations: [
