@@ -13,7 +13,7 @@ import assert from 'node:assert/strict'
 
 import { conditions, conditionsFor } from './conditions.ts'
 import { services, servicesFor } from './services.ts'
-import { posts, publishedPosts } from './posts.ts'
+import { posts, postsFor, publishedPosts, publishedPostsFor } from './posts.ts'
 import {
   HELD_POST_SLUGS,
   MERGED_POSTS,
@@ -229,6 +229,13 @@ test('no promissory medical claims in published copy', () => {
   assert.deepEqual(hits, [], `promissory claim(s):\n  ${hits.join('\n  ')}`)
 })
 
+/** Where a post edition's MDX body lives: English at the top level, zh/ms in a subfolder. */
+const postBodyUrl = (locale: Locale, slug: string) =>
+  new URL(
+    locale === 'en' ? `../content/blog/${slug}.mdx` : `../content/blog/${locale}/${slug}.mdx`,
+    import.meta.url,
+  )
+
 /**
  * Same rule, applied to NEW blog posts (any published post whose slug is not a legacy Wix
  * slug). New posts come from the persistence-content-builder skill and must be clean from the
@@ -239,14 +246,22 @@ test('new blog posts carry no promissory claims or stray dashes', async () => {
   const { readFileSync } = await import('node:fs')
   const legacy = new Set<string>(LEGACY_POST_SLUGS)
   const hits: string[] = []
-  for (const p of publishedPosts()) {
-    if (legacy.has(p.slug)) continue
-    const text = readFileSync(new URL(`../content/blog/${p.slug}.mdx`, import.meta.url), 'utf8')
-    for (const [re, why] of BANNED_CLAIMS) {
-      const m = text.match(re)
-      if (m) hits.push(`blog/${p.slug}: "${m[0]}" — ${why}`)
+  for (const locale of LOCALES) {
+    for (const p of publishedPostsFor(locale)) {
+      if (locale === 'en' && legacy.has(p.slug)) continue
+      const where = `${locale}/blog/${p.slug}`
+      const text = readFileSync(postBodyUrl(locale, p.slug), 'utf8')
+      for (const [re, why] of BANNED_CLAIMS) {
+        const m = text.match(re)
+        if (m) hits.push(`${where}: "${m[0]}" — ${why}`)
+      }
+      // Chinese writes its dash as a doubled em dash (——), so this catches it too.
+      if (/[—–]/.test(text)) hits.push(`${where}: contains an em/en dash`)
+      if (locale !== 'en') {
+        const strings = collectStrings(p).join(' ')
+        if (/[—–]/.test(strings)) hits.push(`${where} (posts.${locale}.ts): contains an em/en dash`)
+      }
     }
-    if (/[—–]/.test(text)) hits.push(`blog/${p.slug}: contains an em/en dash`)
   }
   assert.deepEqual(hits, [], `new-post issue(s):\n  ${hits.join('\n  ')}`)
 })
@@ -266,19 +281,33 @@ const RESEARCH_NARRATION =
   /\b(stud(y|ies)|trials?|randomi[sz]ed|meta-analys[ie]s|systematic reviews?|scoping reviews?|reviews? of \d+|researchers?|research (shows|suggests|says|found)|evidence)\b/i
 const RESEARCH_RULE_FROM = '2026-12-01'
 
+/**
+ * The same rule in the other two languages. Chinese: 研究/试验/实验/证据/文献/综述/荟萃 and
+ * 学者 (but not 初学者, "beginner") cover "a study found", "a trial", "the evidence", "a review". Malay: kajian,
+ * penyelidikan, penyelidik, ujian klinikal, bukti (evidence; `\b` keeps "terbukti" out,
+ * which the promissory-claims guard owns).
+ */
+const RESEARCH_NARRATION_BY_LOCALE: Record<Locale, RegExp> = {
+  en: RESEARCH_NARRATION,
+  zh: /研究|试验|試驗|实验|實驗|证据|證據|文献|文獻|综述|綜述|荟萃|薈萃|(?<!初)学者|(?<!初)學者/,
+  ms: /\b(kajian|penyelidikan|penyelidik|ujian klinikal|bukti|meta-analisis|ulasan sistematik)\b/i,
+}
+
 test('posts from December 2026 carry no research narration', async () => {
   const { readFileSync } = await import('node:fs')
   const hits: string[] = []
-  for (const p of publishedPosts()) {
-    if (p.datePublished < RESEARCH_RULE_FROM) continue
-    const body = readFileSync(new URL(`../content/blog/${p.slug}.mdx`, import.meta.url), 'utf8')
-    const strings: [string, string][] = [['body', body]]
-    for (const qa of [...(p.keyTakeaways ?? []), ...(p.faqs ?? [])]) {
-      strings.push(['q&a', `${qa.q} ${qa.a}`])
-    }
-    for (const [where, text] of strings) {
-      const m = text.match(RESEARCH_NARRATION)
-      if (m) hits.push(`blog/${p.slug} (${where}): "${m[0]}"`)
+  for (const locale of LOCALES) {
+    for (const p of publishedPostsFor(locale)) {
+      if (p.datePublished < RESEARCH_RULE_FROM) continue
+      const body = readFileSync(postBodyUrl(locale, p.slug), 'utf8')
+      const strings: [string, string][] = [['body', body]]
+      for (const qa of [...(p.keyTakeaways ?? []), ...(p.faqs ?? [])]) {
+        strings.push(['q&a', `${qa.q} ${qa.a}`])
+      }
+      for (const [where, text] of strings) {
+        const m = text.match(RESEARCH_NARRATION_BY_LOCALE[locale])
+        if (m) hits.push(`${locale}/blog/${p.slug} (${where}): "${m[0]}"`)
+      }
     }
   }
   assert.deepEqual(
@@ -452,8 +481,7 @@ test('no key takeaway repeats an FAQ on the same page', () => {
   const hits: string[] = []
   // Conditions and posts. The service pages carried `keyTakeaways` until 2026-08-23; with it
   // deleted there, `faqs` is the single Q&A array on a service and nothing can collide.
-  // Posts stay English-only (blog is out of multilingual scope); conditions loop every
-  // locale that has any.
+  // Conditions and posts both loop every locale (posts gained zh/ms editions 2026-12-05).
   const pages: [string, { q: string; a: string }[] | undefined, readonly { q: string; a: string }[]][] =
     [
       ...LOCALES.flatMap((locale) =>
@@ -466,7 +494,16 @@ test('no key takeaway repeats an FAQ on the same page', () => {
             ],
         ),
       ),
-      ...posts.map((p) => [`posts/${p.slug}`, p.keyTakeaways, p.faqs ?? []] as [string, { q: string; a: string }[] | undefined, readonly { q: string; a: string }[]]),
+      ...LOCALES.flatMap((locale) =>
+        postsFor(locale).map(
+          (p) =>
+            [`[${locale}] posts/${p.slug}`, p.keyTakeaways, p.faqs ?? []] as [
+              string,
+              { q: string; a: string }[] | undefined,
+              readonly { q: string; a: string }[],
+            ],
+        ),
+      ),
     ]
   for (const [where, takeaways, faqs] of pages) {
     if (!takeaways) continue
@@ -524,7 +561,8 @@ function collectStrings(value: unknown, out: string[] = [], key?: string): strin
  * banned word by coincidence. Add to this list only for a genuine discipline/technique/
  * job-title name, never to wave through a new way of saying "we treat you".
  */
-test('no verb-form banned word in zh/ms published copy', () => {
+test('no verb-form banned word in zh/ms published copy', async () => {
+  const { readFileSync } = await import('node:fs')
   const APPROVED_ZH_COMPOUNDS = ['物理治疗', '物理治療', '徒手治疗', '徒手治療', '治疗师', '治療師']
   const stripApprovedZhCompounds = (t: string) =>
     APPROVED_ZH_COMPOUNDS.reduce((acc, phrase) => acc.replaceAll(phrase, ''), t)
@@ -552,6 +590,12 @@ test('no verb-form banned word in zh/ms published copy', () => {
     // sweep reaches the `alt` strings too, which is where the last real violation hid.
     for (const r of directionsFor(locale)) {
       bucket.push([`directions/${r.slug}`, collectStrings(r).join(' ')])
+    }
+    // Blog editions (2026-12-05): the entry (title, takeaways, FAQ, citations, hero alt)
+    // and the MDX body, which carries the props passed to EditorialIndex and figures.
+    for (const p of publishedPostsFor(locale)) {
+      bucket.push([`posts/${p.slug}`, collectStrings(p).join(' ')])
+      bucket.push([`blog/${locale}/${p.slug}.mdx`, readFileSync(postBodyUrl(locale, p.slug), 'utf8')])
     }
   }
 
@@ -631,6 +675,14 @@ test('every non-draft zh/ms slug has an English counterpart', () => {
     for (const s of servicesFor(locale)) {
       if (!s.draft && !enServiceSlugs.has(s.slug)) {
         hits.push(`services.${locale}: "${s.slug}" has no English counterpart`)
+      }
+    }
+    // A post edition pairs with a PUBLISHED English post: hreflang and the language
+    // switcher both point back at it.
+    const enPublished = new Set(publishedPosts().map((p) => p.slug))
+    for (const p of postsFor(locale)) {
+      if (!p.draft && !enPublished.has(p.slug)) {
+        hits.push(`posts.${locale}: "${p.slug}" has no published English counterpart`)
       }
     }
   }
@@ -833,6 +885,23 @@ test('every published post has a body to render', async () => {
   for (const p of publishedPosts()) {
     assert.ok(files.has(p.slug), `published post "${p.slug}" has no content/blog/${p.slug}.mdx`)
   }
+  // zh/ms editions: the MDX file, AND the static import in lib/post-content.ts, which is
+  // what the route actually renders (it cannot be imported here: plain Node can't load .mdx).
+  const { existsSync, readFileSync } = await import('node:fs')
+  const registry = readFileSync(new URL('./post-content.ts', import.meta.url), 'utf8')
+  for (const locale of LOCALES) {
+    if (locale === 'en') continue
+    for (const p of publishedPostsFor(locale)) {
+      assert.ok(
+        existsSync(postBodyUrl(locale, p.slug)),
+        `published ${locale} post "${p.slug}" has no content/blog/${locale}/${p.slug}.mdx`,
+      )
+      assert.ok(
+        registry.includes(`@/content/blog/${locale}/${p.slug}.mdx`),
+        `published ${locale} post "${p.slug}" is not imported in lib/post-content.ts`,
+      )
+    }
+  }
 })
 
 test('published posts link to a page that exists', () => {
@@ -842,6 +911,21 @@ test('published posts link to a page that exists', () => {
   ])
   for (const p of publishedPosts()) {
     assert.ok(targets.has(p.linksTo), `post "${p.slug}" links to unknown page "${p.linksTo}"`)
+  }
+  // A zh/ms edition links to its target's edition in the same language, so that page has
+  // to be published there too.
+  for (const locale of LOCALES) {
+    if (locale === 'en') continue
+    const localTargets = new Set([
+      ...conditionsFor(locale).filter((c) => !c.draft).map((c) => c.slug),
+      ...servicesFor(locale).filter((m) => !m.draft).map((m) => m.slug),
+    ])
+    for (const p of publishedPostsFor(locale)) {
+      assert.ok(
+        localTargets.has(p.linksTo),
+        `${locale} post "${p.slug}" links to "${p.linksTo}", which has no published ${locale} page`,
+      )
+    }
   }
 })
 

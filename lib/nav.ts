@@ -6,6 +6,7 @@ import { clinic } from './clinic'
 import { publishedConditionsFor } from './conditions'
 import { publishedServicesFor } from './services'
 import { type Locale, pathFor, shortTitle } from './i18n'
+import { pathExistsIn } from './locale-availability'
 import type { Dictionary } from '../dictionaries/types'
 
 export type NavItem = {
@@ -89,9 +90,9 @@ export const mainNav = (locale: Locale, dict: Dictionary): NavItem[] => [
       { href: pathFor(locale, '/partner-with-us'), label: dict.nav.partnerWithUs },
     ],
   },
-  // Blog stays English-only and unprefixed regardless of locale — it lives outside the
-  // `[locale]` tree entirely (see proxy.ts).
-  { href: '/blog', label: dict.nav.blog },
+  // The locale's own index once it has posts (lib/posts.zh.ts / .ms.ts), else the
+  // English one, so a zh/ms menu never links to an index that 404s.
+  { href: pathExistsIn(locale, '/blog') ? pathFor(locale, '/blog') : '/blog', label: dict.nav.blog },
   /**
    * Points off-site to SweetPew, at the client's request (2026-08-01). It used to go to
    * /locate-us, which now sits under About.

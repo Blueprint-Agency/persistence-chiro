@@ -1,4 +1,5 @@
-import { postBySlug } from '@/lib/posts'
+import type { Locale } from '@/lib/i18n'
+import { postBySlugFor } from '@/lib/posts'
 
 /**
  * The answer-engine extraction block for a blog post, matching `KeyTakeaways` in
@@ -9,10 +10,11 @@ import { postBySlug } from '@/lib/posts'
  * also reaches `pageFaqSchema` from the page template without being authored twice — see
  * the field comment on `Post.keyTakeaways` in lib/posts.ts.
  *
- * Used from MDX as `<KeyTakeawayList slug="gonstead-technique" />` — see mdx-components.tsx.
+ * Used from MDX as `<KeyTakeawayList slug="gonstead-technique" />`; a zh/ms edition adds
+ * `locale="zh"` so it reads that edition's array — see mdx-components.tsx.
  */
-export function KeyTakeawayList({ slug }: { slug: string }) {
-  const items = postBySlug(slug)?.keyTakeaways
+export function KeyTakeawayList({ slug, locale = 'en' }: { slug: string; locale?: Locale }) {
+  const items = postBySlugFor(locale, slug)?.keyTakeaways
   if (!items || items.length === 0) return null
 
   return (

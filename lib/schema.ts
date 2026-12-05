@@ -359,15 +359,19 @@ export function blogPostingSchema(o: {
   datePublished: string
   dateModified?: string
   author: string
+  /** Defaults to English. A zh/ms edition lives at `/zh/blog/<slug>` / `/ms/blog/<slug>`. */
+  locale?: Locale
 }) {
   const isClinic = o.author === clinic.name
+  const locale = o.locale ?? 'en'
 
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: o.title,
     description: o.description,
-    url: `${SITE_URL}/blog/${o.slug}`,
+    url: `${SITE_URL}${pathFor(locale, `/blog/${o.slug}`)}`,
+    inLanguage: LOCALE_TAG[locale],
     datePublished: o.datePublished,
     dateModified: o.dateModified ?? o.datePublished,
     author: isClinic

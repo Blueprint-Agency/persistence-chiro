@@ -1,5 +1,7 @@
 import Image from 'next/image'
 
+import type { Locale } from '@/lib/i18n'
+
 /**
  * The house pattern for any list of options, types or areas in a blog post, in place of a wide
  * table with sentences in its cells (user feedback, 2026-12-01). Two rejected looks:
@@ -21,6 +23,13 @@ import Image from 'next/image'
  *
  * Used from MDX as `<EditorialIndex items={[...]} />` and `<TapTiles items={[...]} />`.
  */
+
+/** The two default labels, per locale. MDX passes `locale` on a zh/ms edition. */
+const LABELS: Record<Locale, { seeHow: string; startWith: string }> = {
+  en: { seeHow: 'See how', startWith: 'Start with' },
+  zh: { seeHow: '看做法', startWith: '先从这些开始' },
+  ms: { seeHow: 'Lihat caranya', startWith: 'Mulakan dengan' },
+}
 
 export type Tile = {
   /** In-page anchor (`#ex-...`) or route. */
@@ -46,7 +55,15 @@ export type IndexItem = {
   tiles?: Tile[]
 }
 
-export function TapTiles({ items, columns = 2 }: { items: Tile[]; columns?: 1 | 2 }) {
+export function TapTiles({
+  items,
+  columns = 2,
+  locale = 'en',
+}: {
+  items: Tile[]
+  columns?: 1 | 2
+  locale?: Locale
+}) {
   return (
     <ul className={`mt-4 grid list-none gap-2 pl-0 ${columns === 2 ? 'sm:grid-cols-2' : ''}`}>
       {items.map((t) => {
@@ -71,7 +88,7 @@ export function TapTiles({ items, columns = 2 }: { items: Tile[]; columns?: 1 | 
               ) : null}
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold leading-tight text-ink">{t.label}</span>
-                <span className="block text-sm text-ink-muted">{t.note ?? 'See how'}</span>
+                <span className="block text-sm text-ink-muted">{t.note ?? LABELS[locale].seeHow}</span>
               </span>
               <span
                 aria-hidden="true"
@@ -87,7 +104,7 @@ export function TapTiles({ items, columns = 2 }: { items: Tile[]; columns?: 1 | 
   )
 }
 
-function Row({ item, n }: { item: IndexItem; n: number }) {
+function Row({ item, n, locale }: { item: IndexItem; n: number; locale: Locale }) {
   return (
     <li
       id={item.id}
@@ -123,8 +140,8 @@ function Row({ item, n }: { item: IndexItem; n: number }) {
         ) : null}
         {item.tiles && item.tiles.length > 0 ? (
           <div className="mt-5">
-            <p className="mt-0 text-sm font-semibold text-ink">{item.tilesLabel ?? 'Start with'}</p>
-            <TapTiles items={item.tiles} />
+            <p className="mt-0 text-sm font-semibold text-ink">{item.tilesLabel ?? LABELS[locale].startWith}</p>
+            <TapTiles items={item.tiles} locale={locale} />
           </div>
         ) : null}
       </div>
@@ -132,13 +149,21 @@ function Row({ item, n }: { item: IndexItem; n: number }) {
   )
 }
 
-export function EditorialIndex({ items, start = 1 }: { items: IndexItem[]; start?: number }) {
+export function EditorialIndex({
+  items,
+  start = 1,
+  locale = 'en',
+}: {
+  items: IndexItem[]
+  start?: number
+  locale?: Locale
+}) {
   // Numerals count only the items without their own marker, worked out before render.
   const numbers = items.map((_, i) => start + items.slice(0, i + 1).filter((it) => !it.marker).length - 1)
   return (
     <ol className="mt-6 list-none border-b border-line pl-0">
       {items.map((item, i) => (
-        <Row key={item.id ?? item.title} item={item} n={numbers[i]} />
+        <Row key={item.id ?? item.title} item={item} n={numbers[i]} locale={locale} />
       ))}
     </ol>
   )

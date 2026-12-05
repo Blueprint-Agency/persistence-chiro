@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { staticRoutes } from '@/lib/routes'
 import { publishedConditionsFor } from '@/lib/conditions'
 import { publishedServicesFor } from '@/lib/services'
-import { publishedPosts } from '@/lib/posts'
+import { publishedPostsFor } from '@/lib/posts'
 import { indexablePractitionersFor } from '@/lib/clinic'
 import { SITE_URL } from '@/lib/schema'
 import { LOCALES, pathFor } from '@/lib/i18n'
@@ -68,18 +68,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ])
 
-  // Blog is English-only and unprefixed regardless of locale (see proxy.ts) — listed once,
-  // not multiplied per locale.
+  // Posts per locale: English at `/blog/<slug>`, a zh/ms edition at `/zh/blog/<slug>` only
+  // where that locale publishes one (lib/posts.zh.ts, lib/posts.ms.ts).
   entries.push(
-    ...publishedPosts().map((p) => ({
-      url: `${SITE_URL}/blog/${p.slug}`,
-      // The original publish date, not the migration date — resetting these would tell
-      // Google 14 old posts are brand new. A post that was genuinely rewritten carries a
-      // real `dateModified`, which wins.
-      lastModified: new Date(p.dateModified ?? p.datePublished),
-      changeFrequency: 'yearly' as const,
-      priority: 0.5,
-    })),
+    ...LOCALES.flatMap((locale) =>
+      publishedPostsFor(locale).map((p) => ({
+        url: `${SITE_URL}${pathFor(locale, `/blog/${p.slug}`)}`,
+        // The original publish date, not the migration date — resetting these would tell
+        // Google 14 old posts are brand new. A post that was genuinely rewritten carries a
+        // real `dateModified`, which wins. A zh/ms edition carries its own publish date.
+        lastModified: new Date(p.dateModified ?? p.datePublished),
+        changeFrequency: 'yearly' as const,
+        priority: 0.5,
+      })),
+    ),
   )
 
   // Keep the service entry (priority 0.7) over the generic static one (0.8): a service

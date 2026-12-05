@@ -374,6 +374,30 @@ const en: Dictionary = {
     accreditationsAriaLabel: 'Accreditations',
     relatedConditionsAriaLabel: 'Related conditions',
   },
+  blog: {
+    crumb: 'Blog',
+    indexTitle: 'Chiropractic & Spinal Health Blog',
+    indexDescription:
+      'Articles on back pain, muscle knots, posture, sleep and sports injury, written by the registered chiropractors at our clinic in Cheras, Kuala Lumpur.',
+    indexSchemaDescription:
+      'Articles on back pain, posture, sports injury and spinal health from registered chiropractors in Cheras, Kuala Lumpur.',
+    heroEyebrow: 'From the clinic',
+    heroTitle: 'Spine notes',
+    heroIntro: 'Articles on spinal health, posture and recovery, written by our own chiropractors in Cheras.',
+    empty: 'Posts are being migrated.',
+    latest: 'Latest',
+    moreReading: 'More reading',
+    everyArticle: 'Every article from the clinic',
+    read: 'Read',
+    readArticle: 'Read the article',
+    postEyebrow: 'Spine notes',
+    updated: 'Updated',
+    minRead: '{n} min read',
+    moreFrom: 'More from Spine notes',
+    related: 'Related',
+    readAbout: 'Read about',
+    allPosts: 'All posts',
+  },
 }
 
 export default en

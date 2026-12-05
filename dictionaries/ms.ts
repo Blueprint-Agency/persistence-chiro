@@ -167,11 +167,12 @@ const ms: Dictionary = {
     readMoreReviews: 'Baca lagi',
     googleReviewsSuffix: 'ulasan',
     isThisRightForYou: 'Adakah ini sesuai untuk anda?',
-    notSureIfIsRightForYou: (name) => `Tidak pasti sama ada ${name.toLowerCase()} sesuai untuk anda?`,
+    notSureIfIsRightForYou: (name) =>
+      `Tidak pasti sama ada ${name.toLowerCase().replace('gonstead', 'Gonstead')} sesuai untuk anda?`,
     notSureIfWeCanHelpWith: (condition) =>
       `Tidak pasti sama ada kami boleh bantu dengan ${condition.replace(/^jagaan\s+/i, '').toLowerCase()}?`,
     tickAnythingBody:
-      'Tandakan mana-mana yang kedengaran seperti anda. Kami akan membaca semula dengan jujur dan memberitahu anda tempat untuk bermula, walaupun jawapannya di tempat lain.',
+      'Tandakan mana-mana yang kedengaran seperti anda. Kami akan semak jawapan anda dengan jujur dan beritahu di mana patut bermula, walaupun jawapannya bukan di klinik kami.',
     selectConcernsAriaLabel: 'Pilih kebimbangan yang berkenaan dengan anda',
     askUsOnWhatsapp: 'Tanya kami di WhatsApp',
     opensWhatsappCaption:
@@ -378,6 +379,30 @@ const ms: Dictionary = {
     moreReviewsAriaLabel: 'Lebih banyak ulasan',
     accreditationsAriaLabel: 'Akreditasi',
     relatedConditionsAriaLabel: 'Simptom berkaitan',
+  },
+  blog: {
+    crumb: 'Blog',
+    indexTitle: 'Blog Kesihatan Tulang Belakang & Postur',
+    indexDescription:
+      'Artikel praktikal tentang sakit lutut, postur, kinesiology tape, yoga dan stres daripada klinik kiropraktik kami di Cheras, Kuala Lumpur.',
+    indexSchemaDescription:
+      'Artikel praktikal tentang sakit lutut, postur, yoga dan kesihatan tulang belakang daripada klinik kiropraktik di Cheras, Kuala Lumpur.',
+    heroEyebrow: 'Dari klinik',
+    heroTitle: 'Nota tulang belakang',
+    heroIntro: 'Artikel tentang kesihatan tulang belakang, postur dan pemulihan, ditulis oleh klinik kami di Cheras.',
+    empty: 'Artikel sedang disediakan.',
+    latest: 'Terkini',
+    moreReading: 'Bacaan lanjut',
+    everyArticle: 'Semua artikel Bahasa Malaysia dari klinik',
+    read: 'Baca',
+    readArticle: 'Baca artikel',
+    postEyebrow: 'Nota tulang belakang',
+    updated: 'Dikemas kini',
+    minRead: '{n} minit bacaan',
+    moreFrom: 'Lagi daripada Nota tulang belakang',
+    related: 'Berkaitan',
+    readAbout: 'Baca tentang',
+    allPosts: 'Semua artikel',
   },
 }
 

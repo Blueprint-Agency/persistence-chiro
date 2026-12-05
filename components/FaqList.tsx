@@ -1,4 +1,5 @@
-import { postBySlug } from '@/lib/posts'
+import type { Locale } from '@/lib/i18n'
+import { postBySlugFor } from '@/lib/posts'
 
 /**
  * The FAQ accordion for a blog post, matching `Faqs` in components/service.tsx (native
@@ -8,10 +9,11 @@ import { postBySlug } from '@/lib/posts'
  * `KeyTakeawayList`: one array feeds both the rendered page and `pageFaqSchema`, so they
  * cannot drift apart.
  *
- * Used from MDX as `<FaqList slug="gonstead-technique" />` — see mdx-components.tsx.
+ * Used from MDX as `<FaqList slug="gonstead-technique" />`; a zh/ms edition adds
+ * `locale="zh"` so it reads that edition's array — see mdx-components.tsx.
  */
-export function FaqList({ slug }: { slug: string }) {
-  const faqs = postBySlug(slug)?.faqs
+export function FaqList({ slug, locale = 'en' }: { slug: string; locale?: Locale }) {
+  const faqs = postBySlugFor(locale, slug)?.faqs
   if (!faqs || faqs.length === 0) return null
 
   return (

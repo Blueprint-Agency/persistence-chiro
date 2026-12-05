@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { postBySlug } from './posts'
+import type { Locale } from './i18n'
+import { postBySlugFor } from './posts'
 
 const countWords = (text: string) =>
   text
@@ -21,12 +22,23 @@ const countWords = (text: string) =>
  * data in lib/posts.ts, not as words in the .mdx file — scanning the file alone would
  * undercount exactly the two sections most posts open and close with.
  */
-export function readingTime(slug: string): number {
-  const raw = readFileSync(join(process.cwd(), 'content/blog', `${slug}.mdx`), 'utf-8')
-  const post = postBySlug(slug)
+/** CJK characters, counted one by one: Chinese has no spaces to split words on. */
+const CJK = /[\u3400-\u9fff\uf900-\ufaff]/g
+
+export function readingTime(slug: string, locale: Locale = 'en'): number {
+  const file =
+    locale === 'en'
+      ? join(process.cwd(), 'content/blog', `${slug}.mdx`)
+      : join(process.cwd(), 'content/blog', locale, `${slug}.mdx`)
+  const raw = readFileSync(file, 'utf-8')
+  const post = postBySlugFor(locale, slug)
   const structured = [...(post?.keyTakeaways ?? []), ...(post?.faqs ?? [])]
     .map((qa) => `${qa.q} ${qa.a}`)
     .join(' ')
-  const words = countWords(raw) + countWords(structured)
-  return Math.max(1, Math.round(words / 200))
+  const text = `${raw} ${structured}`
+  // Chinese reads at roughly 400 characters a minute; any Latin words mixed in (place
+  // names, "Gonstead") still count at the English rate.
+  const cjk = text.match(CJK)?.length ?? 0
+  const words = countWords(text.replace(CJK, ' '))
+  return Math.max(1, Math.round(words / 200 + cjk / 400))
 }

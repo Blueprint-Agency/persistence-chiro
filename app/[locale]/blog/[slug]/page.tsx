@@ -3,10 +3,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { postBySlug, publishedPosts } from '@/lib/posts'
-import { postBodies } from '@/lib/post-content'
-import { conditionBySlug } from '@/lib/conditions'
-import { serviceBySlug } from '@/lib/services'
+import { postBySlugFor, publishedPostsFor } from '@/lib/posts'
+import { postBodiesFor } from '@/lib/post-content'
+import { conditionBySlugFor } from '@/lib/conditions'
+import { serviceBySlugFor } from '@/lib/services'
+import { LOCALES, isLocale, pathFor, shortTitle, type Locale } from '@/lib/i18n'
+import { pathExistsIn } from '@/lib/locale-availability'
 import { readingTime } from '@/lib/reading-time'
 import { credentialsText, practitionerBySlug } from '@/lib/clinic'
 import { JsonLd } from '@/components/JsonLd'
@@ -23,31 +25,35 @@ import { waMessage } from '@/lib/whatsapp'
  * app/services/chiropractic-care/page.tsx). */
 const reviewer = practitionerBySlug('valerie-na')!
 
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+// Same Intl locales as `ReviewedBy` in components/service.tsx.
+const formatDate = (iso: string, locale: Locale) =>
+  new Date(iso).toLocaleDateString(
+    { en: 'en-GB', zh: 'zh-MY', ms: 'ms-MY' }[locale],
+    { day: 'numeric', month: 'long', year: 'numeric' },
+  )
 
-// Blog is English-only — colocated under `[locale]` only because Next allows one root
-// layout per route subtree, not because it varies by locale. See proxy.ts.
+// English posts at `/blog/<slug>` (unprefixed via proxy.ts); a zh/ms edition exists only
+// where lib/posts.zh.ts / lib/posts.ms.ts carries a published entry for that slug.
 export function generateStaticParams({ params }: { params: { locale: string } }) {
-  if (params.locale !== 'en') return []
-  return publishedPosts().map((p) => ({ slug: p.slug }))
+  if (!isLocale(params.locale)) return []
+  return publishedPostsFor(params.locale).map((p) => ({ slug: p.slug }))
 }
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = await params
-  if (locale !== 'en') return {}
-  const post = postBySlug(slug)
+  const { locale: rawLocale, slug } = await params
+  if (!isLocale(rawLocale)) return {}
+  const locale = rawLocale
+  const post = postBySlugFor(locale, slug)
   if (!post) return {}
 
   return pageMetadata({
     title: post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
-    // Blog stays English-only and unprefixed, outside the `[locale]` tree entirely.
-    locale: 'en',
-    availableIn: ['en'],
+    locale,
+    availableIn: LOCALES.filter((l) => pathExistsIn(l, `/blog/${post.slug}`)),
     type: 'article',
     publishedTime: post.datePublished,
     modifiedTime: post.dateModified,
@@ -59,25 +65,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
-  const { locale, slug } = await params
-  if (locale !== 'en') notFound()
-  const post = postBySlug(slug)
+  const { locale: rawLocale, slug } = await params
+  if (!isLocale(rawLocale)) notFound()
+  const locale = rawLocale
+  const post = postBySlugFor(locale, slug)
   if (!post || post.draft) notFound()
 
-  const Body = postBodies[post.slug]
+  const Body = postBodiesFor(locale)[post.slug]
   if (!Body) notFound()
 
   const dict = await getDictionary(locale)
+  const postPath = pathFor(locale, `/blog/${post.slug}`)
 
   // Every post links to exactly one condition or modality page, per the linking rules.
-  const target = conditionBySlug(post.linksTo) ?? serviceBySlug(post.linksTo)
-  const targetHref = conditionBySlug(post.linksTo)
-    ? `/conditions/${post.linksTo}`
-    : `/services/${post.linksTo}`
+  // A zh/ms edition links to that page's own edition; `content.test.ts` checks it exists.
+  const targetCondition = conditionBySlugFor(locale, post.linksTo)
+  const target = targetCondition ?? serviceBySlugFor(locale, post.linksTo)
+  const targetHref = pathFor(
+    locale,
+    targetCondition ? `/conditions/${post.linksTo}` : `/services/${post.linksTo}`,
+  )
+  const targetName = target ? shortTitle(locale, target.title) : ''
 
-  // Most recent other posts, excluding this one. No taxonomy exists to pick a genuinely
-  // related post by topic, so recency is the honest signal rather than a fabricated one.
-  const more = publishedPosts()
+  // Most recent other posts in the same language, excluding this one. No taxonomy exists
+  // to pick a genuinely related post by topic, so recency is the honest signal.
+  const more = publishedPostsFor(locale)
     .filter((p) => p.slug !== post.slug)
     .slice(0, 2)
 
@@ -91,12 +103,13 @@ export default async function PostPage({ params }: Props) {
           datePublished: post.datePublished,
           dateModified: post.dateModified,
           author: post.author,
+          locale,
         })}
       />
       <JsonLd
         data={breadcrumbSchema([
-          { name: 'Blog', url: '/blog' },
-          { name: post.title, url: `/blog/${post.slug}` },
+          { name: dict.blog.crumb, url: pathFor(locale, '/blog') },
+          { name: post.title, url: postPath },
         ])}
       />
       {/* Only the posts carrying structured Q&A (post.keyTakeaways / post.faqs, rendered via
@@ -112,7 +125,7 @@ export default async function PostPage({ params }: Props) {
           data={reviewedMedicalWebPage({
             name: post.title,
             description: post.description,
-            url: `/blog/${post.slug}`,
+            url: postPath,
             lastReviewed: post.lastReviewed,
             reviewer: {
               name: reviewer.name,
@@ -159,24 +172,24 @@ export default async function PostPage({ params }: Props) {
             }
           >
             <div>
-              <Eyebrow tone="light">Spine notes</Eyebrow>
+              <Eyebrow tone="light">{dict.blog.postEyebrow}</Eyebrow>
               <h1 className="mt-6 max-w-2xl text-3xl font-extrabold leading-[1.15] text-white sm:text-4xl">
                 {post.title}
               </h1>
               <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/60">
                 <span>
-                  <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
+                  <time dateTime={post.datePublished}>{formatDate(post.datePublished, locale)}</time>
                   {post.dateModified && (
                     <>
-                      {' · Updated '}
-                      <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time>
+                      {` · ${dict.blog.updated} `}
+                      <time dateTime={post.dateModified}>{formatDate(post.dateModified, locale)}</time>
                     </>
                   )}
                   {' · '}
                   {post.author}
                 </span>
                 <span className="hidden h-3 w-px bg-white/20 sm:block" aria-hidden="true" />
-                <span>{readingTime(post.slug)} min read</span>
+                <span>{dict.blog.minRead.replace('{n}', String(readingTime(post.slug, locale)))}</span>
               </div>
             </div>
 
@@ -204,23 +217,23 @@ export default async function PostPage({ params }: Props) {
 
         {more.length > 0 && (
           <section className="mt-14">
-            <Eyebrow>More from Spine notes</Eyebrow>
+            <Eyebrow>{dict.blog.moreFrom}</Eyebrow>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               {more.map((p) => (
                 <Link
                   key={p.slug}
-                  href={`/blog/${p.slug}`}
+                  href={pathFor(locale, `/blog/${p.slug}`)}
                   className="group block rounded-3xl border border-line bg-white p-6 shadow-ambient transition-shadow hover:shadow-ambient-raise"
                 >
                   <time dateTime={p.datePublished} className="label text-brand-slate">
-                    {formatDate(p.datePublished)}
+                    {formatDate(p.datePublished, locale)}
                   </time>
                   <h3 className="mt-2 text-base font-bold leading-snug">{p.title}</h3>
                   <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-muted">
                     {p.description}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-slate group-hover:gap-2.5">
-                    Read the article
+                    {dict.blog.readArticle}
                     <span aria-hidden="true">&rarr;</span>
                   </span>
                 </Link>
@@ -231,14 +244,14 @@ export default async function PostPage({ params }: Props) {
 
         {target && (
           <section className="mt-14 rounded-3xl border border-line bg-white p-8 shadow-ambient">
-            <Eyebrow>Related</Eyebrow>
-            <h2 className="mt-4 text-xl font-bold">{target.title.split(' in ')[0]}</h2>
+            <Eyebrow>{dict.blog.related}</Eyebrow>
+            <h2 className="mt-4 text-xl font-bold">{targetName}</h2>
             <p className="mt-2 leading-relaxed text-ink-muted">{target.metaDescription}</p>
             <Link
               href={targetHref}
               className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-slate"
             >
-              Read about {target.title.split(' in ')[0]}
+              {dict.blog.readAbout} {targetName}
               <span aria-hidden="true">&rarr;</span>
             </Link>
           </section>
@@ -246,10 +259,10 @@ export default async function PostPage({ params }: Props) {
 
         <p className="mt-12">
           <Link
-            href="/blog"
+            href={pathFor(locale, '/blog')}
             className="text-sm font-semibold text-brand-slate underline underline-offset-4"
           >
-            &larr; All posts
+            &larr; {dict.blog.allPosts}
           </Link>
         </p>
       </article>
@@ -257,8 +270,7 @@ export default async function PostPage({ params }: Props) {
       {/* Both render nothing when their data is absent (see ReviewedBy/References in
           components/service.tsx) — a post with no lastReviewed and no citations shows
           neither band, same contract as conditions and services. */}
-      {/* Blog stays English-only and unprefixed, outside the `[locale]` tree. */}
-      <ReviewedBy locale="en" dict={dict} date={post.lastReviewed} />
+      <ReviewedBy locale={locale} dict={dict} date={post.lastReviewed} />
       <References dict={dict} items={post.citations} />
 
       <CtaBand dict={dict} message={waMessage.article(locale, post.title)} />

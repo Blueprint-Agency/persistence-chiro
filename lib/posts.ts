@@ -1,3 +1,7 @@
+import type { Locale } from './i18n.ts'
+import { postsZh } from './posts.zh.ts'
+import { postsMs } from './posts.ms.ts'
+
 /**
  * Blog index.
  *
@@ -3177,3 +3181,27 @@ export const publishedPosts = () =>
     .sort((a, b) => b.datePublished.localeCompare(a.datePublished))
 
 export const postBySlug = (slug: string) => posts.find((p) => p.slug === slug)
+
+/**
+ * Locale dispatch, same pattern as `conditionsFor` in lib/conditions.ts. English keeps the
+ * bare exports above untouched. `zh`/`ms` are separate arrays of the same `Post` shape
+ * (lib/posts.zh.ts, lib/posts.ms.ts), keyed by the same slug, and a slug that is absent or
+ * `draft: true` there simply has no page in that locale. Bodies live in
+ * `content/blog/<locale>/<slug>.mdx` (see lib/post-content.ts).
+ *
+ * The blog was English-only until 2026-12-05. Only posts written for real zh/ms search
+ * demand get an edition: never machine-copy an English post across to fill the index.
+ */
+const postsByLocale: Record<Locale, Post[]> = {
+  en: posts,
+  zh: postsZh,
+  ms: postsMs,
+}
+
+export const postsFor = (locale: Locale) => postsByLocale[locale]
+export const publishedPostsFor = (locale: Locale) =>
+  postsFor(locale)
+    .filter((p) => !p.draft)
+    .sort((a, b) => b.datePublished.localeCompare(a.datePublished))
+export const postBySlugFor = (locale: Locale, slug: string) =>
+  postsFor(locale).find((p) => p.slug === slug)

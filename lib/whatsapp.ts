@@ -119,9 +119,14 @@ export const waMessage = {
     return `${hello}, I'd like to book an appointment with ${name}.`
   },
 
-  /** Blog post — lower intent, so this one asks rather than books. Blog is English-only. */
-  article: (locale: Locale, title: string) =>
-    `${HELLO[locale]}, I read your article "${title}" and I'd like to ask about booking an appointment.`,
+  /** Blog post — lower intent, so this one asks rather than books. */
+  article: (locale: Locale, title: string) => {
+    const hello = HELLO[locale]
+    if (locale === 'zh') return `${hello},我读了你们的文章「${title}」,想询问预约的事。`
+    if (locale === 'ms')
+      return `${hello}, saya telah membaca artikel anda "${title}" dan ingin bertanya tentang temu janji.`
+    return `${hello}, I read your article "${title}" and I'd like to ask about booking an appointment.`
+  },
 
   /** The what-to-expect / first-visit page. */
   firstVisit: (locale: Locale) => {

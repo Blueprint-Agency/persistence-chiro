@@ -45,7 +45,7 @@ export const config = {
   matcher: [
     // Everything except: Next internals, the metadata routes, and any path segment with a
     // file extension (images/fonts/etc under public/ and the app-icon conventions). Blog
-    // lives under `app/[locale]/blog` (English-only, gated in the route itself) so it IS
+    // lives under `app/[locale]/blog` (zh/ms editions exist per post, see lib/posts.ts) so it IS
     // rewritten like every other page — it needs the same root layout as everything else,
     // since Next allows only one root layout per route subtree.
     '/((?!_next/static|_next/image|favicon\\.ico|sitemap\\.xml|robots\\.txt|llms\\.txt|.*\\..*).*)',

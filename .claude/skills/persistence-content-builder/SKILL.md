@@ -664,3 +664,26 @@ both, but the reviewer still caught "unhurried", "rest whenever you need" and "p
 claims nobody had confirmed. yoga-for-stress had already shipped "About an hour", which was fixed
 here. Before writing about classes, list the confirmed facts in the reviewer's outline file. The
 yoga page's own wording is a safe source.
+
+**Blog editions in Chinese and Malay (learned 2026-12-05, the six December posts).**
+The blog was English-only until this batch; AGENTS.md "Blog editions" now records the plumbing. What
+to know when building the next one:
+- *Keyword research.* Ubersuggest `match_keywords` and `keyword_suggestions` return nothing for Chinese
+  seeds in Malaysia. Probe candidates one at a time with `keyword_overview` (language `zh` or `ms`,
+  locId 2458). Malay searchers often use the English product word ("kinesiology tape" 4,400,
+  "posture corrector" 590), so measure the English term with `language: 'ms'` before inventing a
+  Malay one ("pita kinesiologi" 10). Check each edition's keyword against that language's
+  `targetKeyword`s: 正骨 (1,600) belonged to /zh/services/chiropractic-care, so the zh "what is
+  chiropractic" edition took the question form 整骨是什么 instead.
+- *Answer layer.* Neither Firecrawl nor Ubersuggest could show AI Overview or People Also Ask text
+  for zh/ms results; say so at 8a rather than present English PAA as theirs.
+- *Word guards in other languages are crude.* The zh research-narration regex bans 研究, 试验, 证据
+  and friends in any sense, and first banned 学者, which sits inside 初学者 (beginner); it now has a
+  lookbehind. Malay writers avoided "pasti" entirely, even "pastikan".
+- *Parallel writers.* One agent per post wrote both editions, touching only its two MDX files plus an
+  entry literal in the scratchpad; the merge into lib/posts.zh.ts, lib/posts.ms.ts and
+  lib/post-content.ts stayed with the main session. A shared brief file kept the rules identical.
+  Fix one vocabulary list up front (肌肉贴, 脊椎矫正, exercise names) or the posts drift apart.
+- *Links.* An edition can only link to pages live in its language. The English posts' links to
+  other English-only posts were dropped or swapped for a zh/ms condition page.
+- *Copy inside components* (KneePainMap) sits outside the content guards: grep it by hand.

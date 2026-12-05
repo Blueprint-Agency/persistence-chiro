@@ -425,4 +425,27 @@ export type Dictionary = {
     accreditationsAriaLabel: string
     relatedConditionsAriaLabel: string
   }
+  /** Blog index and article chrome. `minRead` carries a `{n}` placeholder. */
+  blog: {
+    crumb: string
+    indexTitle: string
+    indexDescription: string
+    indexSchemaDescription: string
+    heroEyebrow: string
+    heroTitle: string
+    heroIntro: string
+    empty: string
+    latest: string
+    moreReading: string
+    everyArticle: string
+    read: string
+    readArticle: string
+    postEyebrow: string
+    updated: string
+    minRead: string
+    moreFrom: string
+    related: string
+    readAbout: string
+    allPosts: string
+  }
 }

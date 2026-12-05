@@ -119,9 +119,9 @@ angle per language on the same page (e.g. Malay physiotherapy pages target sympt
 like "sakit belakang" rather than a literal "kiropraktor" translation, which measures ~0
 volume).
 
-- **Routing:** every route, including the blog, lives under `app/[locale]/...` — even blog
-  (English-only, gated with `if (locale !== 'en') notFound()`), because Next allows only one
-  root layout per route subtree and `app/[locale]/layout.tsx` is that root layout. `proxy.ts`
+- **Routing:** every route, including the blog, lives under `app/[locale]/...`, because Next
+  allows only one root layout per route subtree and `app/[locale]/layout.tsx` is that root
+  layout. `proxy.ts`
   rewrites any unprefixed request to `/en/...` internally via `NextResponse.rewrite` so
   English stays invisible in the URL bar; a direct hit on `/en/*` 308s back to the unprefixed
   path. `lib/i18n.ts` is the single source of truth for the locale list (`LOCALES`, `Locale`,
@@ -145,6 +145,18 @@ volume).
   the one exception: `lib/clinic.ts` keeps the roster (name/role/credentials — facts, never
   translated) and reads locale-specific prose via `bioFor(locale, slug)` /
   `hasBioFor(locale, slug)`, backed by `lib/practitioner-bios.zh.ts` / `.ms.ts`.
+- **Blog editions (since 2026-12-05).** A post can have a zh/ms edition at `/zh/blog/<slug>` /
+  `/ms/blog/<slug>`: an entry in `lib/posts.zh.ts` / `lib/posts.ms.ts` (same `Post` shape and
+  slug, `postsFor(locale)` / `postBySlugFor(locale, slug)` on `lib/posts.ts`), a body in
+  `content/blog/<locale>/<slug>.mdx`, and a static import in `postBodiesFor` in
+  `lib/post-content.ts`. Post components take `locale` as a prop in MDX
+  (`<FaqList slug="x" locale="zh" />`, also `KeyTakeawayList`, `InlineQualifier`,
+  `EditorialIndex`, `TapTiles`, `KneePainMap`). A language's `/blog` index exists once it has one
+  published post. An edition is written for that language's own keyword and SERP, never
+  machine-copied from the English to fill the index, and it keeps every block of the English
+  (tables, figures, takeaways, FAQ). Its internal links go only to pages live in that
+  language. `content.test.ts` runs the banned-word, dash and research-narration guards on
+  editions too (zh bans 研究/试验/证据/文献…, ms bans kajian/penyelidikan/bukti…, in any sense).
 - **Slugs stay byte-identical across locales** (`/zh/conditions/back-pain`, never a
   transliterated slug) — a deliberate phase-1 simplification, not a permanent rule. Revisit
   only with real evidence a localized slug would outperform it.

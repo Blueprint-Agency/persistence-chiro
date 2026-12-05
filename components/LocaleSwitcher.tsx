@@ -22,7 +22,7 @@ const unprefixed = (pathname: string) => pathname.replace(LOCALE_PREFIX, '') || 
 
 /**
  * Links to the *same page* in each other locale when that page exists there, and to that
- * locale's homepage when it does not (a zh/ms page still in `draft`, the English-only blog).
+ * locale's homepage when it does not (a zh/ms page still in `draft`, a post with no edition in that language).
  *
  * A client component on purpose. The alternative that keeps this a server component is
  * reading the request URL via `next/headers` from the layout that hosts the Header, and

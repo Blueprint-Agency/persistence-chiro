@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react'
 
+import type { Locale } from './i18n'
+
 /**
  * slug -> MDX body component.
  *
@@ -50,6 +52,18 @@ import LessPainMoreGain from '@/content/blog/less-pain-more-gain-with-regular-ch
 import SleepingWell from '@/content/blog/sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep.mdx'
 import SpikeHigher from '@/content/blog/spike-higher-play-longer.mdx'
 import ThreeYears from '@/content/blog/three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community.mdx'
+import BeginnerYogaPosesZh from '@/content/blog/zh/beginner-yoga-poses.mdx'
+import KneePainExercisesZh from '@/content/blog/zh/knee-pain-exercises.mdx'
+import WhatIsChiropracticZh from '@/content/blog/zh/what-is-chiropractic.mdx'
+import DoPostureCorrectorsWorkZh from '@/content/blog/zh/do-posture-correctors-work.mdx'
+import YogaForStressZh from '@/content/blog/zh/yoga-for-stress.mdx'
+import KinesiologyTapeZh from '@/content/blog/zh/kinesiology-tape.mdx'
+import BeginnerYogaPosesMs from '@/content/blog/ms/beginner-yoga-poses.mdx'
+import KneePainExercisesMs from '@/content/blog/ms/knee-pain-exercises.mdx'
+import WhatIsChiropracticMs from '@/content/blog/ms/what-is-chiropractic.mdx'
+import DoPostureCorrectorsWorkMs from '@/content/blog/ms/do-posture-correctors-work.mdx'
+import YogaForStressMs from '@/content/blog/ms/yoga-for-stress.mdx'
+import KinesiologyTapeMs from '@/content/blog/ms/kinesiology-tape.mdx'
 
 export const postBodies: Record<string, ComponentType> = {
   'gonstead-technique': GonsteadTechnique,
@@ -97,3 +111,34 @@ export const postBodies: Record<string, ComponentType> = {
   'three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community':
     ThreeYears,
 }
+
+/**
+ * Chinese and Malay bodies, `content/blog/<locale>/<slug>.mdx`. Same static-import rule as
+ * above. A slug here needs a matching entry in lib/posts.zh.ts / lib/posts.ms.ts, and
+ * `content.test.ts` checks every published edition has a body.
+ */
+const postBodiesZh: Record<string, ComponentType> = {
+  'beginner-yoga-poses': BeginnerYogaPosesZh,
+  'knee-pain-exercises': KneePainExercisesZh,
+  'what-is-chiropractic': WhatIsChiropracticZh,
+  'do-posture-correctors-work': DoPostureCorrectorsWorkZh,
+  'yoga-for-stress': YogaForStressZh,
+  'kinesiology-tape': KinesiologyTapeZh,
+}
+
+const postBodiesMs: Record<string, ComponentType> = {
+  'beginner-yoga-poses': BeginnerYogaPosesMs,
+  'knee-pain-exercises': KneePainExercisesMs,
+  'what-is-chiropractic': WhatIsChiropracticMs,
+  'do-posture-correctors-work': DoPostureCorrectorsWorkMs,
+  'yoga-for-stress': YogaForStressMs,
+  'kinesiology-tape': KinesiologyTapeMs,
+}
+
+const postBodiesByLocale: Record<Locale, Record<string, ComponentType>> = {
+  en: postBodies,
+  zh: postBodiesZh,
+  ms: postBodiesMs,
+}
+
+export const postBodiesFor = (locale: Locale) => postBodiesByLocale[locale]

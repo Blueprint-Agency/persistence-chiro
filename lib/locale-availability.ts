@@ -22,6 +22,7 @@ import { LOCALES, type Locale } from './i18n'
 import { conditionBySlugFor, conditionsFor, publishedConditionsFor } from './conditions'
 import { serviceBySlugFor, servicesFor, publishedServicesFor } from './services'
 import { hasBioFor, practitioners } from './clinic'
+import { postBySlugFor, publishedPosts, publishedPostsFor } from './posts'
 
 const STATIC_LOCALIZED_PATHS = new Set([
   '/',
@@ -45,6 +46,15 @@ export function pathExistsIn(locale: Locale, path: string): boolean {
   const serviceSlug = path.match(/^\/services\/([^/]+)$/)?.[1]
   if (serviceSlug) return Boolean(serviceBySlugFor(locale, serviceSlug))
   if (path === '/services') return publishedServicesFor(locale).length > 0
+
+  // A post edition is live when its locale entry exists and is not a draft. The index
+  // exists once the locale has at least one, so `/zh/blog` never renders empty.
+  const postSlug = path.match(/^\/blog\/([^/]+)$/)?.[1]
+  if (postSlug) {
+    const post = postBySlugFor(locale, postSlug)
+    return Boolean(post && !post.draft)
+  }
+  if (path === '/blog') return publishedPostsFor(locale).length > 0
 
   const practitionerSlug = path.match(/^\/about\/([^/]+)$/)?.[1]
   if (practitionerSlug) return hasBioFor(locale, practitionerSlug)
@@ -75,6 +85,8 @@ export function localizedPaths(): LocalizedPaths {
     ...conditionsFor('en').map((c) => `/conditions/${c.slug}`),
     ...servicesFor('en').map((s) => `/services/${s.slug}`),
     ...practitioners.map((p) => `/about/${p.slug}`),
+    '/blog',
+    ...publishedPosts().map((p) => `/blog/${p.slug}`),
   ]
   const out = {} as Record<Exclude<Locale, 'en'>, string[]>
   for (const locale of LOCALES) {

@@ -3,7 +3,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { publishedPosts } from '@/lib/posts'
+import { publishedPostsFor } from '@/lib/posts'
+import { LOCALES, isLocale, pathFor, type Locale } from '@/lib/i18n'
+import { pathExistsIn } from '@/lib/locale-availability'
 import { readingTime } from '@/lib/reading-time'
 import { JsonLd } from '@/components/JsonLd'
 import { breadcrumbSchema, collectionPageSchema } from '@/lib/schema'
@@ -12,54 +14,66 @@ import { getDictionary } from '@/lib/dictionaries'
 import { CtaBand, Eyebrow, PageHero, Vertebrae } from '@/components/ui'
 import { waMessage } from '@/lib/whatsapp'
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Chiropractic & Spinal Health Blog',
-  description:
-    'Articles on back pain, muscle knots, posture, sleep and sports injury, written by the registered chiropractors at our clinic in Cheras, Kuala Lumpur.',
-  path: '/blog',
-  // Blog stays English-only and unprefixed, outside the `[locale]` tree entirely.
-  locale: 'en',
-  availableIn: ['en'],
-})
+type Props = { params: Promise<{ locale: string }> }
 
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-
-export default async function BlogIndex({ params }: { params: Promise<{ locale: string }> }) {
+/**
+ * One index per language, listing only that language's posts. A zh/ms index exists once
+ * that locale has a published post (`pathExistsIn`), so `/zh/blog` never renders empty.
+ */
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  // Blog is English-only, always at the unprefixed `/blog` — colocated under `[locale]`
-  // only because Next allows one root layout per route subtree, not because it varies by
-  // locale. See proxy.ts.
-  if (locale !== 'en') notFound()
+  if (!isLocale(locale) || !pathExistsIn(locale, '/blog')) return {}
   const dict = await getDictionary(locale)
+  return pageMetadata({
+    title: dict.blog.indexTitle,
+    description: dict.blog.indexDescription,
+    path: '/blog',
+    locale,
+    availableIn: LOCALES.filter((l) => pathExistsIn(l, '/blog')),
+  })
+}
 
-  const posts = publishedPosts()
+const formatDate = (iso: string, locale: Locale) =>
+  new Date(iso).toLocaleDateString(
+    { en: 'en-GB', zh: 'zh-MY', ms: 'ms-MY' }[locale],
+    { day: 'numeric', month: 'short', year: 'numeric' },
+  )
+
+export default async function BlogIndex({ params }: Props) {
+  const { locale: rawLocale } = await params
+  if (!isLocale(rawLocale) || !pathExistsIn(rawLocale, '/blog')) notFound()
+  const locale = rawLocale
+  const dict = await getDictionary(locale)
+  const href = (slug: string) => pathFor(locale, `/blog/${slug}`)
+  const minRead = (slug: string) =>
+    dict.blog.minRead.replace('{n}', String(readingTime(slug, locale)))
+
+  const posts = publishedPostsFor(locale)
   const [featured, ...rest] = posts
 
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: 'Blog', url: '/blog' }])} />
+      <JsonLd data={breadcrumbSchema([{ name: dict.blog.crumb, url: pathFor(locale, '/blog') }])} />
       {posts.length > 0 && (
         <JsonLd
           data={collectionPageSchema({
-            name: 'Chiropractic & Spinal Health Blog',
-            description:
-              'Articles on back pain, posture, sports injury and spinal health from registered chiropractors in Cheras, Kuala Lumpur.',
-            url: '/blog',
-            items: posts.map((p) => ({ name: p.title, url: `/blog/${p.slug}` })),
+            name: dict.blog.indexTitle,
+            description: dict.blog.indexSchemaDescription,
+            url: pathFor(locale, '/blog'),
+            items: posts.map((p) => ({ name: p.title, url: href(p.slug) })),
           })}
         />
       )}
 
       <PageHero
-        eyebrow="From the clinic"
-        title="Spine notes"
-        intro="Articles on spinal health, posture and recovery, written by our own chiropractors in Cheras."
+        eyebrow={dict.blog.heroEyebrow}
+        title={dict.blog.heroTitle}
+        intro={dict.blog.heroIntro}
       />
 
       {!featured ? (
         <section className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
-          <p className="text-ink-muted">Posts are being migrated.</p>
+          <p className="text-ink-muted">{dict.blog.empty}</p>
         </section>
       ) : (
         <>
@@ -70,12 +84,12 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
               image slot pretending to be one. */}
           <section className="border-y border-line bg-white">
             <div className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
-              <Eyebrow>Latest</Eyebrow>
+              <Eyebrow>{dict.blog.latest}</Eyebrow>
 
               {featured.heroImage ? (
                 <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
                   <div>
-                    <Link href={`/blog/${featured.slug}`} className="group">
+                    <Link href={href(featured.slug)} className="group">
                       <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">
                         {featured.title}
                       </h2>
@@ -84,18 +98,18 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
                       </p>
                       <div className="mt-6 flex items-center gap-4 text-sm text-ink-muted">
                         <time dateTime={featured.datePublished}>
-                          {formatDate(featured.datePublished)}
+                          {formatDate(featured.datePublished, locale)}
                         </time>
                         <span className="h-3 w-px bg-line" aria-hidden="true" />
-                        <span>{readingTime(featured.slug)} min read</span>
+                        <span>{minRead(featured.slug)}</span>
                       </div>
                       <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-slate group-hover:gap-2.5">
-                        Read the article
+                        {dict.blog.readArticle}
                         <span aria-hidden="true">&rarr;</span>
                       </span>
                     </Link>
                   </div>
-                  <Link href={`/blog/${featured.slug}`} tabIndex={-1} aria-hidden="true">
+                  <Link href={href(featured.slug)} tabIndex={-1} aria-hidden="true">
                     <Image
                       src={featured.heroImage!.src}
                       alt=""
@@ -108,7 +122,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
                 </div>
               ) : (
                 <Link
-                  href={`/blog/${featured.slug}`}
+                  href={href(featured.slug)}
                   className="group mt-8 block overflow-hidden rounded-3xl bg-brand-slate-deep p-10 lg:p-14"
                 >
                   <Vertebrae className="text-brand-gold" />
@@ -120,13 +134,13 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
                   </p>
                   <div className="mt-6 flex items-center gap-4 text-sm text-white/60">
                     <time dateTime={featured.datePublished}>
-                      {formatDate(featured.datePublished)}
+                      {formatDate(featured.datePublished, locale)}
                     </time>
                     <span className="h-3 w-px bg-white/20" aria-hidden="true" />
-                    <span>{readingTime(featured.slug)} min read</span>
+                    <span>{minRead(featured.slug)}</span>
                   </div>
                   <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:gap-2.5">
-                    Read the article
+                    {dict.blog.readArticle}
                     <span aria-hidden="true">&rarr;</span>
                   </span>
                 </Link>
@@ -139,9 +153,9 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
               <div className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
                 <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
                   <div>
-                    <Eyebrow>More reading</Eyebrow>
+                    <Eyebrow>{dict.blog.moreReading}</Eyebrow>
                     <h2 className="mt-5 text-2xl font-extrabold leading-tight sm:text-3xl">
-                      Every article from the clinic
+                      {dict.blog.everyArticle}
                     </h2>
                   </div>
 
@@ -150,7 +164,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
                       return (
                         <Link
                           key={p.slug}
-                          href={`/blog/${p.slug}`}
+                          href={href(p.slug)}
                           className="group flex items-center gap-6 py-6"
                         >
                           {p.heroImage && (
@@ -165,7 +179,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
                           )}
                           <div className="min-w-0 flex-1">
                             <time dateTime={p.datePublished} className="label text-brand-slate">
-                              {formatDate(p.datePublished)}
+                              {formatDate(p.datePublished, locale)}
                             </time>
                             <h3 className="mt-1.5 text-lg font-bold leading-snug">{p.title}</h3>
                             <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted">
@@ -173,7 +187,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
                             </p>
                           </div>
                           <span className="hidden flex-none items-center gap-1.5 text-sm font-semibold text-brand-slate group-hover:gap-2.5 sm:inline-flex">
-                            Read
+                            {dict.blog.read}
                             <span aria-hidden="true">&rarr;</span>
                           </span>
                         </Link>
