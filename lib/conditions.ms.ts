@@ -2372,4 +2372,245 @@ export const conditionsMs: Condition[] = [
     // Malay-speaking reviewer.
     draft: false,
   },
+  {
+    slug: 'knee-pain',
+    title: 'Jagaan Sakit Lutut di Cheras, Kuala Lumpur',
+    metaTitle: 'Jagaan Sakit Lutut di Cheras, KL',
+    metaDescription:
+      'Sakit lutut semasa naik tangga, mencangkung atau selepas bersukan? Punca sakit lutut dinilai di Cheras, Maluri, bersama pinggul, belakang dan kaki anda.',
+    // pc064 edisi Melayu (2026-12-09). Ubersuggest (locId 2458, bahasa ms, 2026-12-09): "sakit
+    // lutut" seperti ditaip memberi 0, tetapi susunan "lutut sakit" 590/bulan (SD 27, tetap
+    // sepanjang tahun) dan "punca sakit lutut" 480 (SD 18); "sakit lutut belakang" 10. Google
+    // menyimpan permintaan istilah utama di bawah susunan lain, jadi targetKeyword kekal "sakit
+    // lutut" (frasa semula jadi dan yang ditinggalkan oleh edisi ms artikel senaman, yang
+    // mengambil "senaman sakit lutut" 110). Bahagian punca menjawab "punca sakit lutut". SERP
+    // Melayu ialah klinik fisioterapi tempatan, Klinik Vista dan banyak hantaran Facebook; tiada
+    // yang menyenaraikan tanda bahaya penuh atau menyatakan apa yang pelarasan tidak boleh buat
+    // untuk lutut. Ilustrasi sama seperti edisi Inggeris (AI), jadi alt tiada Cheras.
+    targetKeyword: 'sakit lutut',
+    related: ['hip-pain', 'sciatica', 'back-pain'],
+    helpedBy: ['physiotherapy', 'sports-injury-rehabilitation', 'chiropractic-care'],
+
+    intro:
+      'Sakit lutut ialah sakit di dalam atau di sekitar sendi lutut, sama ada di depan sekitar tempurung lutut, di tepi dalam atau luar, atau di belakang lutut. Kebanyakannya datang dari tiga punca: sendi yang haus secara beransur-ansur, tempurung lutut dan paha yang menanggung beban lebih daripada yang mampu, atau terseliuh yang menegangkan ligamen atau meniskus, iaitu pad rawan di dalam lutut. Ada juga sakit lutut yang sebenarnya bermula dari pinggul atau pinggang bawah. Kebanyakan sakit lutut harian cenderung beransur kurang dengan gabungan aktiviti yang betul dan latihan kekuatan, dan penilaian membantu kami mengenal pasti jenis yang anda alami serta sama ada anda perlu berjumpa doktor atau membuat imbasan dahulu.',
+    symptoms: [
+      'Sakit di depan lutut ketika turun tangga, mencangkung atau bangun dari kerusi rendah',
+      'Lenguh di bahagian dalam lutut selepas berjalan jauh atau berdiri sepanjang hari',
+      'Lutut kaku pada waktu pagi atau selepas duduk, dan longgar semula apabila mula bergerak',
+      'Lutut membengkak atau terasa tegang selepas aktiviti',
+      'Lutut berbunyi, tersekat atau terasa seperti hendak terlipat',
+      'Sakit di bahagian luar lutut yang semakin kuat semasa berlari',
+      'Tidak selesa ketika melutut, sujud, duduk bersila atau menggunakan tandas cangkung',
+      'Sakit lutut yang datang bersama lenguh di pinggul, paha atau pinggang bawah',
+    ],
+    causes: [
+      {
+        heading: 'Sendi lutut yang haus (osteoartritis lutut)',
+        image: { src: '/img/knee-cause-wear.webp', alt: 'Ilustrasi seorang wanita berambut kelabu menuruni tangga di sebelah pemegang tangga, dengan cahaya keemasan di lututnya' },
+        body: 'Selepas umur sekitar 45 tahun, punca sakit lutut yang paling lazim ialah perubahan beransur-ansur pada rawan dan tulang sendi, biasanya di bahagian dalam lutut. Ia cenderung membawa kekakuan pagi yang hilang dalam setengah jam, sakit semasa naik turun tangga dan selepas berjalan jauh, dan kadang kala bengkak ringan. Ia biasanya boleh dikenal pasti melalui sejarah dan pemeriksaan tanpa X-ray. Rupa lutut pada imbasan dan tahap sakitnya selalunya tidak sepadan, dan lutut yang mengalami osteoartritis masih boleh menjadi lebih kuat dan lebih selesa.',
+      },
+      {
+        heading: 'Sakit tempurung lutut akibat beban (sakit patelofemoral)',
+        image: { src: '/img/knee-cause-kneecap.webp', alt: 'Ilustrasi seorang wanita muda berjoging dari sisi, dengan cahaya keemasan di sebelah lututnya' },
+        body: 'Lenguh tumpul di sekitar atau di belakang tempurung lutut yang bertambah semasa naik turun tangga, mencangkung, berlari, atau selepas duduk lama dengan lutut dibengkokkan. Ia lazim dalam kalangan remaja dan orang dewasa bawah 40 tahun. Sendi itu sendiri biasanya sihat; tempurung lutut dan otot paha diminta menanggung lebih daripada yang mampu, selalunya selepas latihan ditambah secara mendadak atau apabila otot pinggul lemah. Sakit tepat di bawah tempurung lutut yang bertambah dengan sukan melompat lebih kerap datang dari tendon patela.',
+      },
+      {
+        heading: 'Terseliuh atau hentakan (kecederaan meniskus dan ligamen)',
+        image: { src: '/img/knee-cause-twist.webp', alt: 'Ilustrasi seorang lelaki muda berpusing tajam dengan bola di kakinya, sebelah lututnya bengkok ke dalam, dengan cahaya keemasan di lutut itu' },
+        body: 'Berpusing secara tiba-tiba dengan kaki tertanam di lantai semasa futsal, badminton atau bola keranjang boleh menyeliuhkan ligamen atau mengoyakkan meniskus. Bengkak dalam beberapa jam, bunyi "pop" ketika kejadian, atau lutut yang tersekat atau terlipat ialah tanda yang menghala ke sini, dan ia patut dinilai segera. Selepas umur 50 tahun, koyakan meniskus selalunya datang daripada haus secara beransur-ansur dan bukan satu kecederaan, dan banyak yang kelihatan pada imbasan lutut yang langsung tidak sakit.',
+      },
+      {
+        heading: 'Sakit yang datang dari pinggul atau pinggang bawah',
+        image: { src: '/img/knee-cause-hip.webp', alt: 'Ilustrasi seorang lelaki berdiri dari sisi dengan sebelah tangan di pinggul, dengan cahaya keemasan di pinggul' },
+        body: 'Sendi pinggul dan saraf dari pinggang bawah kedua-duanya boleh menghantar sakit ke lutut, sedangkan lutut itu sendiri diperiksa dan didapati baik. Pinggul yang kaku atau haus selalunya merujuk sakit ke depan paha dan lutut, manakala saraf yang teriritasi di pinggang bawah boleh membawa sakit melepasi lutut bersama rasa kebas semut. Bagi kanak-kanak atau remaja yang sakit lutut dan berjalan tempang, pinggul mesti diperiksa oleh doktor, kerana plat pertumbuhan yang tergelincir di hujung atas tulang paha boleh muncul sebagai sakit lutut.',
+      },
+    ],
+    approach: [
+      {
+        heading: 'Kami memeriksa lutut, pinggul, pinggang bawah dan kaki',
+        body: 'Lawatan pertama anda bermula dengan sejarah: bagaimana ia bermula, di mana sakitnya dan apa yang mengubahnya. Lutut kemudian diperiksa untuk bengkak, pergerakan, ligamen, meniskus dan tempurung lutut, dan kami melihat cara anda mencangkung, melangkah dan berjalan. Penilaian Gonstead pada pinggang bawah dan pelvis serta pemeriksaan pinggul dan kaki dibuat bersama, kerana sakit yang dirasa di lutut tidak semestinya bermula di situ.',
+      },
+      {
+        heading: 'Imbasan hanya apabila ia akan mengubah pelan',
+        body: 'Kebanyakan sakit lutut boleh difahami melalui pemeriksaan. Jika lutut yang tersekat, kecederaan ligamen atau meniskus yang disyaki, atau lutut yang tidak beransur pulih memerlukan X-ray atau MRI, kami akan mengaturkannya atau merujuk anda. Sebarang imbasan yang anda sudah ada akan dibaca bersama dapatan pemeriksaan kami, kerana haus dan koyakan pada laporan selalunya tidak sepadan dengan sakit.',
+      },
+      {
+        heading: 'Pemulihan lutut diketuai bahagian fisioterapi kami',
+        body: 'Kebanyakan kerja untuk lutut yang sakit ialah kekuatan dan beban: otot paha, pinggul dan betis, kembali secara berperingkat kepada tangga, mencangkung, berlari atau sukan, dan had yang munasabah dalam tempoh itu. Jagaan secara tangan ditambah apabila ia membantu sakit dan pergerakan, dan bagi kecederaan sukan, kembali bermain dibuat berperingkat dan bukan sekali gus.',
+      },
+      {
+        heading: 'Jagaan kiropraktik apabila pinggul, pelvis atau pinggang bawah terlibat',
+        body: 'Jika penilaian mendapati pinggang bawah atau pelvis terhad pergerakannya dan berkait dengan sakit lutut anda, segmen itu mungkin dilaras dengan tangan sebagai sebahagian daripada pelan. Pelarasan tidak membaiki rawan atau meniskus yang koyak, dan kami tidak akan membayangkan sebaliknya.',
+      },
+      {
+        heading: 'Bila kami menghantar anda kepada doktor dahulu',
+        body: 'Lutut yang panas dan bengkak bersama demam, kaki yang tidak boleh menampung berat badan selepas cedera, lutut yang tersekat, atau betis yang bengkak dan sakit apabila disentuh bukan untuk kami uruskan dahulu. Kami akan merujuk anda kepada doktor atau jabatan kecemasan, dan menyambung semula selepas itu di mana kami boleh membantu.',
+      },
+    ],
+    redFlags: [
+      'Lutut merah, panas dan bengkak bersama demam atau rasa tidak sihat, yang boleh jadi jangkitan sendi. Pergi ke jabatan kecemasan',
+      'Anda langsung tidak boleh menampung berat badan pada kaki itu, atau lutut kelihatan berubah bentuk, selepas jatuh atau cedera',
+      'Betis yang bengkak, panas atau sakit apabila disentuh. Hubungi 999 jika anda juga sesak nafas atau sakit dada',
+      'Lutut yang tersekat dan tidak boleh diluruskan',
+      'Bengkak yang naik dalam beberapa jam selepas terseliuh atau bunyi "pop"',
+      'Sakit teruk secara tiba-tiba pada lutut yang merah dan panas tanpa kecederaan, yang boleh jadi gout atau jangkitan',
+      'Kanak-kanak atau remaja yang sakit lutut dan berjalan tempang, atau sakit lutut yang membuatnya terjaga pada waktu malam',
+      'Sakit lutut bersama demam, berat badan turun tanpa sebab, sejarah kanser, atau sakit malam berterusan yang tidak reda dengan apa-apa',
+      'Kebas, semut-semut atau lemah pada kaki atau tapak kaki yang semakin teruk',
+    ],
+    faqs: [
+      {
+        q: 'Bolehkah kiropraktor membantu sakit lutut?',
+        a: 'Kadang kala, dan ia bergantung kepada apa yang menyebabkannya. Kiropraktor boleh menilai lutut bersama pinggul, pelvis dan pinggang bawah, dan melaras kawasan itu jika ia sebahagian daripada masalah. Apa yang kiropraktor tidak boleh buat ialah membaiki rawan yang haus atau meniskus yang koyak, dan tiada siapa patut menjanjikannya kepada anda. Kebanyakan sakit lutut juga memerlukan latihan kekuatan, sebab itulah bahagian fisioterapi kami mengetuai bahagian pelan itu.',
+        links: [{ phrase: 'bahagian fisioterapi kami', href: '/services/physiotherapy' }],
+      },
+      {
+        q: 'Bilakah sakit lutut perlu diperiksa?',
+        a: 'Jika ia tidak berkurang selepas dua atau tiga minggu aktiviti yang munasabah, asyik berulang, atau menghalang anda naik tangga, bekerja atau bersukan, dapatkan penilaian. Datang lebih awal selepas terseliuh yang membengkak atau berbunyi "pop", atau jika lutut tersekat atau terlipat. Mana-mana tanda bahaya di halaman ini bermakna berjumpa doktor dahulu.',
+      },
+      {
+        q: 'Perlukah saya buat X-ray atau MRI untuk sakit lutut?',
+        a: 'Selalunya tidak. Kebanyakan sakit lutut boleh difahami melalui sejarah dan pemeriksaan, dan osteoartritis pada mereka yang berumur 45 tahun ke atas biasanya boleh dikenal pasti tanpa imbasan. Imbasan masuk akal selepas kecederaan yang teruk, untuk lutut yang tersekat, atau apabila sakit tidak reda dan keputusannya akan mengubah pelan. Haus dan koyakan meniskus kelihatan pada imbasan banyak lutut yang tidak sakit, jadi laporan sentiasa dibaca bersama pemeriksaan.',
+      },
+      {
+        q: 'Kenapa lutut saya sakit semasa turun tangga?',
+        a: 'Turun tangga membebankan tempurung lutut dan depan paha lebih daripada hampir semua perkara lain yang anda buat dalam sehari, jadi ia selalunya perkara pertama yang menjadi sukar akibat sakit tempurung lutut dan osteoartritis awal. Berpaut pada pemegang tangga dan turun dengan kaki yang sakit dahulu boleh mengurangkan sedikit tekanan buat masa ini. Menguatkan otot paha dan pinggul biasanya memudahkan tangga dalam beberapa minggu, dan panduan senaman sakit lutut kami menunjukkan di mana hendak bermula.',
+        links: [{ phrase: 'panduan senaman sakit lutut kami', href: '/blog/knee-pain-exercises' }],
+      },
+      {
+        q: 'Bolehkah sakit lutut datang dari pinggul atau pinggang saya?',
+        a: 'Boleh. Pinggul yang kaku atau haus boleh merujuk sakit ke depan paha dan lutut, dan saraf yang teriritasi di pinggang bawah boleh menghantar sakit melepasi lutut, selalunya bersama kebas atau semut-semut. Kanak-kanak atau remaja yang sakit lutut dan berjalan tempang perlu diperiksa pinggulnya oleh doktor. Jika sakit lutut anda datang bersama lenguh pinggul atau pinggang, halaman kami tentang sakit pinggul dan sakit saraf kaki menerangkan corak itu.',
+        links: [
+          { phrase: 'sakit pinggul', href: '/conditions/hip-pain' },
+          { phrase: 'sakit saraf kaki', href: '/conditions/sciatica' },
+        ],
+      },
+      {
+        q: 'Berbaloikah memakai knee guard atau pita lutut?',
+        a: 'Ia boleh membuat lutut yang sakit terasa lebih disokong untuk berjalan, bermain atau hari yang panjang, dan sesetengah orang mendapatinya berguna semasa membina kekuatan. Kedua-duanya tidak mengubah punca, dan memakai pendakap sepanjang hari boleh menyebabkan otot di sekeliling lutut kurang bekerja. Panduan kinesiology tape kami menerangkan apa yang pita boleh dan tidak boleh buat.',
+        links: [{ phrase: 'Panduan kinesiology tape kami', href: '/blog/kinesiology-tape' }],
+      },
+      {
+        q: 'Adakah osteoartritis lutut saya akan terus bertambah teruk?',
+        a: 'Tidak semestinya, dan bagi kebanyakan orang bukan dengan cepat. Osteoartritis lutut cenderung berubah perlahan, dengan tempoh baik dan tempoh sakit berulang, dan ia tidak semestinya bertambah teruk. Kekuatan, kekal aktif dan berat badan yang sihat ialah perkara dalam kawalan anda. Pembedahan atau penggantian sendi biasanya dipertimbangkan apabila sakit dan fungsi kekal teruk walaupun selepas tempoh jagaan konservatif yang baik.',
+      },
+    ],
+    keyTakeaways: [
+      {
+        q: 'Apakah punca sakit lutut yang biasa?',
+        a: 'Paling kerap, sendi yang haus (osteoartritis) selepas 45 tahun, sakit tempurung lutut akibat beban dalam kalangan orang muda yang aktif, atau terseliuh yang menegangkan ligamen atau meniskus. Ada sakit lutut yang bermula dari pinggul atau pinggang bawah.',
+      },
+      {
+        q: 'Adakah sakit lutut serius?',
+        a: 'Biasanya tidak. Kebanyakan sakit lutut bersifat mekanikal dan beransur kurang dengan masa dan aktiviti yang betul. Lutut yang merah, panas dan bengkak bersama demam, kaki yang tidak boleh menampung berat badan selepas cedera, lutut yang tersekat, atau betis yang bengkak dan sakit perlu berjumpa doktor dahulu.',
+      },
+      {
+        q: 'Apakah yang paling membantu sakit lutut?',
+        a: 'Bagi kebanyakan sakit lutut harian, kekal aktif dalam had yang selesa dan membina kekuatan otot paha, pinggul dan betis. Jagaan secara tangan dan pelarasan mungkin membantu sakit dan pergerakan bersama latihan itu, bukan menggantikannya.',
+      },
+      {
+        q: 'Perlukah surat rujukan, dan apa berlaku pada lawatan pertama?',
+        a: 'Surat rujukan tidak diperlukan. Lawatan pertama kebanyakannya penilaian lutut, pinggul, pinggang bawah dan kaki, dengan imbasan diatur hanya apabila ia akan mengubah pelan.',
+      },
+      {
+        q: 'Bilakah anda dibuka?',
+        a: 'Tujuh hari seminggu, di Sunway Velocity, Maluri. Isnin hingga Khamis dan Sabtu sehingga 8 malam, Jumaat sehingga 5 petang, Ahad sehingga 3 petang.',
+      },
+    ],
+    qualifierConcerns: [
+      'Lutut saya sakit semasa naik tangga atau mencangkung',
+      'Lutut saya membengkak atau terasa tidak stabil',
+      'Lutut saya cedera semasa bersukan',
+      'Saya diberitahu ada osteoartritis lutut',
+      'Lutut dan pinggul atau pinggang saya lenguh bersama',
+    ],
+    citations: [
+      {
+        claim:
+          'Dapatkan nasihat segera jika lutut sangat sakit, anda tidak boleh menggerakkannya atau menampung sebarang berat padanya, ia sangat bengkak atau berubah bentuk, ia tersekat, terlipat atau berbunyi dengan sakit, atau anda demam sangat tinggi dengan kemerahan atau panas di sekitar lutut, yang boleh jadi tanda jangkitan.',
+        source: 'NHS, Knee pain',
+        url: 'https://www.nhs.uk/symptoms/knee-pain/',
+      },
+      {
+        claim:
+          'Osteoartritis boleh didiagnosis secara klinikal tanpa imbasan pada orang berumur 45 tahun ke atas yang mengalami sakit sendi berkaitan aktiviti dan sama ada tiada kekakuan sendi pada waktu pagi atau kekakuan yang tidak melebihi 30 minit.',
+        source: 'National Institute for Health and Care Excellence (NICE), guideline NG226, Osteoarthritis in over 16s: diagnosis and management (2022)',
+        url: 'https://www.nice.org.uk/guidance/ng226/chapter/Recommendations',
+      },
+      {
+        claim:
+          'Dalam sampel komuniti orang dewasa berumur 50 hingga 90 tahun, koyakan meniskus pada MRI adalah lazim dan bertambah dengan usia, dan 61% daripada mereka yang mempunyai koyakan tidak mengalami sakit, lenguh atau kekakuan lutut dalam sebulan sebelumnya.',
+        source: 'Englund et al. (2008), New England Journal of Medicine, Framingham Study',
+        url: 'https://doi.org/10.1056/NEJMoa0800777',
+      },
+      {
+        claim:
+          'Slipped capital femoral epiphysis ialah gangguan pinggul paling lazim dalam kalangan remaja, dan gelinciran yang stabil biasanya menyebabkan sakit sekali-sekala di pangkal paha, pinggul, lutut atau paha selama beberapa minggu atau bulan, selalunya bersama berjalan tempang.',
+        source: 'OrthoInfo, American Academy of Orthopaedic Surgeons, Slipped Capital Femoral Epiphysis',
+        url: 'https://www.orthoinfo.org/bodypart/hip-thigh/slipped-capital-femoral-epiphysis-scfe/',
+      },
+    ],
+    comparison: {
+      heading: 'Osteoartritis lutut, sakit tempurung lutut, kecederaan lutut, atau sakit dari pinggul atau pinggang?',
+      intro:
+        'Sakit lutut ada beberapa punca yang lazim, dan cara ia bermula biasanya petunjuk yang paling berguna. Ini panduan kasar, dan lajur yang berpautan membawa anda ke halaman yang menerangkan corak itu dengan penuh.',
+      columns: [
+        'Osteoartritis lutut',
+        'Sakit tempurung lutut',
+        'Terseliuh atau hentakan',
+        { label: 'Sakit dari pinggul atau pinggang', href: '/conditions/hip-pain' },
+      ],
+      rows: [
+        {
+          label: 'Siapa yang biasa mengalaminya',
+          cells: [
+            'Orang dewasa lebih 45 tahun',
+            'Remaja dan orang dewasa aktif bawah 40 tahun',
+            'Pemain sukan yang banyak berpusing',
+            'Orang dewasa dengan masalah pinggul atau pinggang, atau kanak-kanak yang tempang',
+          ],
+        },
+        {
+          label: 'Bagaimana ia bermula',
+          cells: [
+            'Beransur-ansur, dalam beberapa bulan',
+            'Beransur-ansur, selalunya selepas aktiviti bertambah',
+            'Tiba-tiba, dengan terseliuh, bunyi "pop" atau hentakan',
+            'Beransur-ansur, selalunya bersama lenguh pinggul atau pinggang',
+          ],
+        },
+        {
+          label: 'Di mana anda rasa',
+          cells: [
+            'Bahagian dalam lutut, atau seluruh lutut',
+            'Sekitar atau di belakang tempurung lutut',
+            'Tepi dalam atau luar sendi',
+            'Depan paha dan lutut, atau melepasi lutut',
+          ],
+        },
+        {
+          label: 'Tanda yang biasa',
+          cells: [
+            'Kaku pagi yang hilang dalam setengah jam',
+            'Tangga, mencangkung dan duduk lama',
+            'Bengkak dalam beberapa jam, tersekat atau terlipat',
+            'Lutut diperiksa baik; pergerakan pinggul atau pinggang mencetuskannya',
+          ],
+        },
+        {
+          label: 'Langkah pertama yang biasa',
+          cells: [
+            'Penilaian dan latihan kekuatan',
+            'Penilaian dan pelan beban berperingkat',
+            'Penilaian segera, dengan imbasan jika tersekat atau terlipat',
+            'Penilaian pinggul dan pinggang; doktor dahulu untuk kanak-kanak',
+          ],
+        },
+      ],
+      note: 'Ia bertindih, dan lutut yang lebih berusia boleh ada osteoartritis dan meniskus yang haus pada masa yang sama. Jadual ini memberitahu anda di mana hendak mula membaca. Penilaianlah yang membezakannya.',
+    },
+    // Same standing as every other ms record: adapted from the English page, not yet read by a
+    // Malay-speaking reviewer.
+    draft: false,
+  },
 ]

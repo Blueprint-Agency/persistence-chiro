@@ -1335,7 +1335,7 @@ export const conditions: Condition[] = [
     // Title and targetKeyword deliberately unchanged: Search Console was disconnected, and a
     // refresh retargets only from the page's own GSC queries. Revisit once it is back.
     targetKeyword: 'lower back ache hip pain',
-    related: ['back-pain', 'sciatica'],
+    related: ['back-pain', 'sciatica', 'knee-pain'],
     helpedBy: ['chiropractic-care', 'sports-injury-rehabilitation'],
 
     intro:
@@ -3273,6 +3273,251 @@ export const conditions: Condition[] = [
         },
       ],
       note: 'These can overlap, and a stiff upper back and a stiff neck often arrive together. The table tells you where to start reading. The assessment, and a doctor where the last column fits, is what tells them apart.',
+    },
+    draft: false,
+  },
+  {
+    // Schedule pc064, built via the persistence-content-builder skill (2026-12-09). Ubersuggest MY
+    // (2026-12-09) returns 0 for the head term "knee pain" (SD 74) and for "knee pain treatment",
+    // so Google files the demand under variants: "knee pain management" 1,300/mo, "knee pain
+    // cause" 480, "knee pain behind knee" 320, "outside knee pain" 210, "knee pain near me" 170,
+    // and "sakit lutut in english" 260. The exercise queries ("knee pain and exercises" 480,
+    // squatting, inside of the knee) stay with /blog/knee-pain-exercises (pc062), which now
+    // links here; this page owns causes, when to get it checked and how the clinic assesses it.
+    // The plain "knee pain" SERP in Malaysia is Mayo, Cleveland Clinic, NHS, HSS and MedlinePlus;
+    // the local commercial results are chiropractic and physio chains whose pages promise
+    // "lasting results" and "root cause" fixes, mostly without a red flag list, and none says
+    // what an adjustment cannot do for a knee. This page's angles: the honest FAQ on that, a
+    // full red flag list, scans only when they change the plan, and the hip or back as the
+    // source (including a child's hip, SCFE). Cause images are AI illustrations (Higgsfield
+    // Z Image, 2026-12-09), not clinic photos, so no alt carries the Cheras modifier. No
+    // lastReviewed until Valerie reads it.
+    slug: 'knee-pain',
+    title: 'Knee Pain Care in Cheras, Kuala Lumpur',
+    metaTitle: 'Knee Pain Care in Cheras, KL',
+    metaDescription:
+      'Knee pain on stairs, when squatting or after sport? Knee pain assessed in Cheras, Maluri, with the hip, back and feet checked and the likely cause explained.',
+    targetKeyword: 'knee pain',
+    related: ['hip-pain', 'sciatica', 'back-pain'],
+    helpedBy: ['physiotherapy', 'sports-injury-rehabilitation', 'chiropractic-care'],
+
+    intro:
+      'Knee pain is pain in or around the knee joint, at the front around the kneecap, on the inside or outside edge, or behind the knee. Most of it comes from three places: gradual wear in the joint, a kneecap and thigh that are taking more load than they are ready for, or a twist that has strained a ligament or the meniscus, the cartilage pad inside the knee. Some knee pain starts at the hip or lower back instead. Most everyday knee pain tends to ease with the right mix of activity and strength work, and the assessment is how we work out which kind you have and whether anything needs a doctor or a scan first.',
+    symptoms: [
+      'Pain at the front of the knee going down stairs, squatting or getting up from a low chair',
+      'An ache on the inside of the knee after a long walk or a day on your feet',
+      'Stiffness first thing in the morning or after sitting that eases once you get moving',
+      'A knee that swells or feels tight and puffy after activity',
+      'Clicking, catching or a feeling that the knee might give way',
+      'Pain on the outside of the knee that builds during a run',
+      'Discomfort kneeling, sitting cross-legged on the floor or using a squat toilet',
+      'Knee pain that comes with an ache in the hip, thigh or lower back',
+    ],
+    causes: [
+      {
+        heading: 'Wear in the knee joint (knee osteoarthritis)',
+        image: { src: '/img/knee-cause-wear.webp', alt: 'Illustration of a grey haired woman walking down a flight of stairs beside the handrail, with a golden glow at her knee' },
+        body: 'After about 45, the most common cause of knee pain is gradual change in the cartilage and bone of the joint, usually on the inside of the knee. It tends to bring stiffness that eases within half an hour of getting up, pain on stairs and after long walks, and sometimes mild swelling. It can usually be recognised from the history and examination without an X-ray. How a knee looks on a scan and how much it hurts often do not match, and an arthritic knee can still get stronger and more comfortable.',
+      },
+      {
+        heading: 'Kneecap pain from load (patellofemoral pain)',
+        image: { src: '/img/knee-cause-kneecap.webp', alt: 'Illustration of a young woman jogging in side profile, with a golden glow at one knee' },
+        body: 'A dull ache around or behind the kneecap that flares on stairs, squats, runs or after sitting with the knees bent for a long time. It is common in teenagers and adults under 40. The joint itself is usually healthy; the kneecap and the thigh muscles are being asked to take more than they are ready for, often after a jump in training or with weak hip muscles. Pain just below the kneecap that builds with jumping sports is more often the patellar tendon.',
+      },
+      {
+        heading: 'A twist or knock (meniscus and ligament injuries)',
+        image: { src: '/img/knee-cause-twist.webp', alt: 'Illustration of a young man turning sharply with a football at his feet, one knee bending inward, with a golden glow at that knee' },
+        body: 'A sudden turn on a planted foot in futsal, badminton or basketball can sprain a ligament or tear the meniscus. Swelling within a few hours, a pop at the time, or a knee that locks or gives way are the signs that point this way, and they are worth having assessed promptly. After 50, a meniscus tear often comes from gradual wear rather than one injury, and many show up on scans of knees that do not hurt at all.',
+      },
+      {
+        heading: 'Pain coming from the hip or lower back',
+        image: { src: '/img/knee-cause-hip.webp', alt: 'Illustration of a man standing in side profile with one hand on his hip, with a golden glow at the hip' },
+        body: 'The hip joint and the nerves from the lower back can both send pain to the knee while the knee itself examines well. A stiff or arthritic hip often refers pain to the front of the thigh and knee, and an irritated nerve in the lower back can bring pain past the knee with tingling. In a child or young teenager with knee pain and a limp, the hip has to be checked by a doctor, because a slipped growth plate at the top of the thigh bone can show up as knee pain.',
+      },
+    ],
+    approach: [
+      {
+        heading: 'We examine the knee, hip, lower back and feet',
+        body: 'Your first visit starts with a history: how it began, where it hurts and what changes it. The knee is then examined for swelling, movement, the ligaments, the meniscus and the kneecap, and we watch how you squat, step and walk. The Gonstead assessment of the lower back and pelvis and a check of the hip and feet sit alongside it, because pain felt in the knee does not always start there.',
+      },
+      {
+        heading: 'Scans only when they would change the plan',
+        body: 'Most knee pain can be worked out from the examination. If a locked knee, a suspected ligament or meniscus tear, or a knee that is not settling needs an X-ray or MRI, we arrange it or refer you for it. Any scan you already have is read against what we find, since wear and tears on a report often do not match the pain.',
+      },
+      {
+        heading: 'Knee rehab led by our physiotherapy side',
+        body: 'Most of the work on a sore knee is strength and load: the thigh, hip and calf muscles, a graded return to stairs, squatting, running or sport, and sensible limits in the meantime. Hands-on care is added where it helps with pain and movement, and for a sports injury the return to play is staged rather than all at once.',
+      },
+      {
+        heading: 'Chiropractic care when the hip, pelvis or lower back is involved',
+        body: 'Where the assessment finds the lower back or pelvis restricted and linked with your knee pain, those levels may be adjusted by hand as part of the plan. An adjustment does not repair cartilage or a torn meniscus, and we will not suggest that it does.',
+      },
+      {
+        heading: 'When we send you to a doctor first',
+        body: 'A hot, swollen knee with a fever, a leg you cannot put weight on after an injury, a knee that is locked, or a swollen and tender calf is not ours to manage first. We will refer you to a doctor or the emergency department, and pick things up afterwards where we can help.',
+      },
+    ],
+    redFlags: [
+      'A hot, red, swollen knee with a fever or feeling unwell, which can be a joint infection. Go to the emergency department',
+      'You cannot put any weight on the leg, or the knee looks out of shape, after a fall or injury',
+      'A swollen, warm or tender calf. Call 999 if you are also short of breath or have chest pain',
+      'A knee that is locked and will not straighten',
+      'Swelling that came up within a few hours of a twist or a pop',
+      'Sudden, severe pain in a hot, red knee with no injury, which can be gout or an infection',
+      'A child or teenager with knee pain and a limp, or knee pain that wakes them at night',
+      'Knee pain with fever, unexplained weight loss, a history of cancer, or constant night pain that nothing eases',
+      'Numbness, tingling or weakness in the leg or foot that is getting worse',
+    ],
+    faqs: [
+      {
+        q: 'Can a chiropractor help with knee pain?',
+        a: 'Sometimes, and it depends on what is driving it. A chiropractor can assess the knee together with the hip, pelvis and lower back, and adjust those areas where they are part of the problem. What a chiropractor cannot do is repair worn cartilage or a torn meniscus, and nobody should promise you that. Most knee pain also needs strength work, which is why our physiotherapy side leads that part of the plan.',
+        links: [{ phrase: 'physiotherapy side', href: '/services/physiotherapy' }],
+      },
+      {
+        q: 'When should I get knee pain checked?',
+        a: 'If it is not easing after two or three weeks of sensible activity, keeps coming back, or stops you managing stairs, work or sport, get it assessed. Go sooner after a twist with swelling or a pop, or if the knee locks or gives way. Any of the warning signs on this page means a doctor first.',
+      },
+      {
+        q: 'Do I need an X-ray or MRI for knee pain?',
+        a: 'Often not. Most knee pain can be worked out from the history and examination, and osteoarthritis in people over 45 can usually be recognised without a scan. Imaging makes sense after a significant injury, for a knee that locks, or when pain is not settling and the result would change the plan. Wear and meniscus tears show up on scans of many knees that do not hurt, so a report is always read alongside the examination.',
+      },
+      {
+        q: 'Why does my knee hurt going down stairs?',
+        a: 'Going down stairs loads the kneecap and the front of the thigh more than almost anything else you do in a day, so it is often the first thing that kneecap pain and early arthritis make harder. Holding the rail and leading down with the sore leg takes some of the strain for now. Building strength in the thigh and hip usually makes stairs easier over a few weeks, and our knee pain exercises guide shows where to start.',
+        links: [{ phrase: 'knee pain exercises guide', href: '/blog/knee-pain-exercises' }],
+      },
+      {
+        q: 'Can knee pain come from my hip or back?',
+        a: 'Yes. A stiff or arthritic hip can refer pain to the front of the thigh and knee, and an irritated nerve in the lower back can send pain past the knee, often with tingling or numbness. A child or young teenager with knee pain and a limp needs the hip checked by a doctor. If your knee pain comes with hip or back ache, our pages on hip pain and sciatica explain those patterns.',
+        links: [
+          { phrase: 'hip pain', href: '/conditions/hip-pain' },
+          { phrase: 'sciatica', href: '/conditions/sciatica' },
+        ],
+      },
+      {
+        q: 'Are a knee guard or knee tape worth using?',
+        a: 'They can make a sore knee feel more supported for a walk, a game or a long day, and some people find that useful while they build strength. Neither changes the cause, and wearing a brace all day can leave the muscles around the knee doing less. Our guide to kinesiology tape covers what tape can and cannot do.',
+        links: [{ phrase: 'guide to kinesiology tape', href: '/blog/kinesiology-tape' }],
+      },
+      {
+        q: 'Will my knee arthritis keep getting worse?',
+        a: 'Not necessarily, and for most people not quickly. Knee osteoarthritis tends to change slowly, with good spells and flare-ups, and it does not always get worse. Strength, staying active and a healthy weight are the parts within your control. Surgery or a joint replacement is usually considered when pain and function stay poor despite a good period of conservative care.',
+      },
+    ],
+    keyTakeaways: [
+      {
+        q: 'What usually causes knee pain?',
+        a: 'Most often wear in the joint (osteoarthritis) after 45, kneecap pain from load in younger active people, or a twist that strains a ligament or the meniscus. Some knee pain starts at the hip or lower back.',
+      },
+      {
+        q: 'Is knee pain serious?',
+        a: 'Usually not. Most knee pain is mechanical and eases with time and the right activity. A hot, red, swollen knee with fever, a leg you cannot stand on after an injury, a locked knee or a swollen, tender calf needs a doctor first.',
+      },
+      {
+        q: 'What helps knee pain the most?',
+        a: 'For most everyday knee pain, staying active within comfort and building strength in the thigh, hip and calf. Hands-on care and adjustments may help with pain and movement alongside that work, not instead of it.',
+      },
+      {
+        q: 'Do I need a referral, and what happens on a first visit?',
+        a: 'No referral is needed. The first visit is mostly assessment of the knee, hip, lower back and feet, with scans arranged only when they would change the plan.',
+      },
+      {
+        q: 'When are you open?',
+        a: 'Seven days a week, at Sunway Velocity in Maluri. Monday to Thursday and Saturday until 8pm, Friday until 5pm, Sunday until 3pm.',
+      },
+    ],
+    qualifierConcerns: [
+      'My knee hurts on stairs or when I squat',
+      'My knee swells or feels unstable',
+      'I hurt my knee playing sport',
+      'I have been told I have knee arthritis',
+      'My knee and my hip or back ache together',
+    ],
+    citations: [
+      {
+        claim:
+          'Get urgent advice if your knee is very painful, you cannot move it or put any weight on it, it is badly swollen or has changed shape, it locks, gives way or painfully clicks, or you have a very high temperature with redness or heat around the knee, which can be a sign of infection.',
+        source: 'NHS, Knee pain',
+        url: 'https://www.nhs.uk/symptoms/knee-pain/',
+      },
+      {
+        claim:
+          'Osteoarthritis can be diagnosed clinically, without imaging, in people aged 45 or over who have activity-related joint pain and either no morning joint stiffness or stiffness lasting no longer than 30 minutes.',
+        source: 'National Institute for Health and Care Excellence (NICE), guideline NG226, Osteoarthritis in over 16s: diagnosis and management (2022)',
+        url: 'https://www.nice.org.uk/guidance/ng226/chapter/Recommendations',
+      },
+      {
+        claim:
+          'In a community sample of adults aged 50 to 90, meniscal tears on MRI were common and became more common with age, and 61% of those with a tear had had no knee pain, aching or stiffness in the previous month.',
+        source: 'Englund et al. (2008), New England Journal of Medicine, Framingham Study',
+        url: 'https://doi.org/10.1056/NEJMoa0800777',
+      },
+      {
+        claim:
+          'Slipped capital femoral epiphysis is the most common hip disorder in adolescents, and a stable slip usually causes occasional pain in the groin, hip, knee or thigh for weeks or months, often with a limp.',
+        source: 'OrthoInfo, American Academy of Orthopaedic Surgeons, Slipped Capital Femoral Epiphysis',
+        url: 'https://www.orthoinfo.org/bodypart/hip-thigh/slipped-capital-femoral-epiphysis-scfe/',
+      },
+    ],
+    comparison: {
+      heading: 'Knee arthritis, kneecap pain, a knee injury, or pain from the hip or back?',
+      intro:
+        'Knee pain has a handful of common sources, and how it started is usually the best clue. This is a rough guide, and the linked column goes to the page that covers that pattern in full.',
+      columns: [
+        'Knee arthritis',
+        'Kneecap pain',
+        'A twist or knock',
+        { label: 'Pain from the hip or back', href: '/conditions/hip-pain' },
+      ],
+      rows: [
+        {
+          label: 'Who it usually affects',
+          cells: [
+            'Adults over 45',
+            'Teenagers and active adults under 40',
+            'People who play twisting sports',
+            'Adults with hip or back trouble, or a child with a limp',
+          ],
+        },
+        {
+          label: 'How it starts',
+          cells: [
+            'Gradually, over months',
+            'Gradually, often after doing more',
+            'Suddenly, with a twist, pop or knock',
+            'Gradually, often with hip or back ache',
+          ],
+        },
+        {
+          label: 'Where you feel it',
+          cells: [
+            'Inside of the knee, or all round it',
+            'Around or behind the kneecap',
+            'Inside or outside edge of the joint',
+            'Front of the thigh and knee, or down past the knee',
+          ],
+        },
+        {
+          label: 'Tell-tale signs',
+          cells: [
+            'Morning stiffness that eases within half an hour',
+            'Stairs, squats and long sitting',
+            'Swelling within hours, locking or giving way',
+            'The knee examines well; hip or back movement brings it on',
+          ],
+        },
+        {
+          label: 'Usual first step',
+          cells: [
+            'Assessment and strength work',
+            'Assessment and a graded load plan',
+            'Prompt assessment, with a scan if it locks or gives way',
+            'Hip and back assessment; a doctor first for a child',
+          ],
+        },
+      ],
+      note: 'They overlap, and an older knee can have arthritis and a worn meniscus at the same time. The table tells you where to start reading. The assessment is what tells them apart.',
     },
     draft: false,
   },

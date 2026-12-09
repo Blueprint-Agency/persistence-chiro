@@ -104,8 +104,8 @@ export const postsZh: Post[] = [
     },
   {
       // Chinese edition of pc062 (2026-12-05). Targets 膝盖痛怎么办 (720/mo, Ubersuggest MY, locId
-      // 2458). The bare head term 膝盖痛 (590/mo) is left for the future knee pain condition page
-      // (pc064): the copy uses 膝盖痛 naturally, but the title and framing answer "怎么办" with
+      // 2458). The bare head term 膝盖痛 (590/mo) is left for the knee pain condition page
+      // (pc064, built 2026-12-09, which this edition now links to): the copy uses 膝盖痛 naturally, but the title and framing answer "怎么办" with
       // exercises. The SERP is Mayo Clinic (zh-hans), Bangkok Hospital and Malaysian hospital
       // pages; none puts exercises with steps on the same page as the answer, and none sorts them
       // by where the knee hurts. Local additions in the squatting section: LRT/MRT stairs, stairs
@@ -119,7 +119,7 @@ export const postsZh: Post[] = [
         '膝盖痛怎么办?先看危险信号,再按疼痛位置选择运动:温和入门、强化训练、怎样蹲才不加重、运动时痛到几分算正常,以及何时该评估。',
       datePublished: '2026-12-05',
       author: 'Persistence Chiropractic Care',
-      linksTo: 'physiotherapy',
+      linksTo: 'knee-pain',
       heroImage: {
         src: '/img/knee-ex-hero.webp',
         alt: '插图:一名女性坐在木椅上扶着膝盖,膝盖前方酸痛的位置泛着柔和的金色光晕',

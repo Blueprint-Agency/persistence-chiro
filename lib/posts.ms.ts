@@ -104,8 +104,8 @@ export const postsMs: Post[] = [
     },
   {
       // Malay edition of pc062 (2026-12-05). Targets "senaman sakit lutut" (110/mo, Ubersuggest
-      // MY, locId 2458). The bare head term "sakit lutut" is left for the future knee pain
-      // condition page (pc064). The SERP is Klinik Tuah (squats and lunges, hard going for a
+      // MY, locId 2458). The bare head term "sakit lutut" is left for the knee pain
+      // condition page (pc064, built 2026-12-09, which this edition now links to). The SERP is Klinik Tuah (squats and lunges, hard going for a
       // painful knee), PhysioGo, Hello Doktor and a lot of TikTok and Facebook video; nobody tiers
       // the exercises by where or how much the knee hurts, and nobody covers prayer positions
       // inside an exercise page. Local additions: a section on sujud, duduk tahiyat and sitting
@@ -120,7 +120,7 @@ export const postsMs: Post[] = [
         'Senaman sakit lutut ikut di mana lutut sakit: tanda bahaya, senaman ringan dan menguatkan, mencangkung, sujud dan bersila, dan bila perlu diperiksa.',
       datePublished: '2026-12-05',
       author: 'Persistence Chiropractic Care',
-      linksTo: 'physiotherapy',
+      linksTo: 'knee-pain',
       heroImage: {
         src: '/img/knee-ex-hero.webp',
         alt: 'Ilustrasi seorang wanita duduk di atas kerusi kayu sambil memegang lututnya, dengan cahaya keemasan lembut di depan lutut tempat ia sakit',

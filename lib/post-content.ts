@@ -34,8 +34,11 @@ import KinesiologyTape from '@/content/blog/kinesiology-tape.mdx'
 import YogaForStress from '@/content/blog/yoga-for-stress.mdx'
 import DoPostureCorrectorsWork from '@/content/blog/do-posture-correctors-work.mdx'
 import WhatIsChiropractic from '@/content/blog/what-is-chiropractic.mdx'
+import IsCrackingYourBackBad from '@/content/blog/is-cracking-your-back-bad.mdx'
 import KneePainExercises from '@/content/blog/knee-pain-exercises.mdx'
 import BeginnerYogaPoses from '@/content/blog/beginner-yoga-poses.mdx'
+import BestPillowForNeckPain from '@/content/blog/best-pillow-for-neck-pain.mdx'
+import ChiropracticXRay from '@/content/blog/chiropractic-x-ray.mdx'
 import ChiropractorVsDoctor from '@/content/blog/chiropractor-vs-doctor.mdx'
 import MigraineVsClusterHeadache from '@/content/blog/migraine-vs-cluster-headache.mdx'
 import ChiropracticVsMassage from '@/content/blog/chiropractic-vs-massage.mdx'
@@ -91,8 +94,11 @@ export const postBodies: Record<string, ComponentType> = {
   'yoga-for-stress': YogaForStress,
   'do-posture-correctors-work': DoPostureCorrectorsWork,
   'what-is-chiropractic': WhatIsChiropractic,
+  'is-cracking-your-back-bad': IsCrackingYourBackBad,
+  'chiropractic-x-ray': ChiropracticXRay,
   'knee-pain-exercises': KneePainExercises,
   'beginner-yoga-poses': BeginnerYogaPoses,
+  'best-pillow-for-neck-pain': BestPillowForNeckPain,
   'chiropractor-vs-doctor': ChiropractorVsDoctor,
   'migraine-vs-cluster-headache': MigraineVsClusterHeadache,
   'chiropractic-vs-massage': ChiropracticVsMassage,

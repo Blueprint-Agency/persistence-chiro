@@ -78,6 +78,357 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    // Schedule pc065, built via the persistence-content-builder skill (2026-12-09). Targets
+    // "best pillow for neck pain" (210/mo, SD 32, informational) with "best neck pillow for pain"
+    // (210), "pillow for neck pain" (480, transactional), "cervical pillow" (320), "orthopedic
+    // pillow" (170), "best pillow for side sleepers" (110) and "best pillow for neck pain malaysia"
+    // (50) as close variants (Ubersuggest MY, locId 2458, 2026-12-09). "neck pillow" (1,600) is
+    // mostly travel pillows, so it is only answered in one paragraph. The Malaysian SERP is an AI
+    // Overview, People Also Ask, popular products, two Malaysian mattress brands' blogs (each
+    // ending in its own pillow), US product roundups (Forbes, CNN), YouTube, Amazon and Reddit,
+    // and one KL chiropractic clinic's post with no materials, humidity, replacement or FAQ.
+    // Angle: height by sleeping side with a measure and a photo self-check, firmness, a materials
+    // index judged on neck support AND Malaysian heat, honest notes on contoured and travel
+    // pillows, the bolster, a two-week home test, replacement and cleaning in humidity, and when
+    // it is not a pillow problem. Pillow choice only: sleeping positions stay with pc066 (the
+    // legacy sleep post, linked once). No brand or product named: the clinic has made no pillow
+    // recommendation (the legacy sleep post promoted a mattress brand in 2023; not repeated
+    // here). Five illustrations (pillow-neck-pain-*.webp), one character, made with Higgsfield
+    // Nano Banana 2 on 2026-12-09: the hero as master, styled on slipped-disc-relief-side, then
+    // the other four from the master. AI art, so no alt carries the Cheras modifier. No research
+    // narration, per the user. Not yet reviewed by Valerie; no lastReviewed.
+    slug: 'best-pillow-for-neck-pain',
+    title: 'Best Pillow for Neck Pain: Height, Firmness and Fit',
+    description:
+      'The best pillow for neck pain keeps your head level for the way you sleep. How to choose the height, firmness and material, and when to replace your pillow.',
+    datePublished: '2026-12-09',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'neck-pain',
+    heroImage: {
+      src: '/img/pillow-neck-pain-hero.webp',
+      alt: 'Illustration of a woman asleep on her side on a bed, her head on a single white pillow that keeps her head and neck level with her spine',
+    },
+    keyTakeaways: [
+      {
+        q: 'What is the best pillow for neck pain?',
+        a: 'The one that keeps your head level with your spine in the position you sleep in, and holds that height all night. No single type or brand suits everyone, because the right height depends on your build, your mattress and how you sleep.',
+      },
+      {
+        q: 'How high should a pillow be for neck pain?',
+        a: 'For side sleepers, about the distance from the base of your neck to the outer edge of your shoulder. For back sleepers, lower, with support under the curve of the neck so your chin is not pushed down. Front sleepers need a very thin pillow or none.',
+      },
+      {
+        q: 'Is a soft or firm pillow better for neck pain?',
+        a: 'Usually medium to medium-firm: firm enough not to flatten under your head by morning. Side sleepers tend to need the firmer end and front sleepers the softest. If you keep folding or stacking your pillow, it is probably too soft.',
+      },
+      {
+        q: 'Which pillow material suits a hot, humid climate like Malaysia?',
+        a: 'Natural latex with air holes holds its height and tends to sleep cooler. Memory foam supports well but can feel warm unless it is shredded or ventilated. Fibre pillows flatten quickly and feather loses height overnight. Whatever you choose, use a washable cover.',
+      },
+      {
+        q: 'When should you replace a pillow?',
+        a: 'When it no longer springs back after being folded in half, has gone lumpy or flat, or you start waking stiff more often. A cheap fibre pillow can reach that point within a year or two; latex and good foam usually last longer.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is it better to sleep without a pillow if you have neck pain?',
+        a: 'Only for some front sleepers. If you sleep on your back or side, no pillow leaves your head lower than your spine and the neck bent all night, which tends to make stiffness worse rather than better.',
+      },
+      {
+        q: 'Are cervical or contour pillows good for neck pain?',
+        a: 'They can suit back sleepers who like support in the hollow of the neck. Lie on the roll in your usual position before buying: if it pushes your chin down or tilts your head, it is too tall for you. Many have a higher and a lower edge, so try both.',
+      },
+      {
+        q: 'Can a new pillow make neck pain worse at first?',
+        a: 'Some stiffness for the first few nights is common while you get used to a different height. If your neck is clearly worse after a week or so, the pillow is probably too high or too low for you, so adjust it or swap it.',
+      },
+      {
+        q: 'Should I change my pillow if I woke up with a stiff neck today?',
+        a: 'Not straight away. A stiff neck after one bad night, the one many people here call salah bantal, usually settles in a few days with gentle movement. If it keeps happening, check your pillow height and how flat it has become.',
+      },
+      {
+        q: 'Are expensive pillows better for neck pain?',
+        a: 'Not because of the price. A costly pillow at the wrong height is still the wrong pillow. Spend your effort on getting the height and firmness right, and on a pillow that will keep its shape in our heat.',
+      },
+      {
+        q: 'Can the right pillow get rid of neck pain?',
+        a: 'It can take one source of strain off your neck at night, and that may be enough for stiffness that is worst on waking. Neck pain that builds through the day, keeps coming back or spreads into an arm usually has other causes and is worth having assessed.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'A systematic review and meta-analysis of pillow studies found that latex (rubber) and spring pillows modestly reduced neck pain and waking symptoms in adults with chronic neck pain, and that cervical alignment depended more on a pillow’s shape and height than on its material.',
+        source: 'Pang, Tsang & Fu (2021), Clinical Biomechanics',
+        url: 'https://doi.org/10.1016/j.clinbiomech.2021.105353',
+      },
+      {
+        claim:
+          'A systematic review of pillow studies published from 2015 to 2024 found no pillow type (latex, foam or standard) clearly better than the others for chronic neck pain.',
+        source: 'Ghosh, Goyal & Goyal (2025), Rehabilitación',
+        url: 'https://doi.org/10.1016/j.rh.2025.100922',
+      },
+      {
+        claim:
+          'In a blinded field trial of side sleepers, a feather pillow produced the most frequent waking neck stiffness, headache and arm pain and a latex pillow the least, while a contoured foam pillow did no better than a regular foam one.',
+        source: 'Gordon, Grimmer-Somers & Trott (2010), Journal of Pain Research',
+        url: 'https://doi.org/10.2147/JPR.S10880',
+      },
+      {
+        claim:
+          'A review of pillow height research found no firm conclusion on the optimal height for back or side sleeping, and listed body dimensions among the factors that decide it.',
+        source: 'Lei et al. (2021), Healthcare',
+        url: 'https://doi.org/10.3390/healthcare9101333',
+      },
+      {
+        claim:
+          'Malaysia has high humidity: the average daily maximum relative humidity varies little from place to place and is over 94%.',
+        source: 'Malaysian Meteorological Department (MetMalaysia), "Climate of Malaysia"',
+        url: 'https://www.met.gov.my/en/pendidikan/iklim-malaysia/',
+      },
+      {
+        claim:
+          'Indoor relative humidity is the key factor in house dust mite survival; keeping the mean daily relative humidity below 50% restricts their population growth.',
+        source: 'Arlian, Neal & Vyszenski-Moher (1999), Journal of Allergy and Clinical Immunology',
+        url: 'https://doi.org/10.1016/S0091-6749(99)70298-8',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Schedule pc058, built via the persistence-content-builder skill (2026-12-09). Ubersuggest
+    // MY (locId 2458) on 2026-12-09: "is cracking your back bad" 30/mo, "is it bad to crack your
+    // back" 30, "cracking back" 40, "back cracking" 40, "back crack" 30, "cracking your back" 10,
+    // "why does my back crack" 10, "why does my back crack so much" 10, "back popping" 10, "self
+    // adjust back" 10, "foam roller to crack back" 10, "how to crack your back" 90 (a how-to
+    // intent, answered by the safer-alternatives section rather than retargeted). Malay: "crack
+    // belakang" 0; "patah pinggang" 70 but it means a broken back, a different intent. Primary
+    // keyword kept as scheduled. The Malaysian SERP is overseas health publishers (Healthline,
+    // Cleveland Clinic, Northwestern, Houston Methodist, GoodRx) plus Reddit; the only local page
+    // is a Cheras clinic's neck-cracking guide. None explains the refractory period (about 20 minutes
+    // in a knuckle, 40 to 95 in the lower back) as
+    // the reason the urge escalates, none separates "fine / change the habit / get checked", and
+    // none compares a self-twist with an adjustment row by row. Kept clear of the
+    // /services/chiropractic-care FAQ, the /what-to-expect cracking FAQ, the pop paragraph in
+    // what-is-chiropractic and the crack section of tit-tar-vs-chiropractic by linking them, not
+    // restating them. Neck cracking is one line pointing at stiff-neck, and makes no stroke
+    // claim. Images are real clinic photos except the knee rolls figure, reused from
+    // lower-back-pain-exercises (AI art, so its alt has no Cheras modifier). No research
+    // narration, per AGENTS.md. Not yet reviewed by Valerie, so no lastReviewed.
+    slug: 'is-cracking-your-back-bad',
+    title: 'Is Cracking Your Back Bad? Why It Cracks and When to Stop',
+    description:
+      'Is cracking your back bad? Usually not, now and then. Why your back cracks, why the urge returns, when to get it checked and safer ways to loosen up.',
+    datePublished: '2026-12-09',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'chiropractic-care',
+    heroImage: {
+      src: '/img/adjustment-hip.webp',
+      alt: 'Chiropractor setting up a lower back adjustment with a patient lying on his side at Persistence Chiropractic Care in Cheras, Kuala Lumpur',
+    },
+    keyTakeaways: [
+      {
+        q: 'Is cracking your back bad?',
+        a: 'Not usually, if it happens now and then, gently and without pain. Forcing a crack many times a day, letting someone else twist or lift you, or cracking through pain is the habit worth changing.',
+      },
+      {
+        q: 'Why does my back crack?',
+        a: 'When a spinal joint’s surfaces separate quickly, a small pocket of gas forms in the fluid inside it and makes a pop. It is not a bone going back into place. Softer clicks can also come from tendons sliding over bone.',
+      },
+      {
+        q: 'Why do I keep wanting to crack my back?',
+        a: 'Usually because part of your back feels stiff and the crack gives a short burst of relief. A general twist may move the joints that already move easily, so the stiff spot may stay stiff and the urge returns.',
+      },
+      {
+        q: 'When should back cracking be checked?',
+        a: 'When it comes with sharp or lasting pain, swelling, a back that locks, or pain, tingling or numbness spreading into a leg. Numbness in both legs or around the groin, or bladder or bowel changes, need the emergency department.',
+      },
+      {
+        q: 'Is a chiropractic adjustment the same as cracking your own back?',
+        a: 'No. A chiropractor examines you first, picks one specific joint and moves it with controlled force, and screens out backs that should not be adjusted. Twisting yourself moves many joints at once, mostly the looser ones.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is it bad to crack your back every day?',
+        a: 'A gentle stretch that happens to pop once a day is unlikely to cause harm. Needing to force it several times a day is a sign something is stiff or overloaded, and it is better to look at why than to keep cracking.',
+      },
+      {
+        q: 'Why does my back crack so much in the morning?',
+        a: 'After hours lying still, the joints and muscles stiffen a little, so the first stretch or roll out of bed often makes a few pops. If the stiffness eases within half an hour of moving, that is common. Stiffness that lasts much longer, or wakes you at night, is worth getting checked.',
+      },
+      {
+        q: 'Can cracking your back cause a slipped disc?',
+        a: 'An occasional gentle crack in a healthy back is unlikely to. Forcing hard twists, or having someone wrench your back, over a disc that is already irritated can make it flare. If pain runs down your leg, stop cracking and get it assessed.',
+      },
+      {
+        q: 'Is it OK to let a friend or family member crack my back?',
+        a: 'It is better not to. Bear hug lifts, walking on someone’s back and strong twists put a lot of force through the spine and ribs with no check first, and that carries more risk for older adults and anyone with osteoporosis or weaker bones.',
+      },
+      {
+        q: 'Is using a foam roller to crack your back safe?',
+        a: 'Rolling slowly over the upper back is generally fine and may give a pop or two. Keep the roller off your lower back and neck, and do not bounce on it to force a crack. Stop if it causes sharp pain or tingling.',
+      },
+      {
+        q: 'Should I see a chiropractor if my back keeps cracking?',
+        a: 'Cracking alone does not need a visit. If you feel you have to crack the same spot over and over, or it comes with pain or stiffness that keeps returning, an assessment can find out what is not moving well and whether chiropractic suits you.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Real-time MRI of finger joints showed that the cracking sound coincides with a gas cavity forming as the joint surfaces separate, rather than the collapse of an existing bubble.',
+        source: 'Kawchuk et al. (2015), Real-time visualization of joint cavitation, PLOS ONE',
+        url: 'https://doi.org/10.1371/journal.pone.0119470',
+      },
+      {
+        claim:
+          'After a finger joint cracks, it enters a refractory phase in which no further cracking can occur until roughly 20 minutes have passed.',
+        source: 'Kawchuk et al. (2015), Real-time visualization of joint cavitation, PLOS ONE',
+        url: 'https://doi.org/10.1371/journal.pone.0119470',
+      },
+      {
+        claim:
+          'In three adults given side-lying lower back manipulation, the audible crack took 40 to 95 minutes to return, 68 minutes on average.',
+        source: 'Bereznick, Pecora, Ross & McGill (2008), The refractory period of the audible crack after lumbar manipulation, Journal of Manipulative and Physiological Therapeutics',
+        url: 'https://doi.org/10.1016/j.jmpt.2008.02.002',
+      },
+      {
+        claim:
+          'Among 215 adults aged 50 to 89 with hand X-rays, a history of habitual knuckle cracking, including its total duration and daily frequency, was not associated with hand osteoarthritis.',
+        source: 'deWeber, Olszewski & Ortolano (2011), Knuckle cracking and hand osteoarthritis, Journal of the American Board of Family Medicine',
+        url: 'https://doi.org/10.3122/jabfm.2011.02.100156',
+      },
+      {
+        claim:
+          'In people with low back pain who received spinal thrust manipulation, pain, disability and range of motion improved no differently whether or not an audible pop occurred.',
+        source: 'Flynn, Childs & Fritz (2006), Journal of Manipulative and Physiological Therapeutics',
+        url: 'https://doi.org/10.1016/j.jmpt.2005.11.005',
+      },
+      {
+        claim:
+          'Back pain with numbness or weakness in both legs, loss of feeling around the genitals or anus, bladder or bowel changes, chest pain, or onset after a serious accident needs emergency care.',
+        source: 'NHS, "Back pain" (page last reviewed 5 March 2026)',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Schedule pc061, built via the persistence-content-builder skill (2026-12-09). DRAFT until
+    // Dr. Valerie Na confirms the clinic's own X-ray practice (see holdReason; every line she
+    // must confirm carries a VALERIE comment in content/blog/chiropractic-x-ray.mdx).
+    // Ubersuggest MY (locId 2458, en), measured 2026-12-09: "chiropractic xray" 20/mo (SD 34,
+    // steady 10 to 30 a month), "do chiropractors take x rays" 10, "x ray for back pain" 20,
+    // "chiropractor x ray", "chiropractor xray", "chiropractic x-ray", "chiropractic x ray" and
+    // "x-ray before chiropractic" all 0 (no data, the usual reporting hole for variants).
+    // "spine x ray" 480 is hospital radiology intent, deliberately not targeted. A trust piece
+    // for first-visit nerves rather than a traffic play.
+    // Malaysian page one is split in two: Gonstead clinics selling full-spine standing X-rays
+    // (an in-house X-ray service page, a first-visit page, a price page, an X-ray vs MRI blog)
+    // and one clinic calling routine full-spine X-rays a red flag. None explains what a spine
+    // X-ray cannot show, the dose in plain terms, or what actually happens when you are sent
+    // for one. Angle: why (the two jobs), shows vs can't show, when it makes sense, dose table,
+    // pregnancy, and the walk to Sunway Medical Centre Velocity radiology (client slides,
+    // lib/directions.ts). Goes deeper than /blog/gonstead-technique (one FAQ line on X-ray)
+    // and /what-to-expect (one timeline step) and links both. No price figure: standalone
+    // prices are never published, so it links /offers. Real clinic photos only. No research
+    // narration. No lastReviewed: Valerie has not read it.
+    slug: 'chiropractic-x-ray',
+    title: 'Chiropractic X-Ray: Why a Gonstead Chiropractor Takes One',
+    description:
+      'When a chiropractic X-ray helps and when it doesn’t, what it shows, how much radiation it involves, pregnancy, and how it works at our Cheras clinic.',
+    datePublished: '2026-12-09',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'chiropractic-care',
+    heroImage: {
+      src: '/img/hero-consult-xray.webp',
+      alt: 'Chiropractor explaining a full-length spinal X-ray on a lightbox to a patient in a gown at Persistence Chiropractic Care in Cheras, Kuala Lumpur',
+    },
+    keyTakeaways: [
+      {
+        q: 'Why does a chiropractor take an X-ray?',
+        a: 'To check for anything that would make an adjustment unsuitable, such as a fracture or bone disease, and to see how the joints, disc spaces and alignment of your spine look before deciding what to adjust.',
+      },
+      {
+        q: 'Does everyone need an X-ray before chiropractic?',
+        a: 'No. A chiropractic X-ray is taken when your history and examination suggest it would change the plan. For recent, ordinary back pain with no warning signs, an X-ray usually adds little.',
+      },
+      {
+        // VALERIE: general guidance, confirm against the clinic's own indications.
+        q: 'When is an X-ray before chiropractic a good idea?',
+        a: 'After a fall or accident, when your bones may be thin, with warning signs such as fever, unexplained weight loss or night pain, with a curve or slip in the spine, or when pain is not settling as expected.',
+      },
+      {
+        q: 'How much radiation is in a spine X-ray?',
+        a: 'A lower back X-ray is roughly the same as six months of the natural background radiation everyone receives, and a chest X-ray about ten days’ worth. Small, but doses add up, so an X-ray is only taken when it is needed.',
+      },
+      {
+        q: 'Where are X-rays taken for our clinic?',
+        a: 'At the radiology department of Sunway Medical Centre Velocity, a short walk from our door in Sunway Velocity, Cheras. You bring the images back and your chiropractor goes through them with you.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can chiropractors read X-rays?',
+        a: 'Yes. Reading plain X-rays of the spine is part of chiropractic training, and your chiropractor goes through your images with you. If a film shows something outside chiropractic, such as a suspected fracture or a problem with an organ, you are referred to a doctor.',
+      },
+      {
+        // VALERIE: confirm how recent an existing film or scan must be.
+        q: 'Can I use an X-ray or MRI I already have?',
+        a: 'Often, yes. Bring the images and the report to your first visit. If they are recent and show what your chiropractor needs, you may not need a new X-ray.',
+      },
+      {
+        q: 'Is an MRI better than an X-ray for back pain?',
+        a: 'They do different jobs. An X-ray shows bone and alignment; an MRI shows discs, nerves and other soft tissue, without radiation. Most people do not need an MRI to begin with. If your chiropractor thinks one would change the plan, they will say so and arrange the referral.',
+      },
+      {
+        // VALERIE: confirm the clinic does not take routine follow-up films.
+        q: 'Will I need repeat X-rays during chiropractic care?',
+        a: 'Usually not. A repeat X-ray only makes sense if new symptoms appear or something has changed that would alter the plan. Taking films just to check progress adds radiation without changing much.',
+      },
+      {
+        // VALERIE: confirm what happens when a patient declines a recommended X-ray.
+        q: 'Can I say no to a chiropractic X-ray?',
+        a: 'Yes. Your chiropractor will explain why they suggested it and what it would change. If it was meant to rule out something that would make an adjustment unsafe, they may hold off adjusting until that has been checked another way. Nothing is done without your agreement.',
+      },
+      {
+        q: 'Does a chiropractic X-ray hurt?',
+        a: 'No. You stand or lie still in position for a few seconds while each image is taken, and you feel nothing. If moving into position is painful, tell the radiology staff and they will help you.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'NICE advises against routinely offering imaging in a non-specialist setting for people with low back pain, with or without sciatica, and to consider imaging in specialist settings only if the result is likely to change management.',
+        source: 'National Institute for Health and Care Excellence, guideline NG59, "Low back pain and sciatica in over 16s: assessment and management", recommendations 1.1.4 and 1.1.6',
+        url: 'https://www.nice.org.uk/guidance/ng59/chapter/Recommendations',
+      },
+      {
+        claim:
+          'A narrative review concluded that spinal X-rays should not be routinely performed in chiropractic practice, that current guidance supports them mainly for trauma, spondyloarthropathy and progressive structural deformities such as adolescent idiopathic scoliosis, and that their use should be guided by clinical guidelines and clinician judgement.',
+        source: 'Jenkins et al. (2018), Chiropractic & Manual Therapies, "Current evidence for spinal X-ray use in the chiropractic profession: a narrative review"',
+        url: 'https://doi.org/10.1186/s12998-018-0217-8',
+      },
+      {
+        claim:
+          'Approximate effective doses for an average-sized adult: chest X-ray 0.1 mSv (about 10 days of natural background radiation), lumbar spine X-ray 1.4 mSv (about 6 months) and CT of the spine 8.8 mSv (about 3 years).',
+        source: 'RadiologyInfo.org (Radiological Society of North America and American College of Radiology), "Radiation Dose", last reviewed 15 April 2025',
+        url: 'https://www.radiologyinfo.org/en/info/safety-xray',
+      },
+      {
+        claim:
+          'Imaging findings of spine degeneration, such as disc degeneration, bulges and protrusions, are present in high proportions of people without any symptoms and increase with age.',
+        source: 'Brinjikji et al. (2015), American Journal of Neuroradiology',
+        url: 'https://doi.org/10.3174/ajnr.A4173',
+      },
+    ],
+    draft: true,
+    holdReason:
+      'Built complete on 2026-12-09 but held until Dr. Valerie Na confirms the clinic’s own X-ray practice: when the clinic does and does not X-ray (the "when it makes sense" list is general guidance), whether films are taken standing and full spine, that care in pregnancy proceeds on history and examination alone, how recent an existing X-ray or MRI may be, whether follow-up films are ever taken, what happens when a patient declines, same-day timing and booking at Sunway Medical Centre Velocity radiology, and who pays radiology outside the new patient bundle. Each open line carries a VALERIE comment in the MDX or here. Once confirmed: resolve the comments, set draft to false and remove this holdReason.',
+  },
+  {
     // Schedule pc075, built via the persistence-content-builder skill (2026-12-02). Targets
     // "beginner yoga positions", "yoga position for beginners" and "yoga poses for beginners"
     // (320/mo each, Ubersuggest MY). "yoga for beginners" is not the target: its 49,500 is an
@@ -171,8 +522,8 @@ export const posts: Post[] = [
     // Inform; no Malaysian page. Every ranking page gives one generic list; this one matches
     // exercises to where the knee hurts (table), adds red flags first, a squatting section with
     // Malaysian daily life (LRT/MRT stairs, squat toilets, floor sitting), a 0 to 10 pain guide
-    // and a weekly plan. Exercise spoke for the knee pain page (pc064, not built yet): linksTo is
-    // physiotherapy until pc064 ships, then switch it and add a link. Seven new illustrations
+    // and a weekly plan. Exercise spoke for the knee pain page (pc064, built 2026-12-09): linksTo,
+    // the in-body link and the InlineQualifier now point at /conditions/knee-pain. Seven new illustrations
     // (knee-ex-*.webp), one character, Higgsfield Nano Banana 2 from a single master (the hero)
     // styled on chair-yoga-side-stretch, 2026-12-01. AI art, so no alt carries the Cheras
     // modifier. No research narration, per AGENTS.md. No lastReviewed yet.
@@ -182,7 +533,7 @@ export const posts: Post[] = [
       'Knee pain exercises matched to where it hurts: gentle starters, strength builders, squatting without pain, how much pain is OK and when to get it checked.',
     datePublished: '2026-12-01',
     author: 'Persistence Chiropractic Care',
-    linksTo: 'physiotherapy',
+    linksTo: 'knee-pain',
     heroImage: {
       src: '/img/knee-ex-hero.webp',
       alt: 'Illustration of a woman sitting on a wooden chair holding her knee, with a soft golden glow over the front of the knee where it aches',

@@ -835,7 +835,11 @@ test('legacy post slugs stay byte-identical; new posts claim no /post/ redirect'
  */
 test('every held-back post has an explicit redirect ahead of the wildcard', () => {
   // A draft post is either held (redirects to /blog) or merged into a page (redirects there).
-  const drafts = posts.filter((p) => p.draft).map((p) => p.slug).sort()
+  // Only LEGACY drafts: a new post held as a draft before its first publication never had a
+  // Wix /post/ URL, so it owes no redirect, and the test above forbids it from claiming one
+  // (first case: chiropractic-x-ray, 2026-12-09, waiting on clinic confirmation).
+  const legacySlugs = new Set<string>(LEGACY_POST_SLUGS)
+  const drafts = posts.filter((p) => p.draft && legacySlugs.has(p.slug)).map((p) => p.slug).sort()
   assert.deepEqual(
     [...HELD_POST_SLUGS, ...Object.keys(MERGED_POSTS)].sort(),
     drafts,
