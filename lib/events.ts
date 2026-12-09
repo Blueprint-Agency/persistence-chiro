@@ -139,7 +139,7 @@ export type EventSection = {
 export type ScheduledEvent = {
   slug: string
   name: string
-  /** The page's h1. Names the event and the place. */
+  /** The page's h1. Names the event; the intro below it gives the place. */
   headline: string
   /** <title> without the brand suffix. Keep it to ~33 characters (see lib/seo.ts). */
   metaTitle: string
@@ -173,7 +173,7 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
   {
     slug: 'community-wellness-day-2026',
     name: 'Community Wellness Day',
-    headline: 'Christmas Community Wellness Day in Sunway Velocity',
+    headline: 'Christmas Community Wellness Day',
     metaTitle: 'Christmas Wellness Day, Cheras KL',
     metaDescription:
       'Sun 20 Dec 2026, 1pm to 4pm in Sunway Velocity: a Christmas bath bomb or bath salt workshop, a free spinal screening and a lucky draw. Kids welcome.',
