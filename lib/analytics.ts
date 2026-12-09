@@ -45,6 +45,9 @@ export const CTA_EVENTS = {
   // Internal link, so it is NOT classified by ctaEventFor below; the homepage pop-up
   // (components/FirstTimeDealPopup.tsx) sends it itself. Added 2026-09-10.
   offerPopup: 'offer_popup_click',
+  // Outbound to the Community Wellness Day Google Form (components/EventPopup.tsx), which
+  // ctaEventFor does not classify, so the pop-up sends it itself. Added 2026-12-09.
+  eventPopup: 'event_popup_click',
 } as const
 
 export type CtaEvent = (typeof CTA_EVENTS)[keyof typeof CTA_EVENTS]

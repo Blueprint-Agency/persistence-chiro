@@ -27,6 +27,7 @@ import { MeetDoctors } from '@/components/MeetDoctors'
 import { Preloader } from '@/components/Preloader'
 import { HeroGallery } from '@/components/HeroGallery'
 import { FirstTimeDealPopup } from '@/components/FirstTimeDealPopup'
+import { EventPopup } from '@/components/EventPopup'
 import { waMessage } from '@/lib/whatsapp'
 import { getDictionary } from '@/lib/dictionaries'
 import type { Dictionary } from '@/dictionaries/types'
@@ -233,22 +234,47 @@ export default async function Home({ params }: Props) {
           despite living inside <main>. Plays once per session, then unmounts. */}
       <Preloader homePath={pathFor(locale, '/')} />
 
-      {/* "First time deal!" pop-up, homepage only (client request, 2026-09-10). No price, no
-          bundle in the box: it is a call to action that sends the visitor to /offers. Opens
-          a few seconds after the preloader, once per session; renders nothing until then. */}
-      <FirstTimeDealPopup
-        href={pathFor(locale, '/offers')}
+      {/* TEMPORARY: Community Wellness Day invite (client request, 2026-12-09). It takes the
+          pop-up slot until the event ends at 4pm on 20 Dec 2026, then renders its children,
+          which is the usual "First time deal!" pop-up, with no redeploy needed. Once it has
+          expired, unwrap FirstTimeDealPopup and delete components/EventPopup.tsx and
+          public/img/community-wellness-day-2026.webp. English copy only, so zh/ms are
+          handed an already-past `endsAt` and go straight to their own deal pop-up. */}
+      <EventPopup
+        endsAt={locale === 'en' ? '2026-12-20T16:00:00+08:00' : '1970-01-01T00:00:00Z'}
+        href="https://forms.gle/fzZRLEMHmT5qphMx6"
+        image={{ src: '/img/community-wellness-day-2026.webp', width: 800, height: 1000 }}
         copy={{
-          badge: dict.page.offerPopupBadge,
-          heading: dict.page.offerPopupHeading,
-          body: dict.page.offerPopupBody,
-          ask: dict.page.offerPopupAsk,
-          cta: dict.page.offerPopupCta,
-          later: dict.page.offerPopupLater,
-          close: dict.page.offerPopupClose,
-          imageAlt: dict.page.heroSlideSpineModelAlt,
+          badge: 'Sunday 20 Dec',
+          heading: 'Community Wellness Day',
+          when: 'Sunday, 20 December 2026, 1pm to 4pm',
+          where: `At the clinic: ${clinic.address.street}`,
+          body: 'Spend Sunday afternoon with us. Make your own bath bomb and bath salts, get a free spinal screening, and join the lucky draw for an ANEW chair worth RM1,200.',
+          admission: 'Admission is RM10 for existing patients (T&Cs apply) and RM30 for new patients. Please register so we know you are coming.',
+          cta: 'Register now',
+          later: 'Maybe later',
+          close: 'Close',
+          newTab: 'opens in a new tab',
+          imageAlt: `Community Wellness Day poster: Sunday 20 December 2026, 1pm to 4pm at ${clinic.name}, Sunway Velocity, Cheras. Bath bomb and bath salt workshops, a free spinal screening and a lucky draw, with Young Living.`,
         }}
-      />
+      >
+        {/* "First time deal!" pop-up, homepage only (client request, 2026-09-10). No price, no
+            bundle in the box: it is a call to action that sends the visitor to /offers. Opens
+            a few seconds after the preloader, once per session; renders nothing until then. */}
+        <FirstTimeDealPopup
+          href={pathFor(locale, '/offers')}
+          copy={{
+            badge: dict.page.offerPopupBadge,
+            heading: dict.page.offerPopupHeading,
+            body: dict.page.offerPopupBody,
+            ask: dict.page.offerPopupAsk,
+            cta: dict.page.offerPopupCta,
+            later: dict.page.offerPopupLater,
+            close: dict.page.offerPopupClose,
+            imageAlt: dict.page.heroSlideSpineModelAlt,
+          }}
+        />
+      </EventPopup>
 
       <JsonLd data={faqSchema(homeFaqs)} />
 
