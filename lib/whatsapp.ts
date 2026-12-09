@@ -28,8 +28,8 @@
  * only looked at visible text nodes. See the multilingual memory for the incident.
  */
 
-import { clinic } from './clinic'
-import type { Locale } from './i18n'
+import { clinic } from './clinic.ts'
+import type { Locale } from './i18n.ts'
 
 /** wa.me wants the E.164 digits with no plus and no separators. */
 const WHATSAPP_NUMBER = clinic.phoneE164.replace(/\D/g, '')
@@ -55,7 +55,8 @@ const HELLO: Record<Locale, string> = {
 const CONDITION_SUFFIX: Record<Locale, RegExp> = {
   en: /\s+(treatment|care|relief|therapy)$/i,
   zh: /(护理|治疗|疗法)$/,
-  ms: /\s*(jagaan|rawatan)$/i,
+  // Malay puts the service word first ("Jagaan Sakit Lutut"), so strip it at either end.
+  ms: /^(jagaan|rawatan)\s+|\s+(jagaan|rawatan)$/gi,
 }
 
 /**

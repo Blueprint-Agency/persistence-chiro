@@ -32,7 +32,8 @@ import {
 import { homeIntro } from './home.ts'
 import { gonsteadIntro, gonsteadSteps } from './gonstead.ts'
 import { clinic, founderBio, practitioners, publishedRegistrations } from './clinic.ts'
-import { LOCALES, type Locale } from './i18n.ts'
+import { LOCALES, shortTitle, type Locale } from './i18n.ts'
+import { waMessage } from './whatsapp.ts'
 import { bundles, bundlesFor } from './pricing.ts'
 import { directionsFor, routeIcons } from './directions.ts'
 
@@ -1171,5 +1172,27 @@ test('the unit number is a letter O everywhere, or nowhere', async () => {
 test('every direction route has a card icon', () => {
   for (const route of directionsFor('en')) {
     assert.ok(routeIcons[route.slug], `route "${route.slug}" has no entry in routeIcons`)
+  }
+})
+
+/**
+ * The condition-page WhatsApp opener strips the service word from the page name so the
+ * visitor never sends "Saya mengalami masalah jagaan sakit lutut". Malay puts "Jagaan" first,
+ * English and Chinese put their word last; this caught the Malay case shipping broken on four
+ * pages (2026-12-09).
+ */
+test('condition WhatsApp messages never carry the service word', () => {
+  const serviceWord: Record<Locale, RegExp> = {
+    en: /\b(treatment|care|relief|therapy)\b/i,
+    zh: /(护理|治疗|疗法)/,
+    ms: /\b(jagaan|rawatan)\b/i,
+  }
+  for (const locale of LOCALES) {
+    for (const c of conditionsFor(locale)) {
+      const condition = waMessage.condition(locale, shortTitle(locale, c.title))
+      const opener = waMessage.general(locale)
+      const tail = condition.slice(opener.length)
+      assert.doesNotMatch(tail, serviceWord[locale], `${locale}/${c.slug}: ${condition}`)
+    }
   }
 })
