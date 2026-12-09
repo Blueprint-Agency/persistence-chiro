@@ -19,6 +19,8 @@ export const staticRoutes = [
   // zh/ms sitemap and out of the language switcher. See the note in its route file.
   '/female-chiropractor',
   '/about',
+  // English-only, like /female-chiropractor. Event pages append themselves in app/sitemap.ts.
+  '/about/events',
   '/press',
   '/blog',
   '/locate-us',

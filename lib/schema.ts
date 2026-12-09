@@ -13,6 +13,7 @@ import {
 import { publishedServicesFor } from './services'
 import { publishedBundlesFor, type Bundle } from './pricing'
 import { whatsappLink, waMessage } from './whatsapp'
+import type { ScheduledEvent } from './events'
 import { type Locale, LOCALES, LOCALE_TAG, pathFor } from './i18n'
 
 export const SITE_URL = 'https://www.persistencechiropractic.com'
@@ -479,5 +480,45 @@ export function personSchema(p: {
         }))
       : undefined,
     worksFor: { '@id': `${SITE_URL}/#clinic` },
+  }
+}
+
+/**
+ * A dated public event the clinic runs (/about/events/[slug]). Built from the same
+ * `ScheduledEvent` record that renders the page, so the date, place and prices in the markup
+ * are the ones on screen. The place is the clinic itself, from `clinic`, never retyped.
+ *
+ * `eventStatus` stays EventScheduled after the day: the event happened as planned, and Google
+ * reads the past `endDate` to drop it from upcoming-event features.
+ */
+export function eventSchema(e: ScheduledEvent) {
+  const url = `${SITE_URL}${pathFor('en', `/about/events/${e.slug}`)}`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    '@id': `${url}#event`,
+    name: e.name,
+    description: e.intro,
+    url,
+    image: [`${SITE_URL}${e.poster.src}`, `${SITE_URL}${e.ogImage.src}`],
+    startDate: e.startDate,
+    endDate: e.endDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: clinic.name,
+      address: postalAddress,
+      geo: { '@type': 'GeoCoordinates', latitude: clinic.geo.lat, longitude: clinic.geo.lng },
+    },
+    organizer: { '@type': 'Organization', '@id': `${SITE_URL}/#clinic`, name: clinic.name, url: SITE_URL },
+    offers: e.admission.map((a) => ({
+      '@type': 'Offer',
+      name: a.label,
+      price: a.priceRM,
+      priceCurrency: 'MYR',
+      url: e.registrationUrl,
+      availability: 'https://schema.org/InStock',
+    })),
   }
 }

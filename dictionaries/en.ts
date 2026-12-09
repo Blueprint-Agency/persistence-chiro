@@ -10,6 +10,7 @@ const en: Dictionary = {
     ourTeam: 'Our team',
     press: 'Press & publications',
     partnerWithUs: 'Partner with us',
+    events: 'Events',
     blog: 'Blog',
     bookNow: 'Book Now',
     locateUs: 'Locate Us',

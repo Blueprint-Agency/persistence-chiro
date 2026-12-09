@@ -25,6 +25,7 @@ const zh: Dictionary = {
     ourTeam: '我们的团队',
     press: '媒体报道',
     partnerWithUs: '商业合作',
+    events: '活动',
     blog: '健康资讯',
     bookNow: '立即预约',
     locateUs: '位置与路线',

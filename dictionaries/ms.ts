@@ -16,6 +16,7 @@ const ms: Dictionary = {
     ourTeam: 'Pasukan Kami',
     press: 'Liputan Media',
     partnerWithUs: 'Bekerjasama Dengan Kami',
+    events: 'Acara',
     blog: 'Info Kesihatan',
     bookNow: 'Tempah Sekarang',
     locateUs: 'Lokasi Kami',

@@ -8,6 +8,8 @@ export type Dictionary = {
     ourTeam: string
     press: string
     partnerWithUs: string
+    /** Points at /about/events. English-only page for now, so zh/ms menus hide the row. */
+    events: string
     blog: string
     bookNow: string
     /**

@@ -86,6 +86,11 @@ export const mainNav = (locale: Locale, dict: Dictionary): NavItem[] => [
        * changed to match the label. /book-now and /contact-us both 301 here.
        */
       { href: pathFor(locale, '/locate-us'), label: dict.nav.locateUs },
+      // Added 2026-12-09 (client request). English-only for now, so a zh/ms menu leaves the
+      // row out rather than link to a page that 404s in that language.
+      ...(pathExistsIn(locale, '/about/events')
+        ? [{ href: pathFor(locale, '/about/events'), label: dict.nav.events }]
+        : []),
       { href: pathFor(locale, '/press'), label: dict.nav.press },
       { href: pathFor(locale, '/partner-with-us'), label: dict.nav.partnerWithUs },
     ],

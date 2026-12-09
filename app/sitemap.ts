@@ -4,6 +4,7 @@ import { publishedConditionsFor } from '@/lib/conditions'
 import { publishedServicesFor } from '@/lib/services'
 import { publishedPostsFor } from '@/lib/posts'
 import { indexablePractitionersFor } from '@/lib/clinic'
+import { scheduledEvents } from '@/lib/events'
 import { SITE_URL } from '@/lib/schema'
 import { LOCALES, pathFor } from '@/lib/i18n'
 import { pathExistsIn } from '@/lib/locale-availability'
@@ -82,6 +83,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.5,
       })),
     ),
+  )
+
+  // Event pages, English only (each route gates zh/ms). Past events stay listed: the page
+  // remains as a record of what happened. No lastModified: there is no real edit date.
+  entries.push(
+    ...scheduledEvents.map((e) => ({
+      url: `${SITE_URL}${pathFor('en', `/about/events/${e.slug}`)}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+    })),
   )
 
   // Keep the service entry (priority 0.7) over the generic static one (0.8): a service
