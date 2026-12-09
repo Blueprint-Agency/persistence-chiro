@@ -173,6 +173,9 @@ export default async function EventPage({ params }: Props) {
                   <Sparkle className="mt-2 h-5 w-5 flex-none text-brand-gold" />
                   {s.heading}
                 </h2>
+                {s.time && (
+                  <p className="mt-4 text-lg font-bold text-brand-gold">Time: {s.time}</p>
+                )}
                 <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/80">{s.body}</p>
                 <ul className="mt-8 grid gap-5 md:grid-cols-3">
                   {s.points!.map((pt) => (
