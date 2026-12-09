@@ -199,7 +199,10 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
     // grand draw, from stamps collected across all three events. The poster and OG image still
     // say "Win ANEW Chair"; those are the client's artwork.
     extraFacts: [
-      { label: 'Workshops', value: 'Pick one: bath bomb or bath salt. To join both, you pay for each.' },
+      {
+        label: 'Workshops',
+        value: 'Pick one: Workshop 1, bath bomb, or Workshop 2, sea salt bath soak. Pay twice to join both.',
+      },
       { label: 'Kids', value: 'Welcome. A child who joins a workshop pays the same fee.' },
       {
         label: 'Lucky draw',
@@ -220,7 +223,7 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
     },
     sections: [
       {
-        heading: 'Make a Christmas bath bomb with essential oils',
+        heading: 'Workshop 1: Make a Christmas bath bomb with essential oils',
         body: 'At the bath bomb workshop you make your own bath bomb, scented with essential oils from our brand partner Young Living. Keep it for your own bath or give it away as a handmade Christmas present.',
         points: [
           {
@@ -238,7 +241,7 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
         ],
       },
       {
-        heading: 'Mix a sea salt bath soak to bring home for the family',
+        heading: 'Workshop 2: Mix a sea salt bath soak to bring home for the family',
         body: 'At the bath salt workshop you blend sea salt with essential oils into a soak the whole family can use over the Christmas holidays, in the bath or as a foot soak.',
         points: [
           {
@@ -272,7 +275,7 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
     steps: [
       'Fill in the registration form so we know you are coming.',
       'Come to the clinic at Signature 2, Sunway Velocity on Sunday 20 December. The event runs from 1pm to 4pm.',
-      'Each workshop is RM10 for existing patients (T&Cs apply) and RM30 for everyone else, kids included. Pick one; to join both, you pay for each.',
+      'Pick Workshop 1 (bath bomb) or Workshop 2 (sea salt bath soak). Each workshop is RM10 for existing patients (T&Cs apply) and RM30 for everyone else, kids included. Pay twice to join both.',
     ],
   },
 ]

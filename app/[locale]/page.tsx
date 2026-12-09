@@ -250,7 +250,7 @@ export default async function Home({ params }: Props) {
           when: 'Sunday, 20 December 2026, 1pm to 4pm',
           where: `At the clinic: ${clinic.address.street}`,
           body: 'Spend Sunday afternoon with us. Make your own bath bomb or bath salts, get a free spinal screening, and collect stamps for a lucky draw. Kids are welcome.',
-          admission: 'Each workshop is RM10 for existing patients (T&Cs apply) and RM30 for everyone else. Pick one, or pay for each to join both. Please register so we know you are coming.',
+          admission: 'Each workshop is RM10 for existing patients (T&Cs apply) and RM30 for everyone else. Pick one, or pay twice to join both. Please register so we know you are coming.',
           cta: 'Register now',
           later: 'Maybe later',
           close: 'Close',
