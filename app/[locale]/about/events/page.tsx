@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { pastGalleryEvents, pastScheduledEvents, upcomingEvents, type ScheduledEvent } from '@/lib/events'
+import { pastGalleryEvents, pastScheduledEventsFor, upcomingEventsFor, type ScheduledEvent } from '@/lib/events'
 import { clinic } from '@/lib/clinic'
 import { EventGallery } from '@/components/EventGallery'
 import { JsonLd } from '@/components/JsonLd'
@@ -26,25 +26,26 @@ import { waMessage } from '@/lib/whatsapp'
  * company deciding whether to book the clinic. This page is for someone who wants to come to
  * an event.
  *
- * ENGLISH ONLY: no reviewed zh/ms copy yet, so zh/ms 404 and the nav hides the link there.
+ * In all three locales since 2026-12-10: the hub copy is the `events` dictionary group and each
+ * event's own copy comes from lib/events*.ts. The past talk gallery (`pastGalleryEvents`) stays
+ * in English in every locale, the same call /partner-with-us makes for the same records: they
+ * are factual records of real organisations and events, not the clinic's own prose.
  */
 export const revalidate = 3600
 
 type Props = { params: Promise<{ locale: string }> }
 
-const TITLE = 'Events & Workshops in Cheras, KL'
-const DESCRIPTION =
-  'Upcoming and past events from Persistence Chiropractic in Cheras, KL: community wellness days, workshops, health talks and spinal screenings in Kuala Lumpur.'
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: rawLocale } = await params
-  if (!isLocale(rawLocale) || rawLocale !== 'en') return {}
+  if (!isLocale(rawLocale)) return {}
+  const locale = rawLocale
+  const t = (await getDictionary(locale)).events
 
   return pageMetadata({
-    title: TITLE,
-    description: DESCRIPTION,
+    title: t.hubTitle,
+    description: t.hubDescription,
     path: '/about/events',
-    locale: 'en',
+    locale,
     availableIn: LOCALES.filter((l) => pathExistsIn(l, '/about/events')),
   })
 }
@@ -52,12 +53,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function EventsPage({ params }: Props) {
   const { locale: rawLocale } = await params
   if (!isLocale(rawLocale)) notFound()
-  if (rawLocale !== 'en') notFound()
   const locale = rawLocale
   const dict = await getDictionary(locale)
+  const t = dict.events
 
-  const upcoming = upcomingEvents()
-  const pastScheduled = pastScheduledEvents()
+  const upcoming = upcomingEventsFor(locale)
+  const pastScheduled = pastScheduledEventsFor(locale)
   const eventPath = (e: ScheduledEvent) => pathFor(locale, `/about/events/${e.slug}`)
 
   return (
@@ -70,8 +71,8 @@ export default async function EventsPage({ params }: Props) {
       />
       <JsonLd
         data={collectionPageSchema({
-          name: TITLE,
-          description: DESCRIPTION,
+          name: t.hubTitle,
+          description: t.hubDescription,
           url: pathFor(locale, '/about/events'),
           items: [...upcoming, ...pastScheduled].map((e) => ({ name: e.name, url: eventPath(e) })),
         })}
@@ -79,20 +80,18 @@ export default async function EventsPage({ params }: Props) {
 
       <PageHero
         eyebrow={dict.nav.about}
-        title="Events at Persistence Chiropractic"
-        intro="Community days, workshops and health talks run by our chiropractors, at the clinic in Sunway Velocity, Cheras and around Kuala Lumpur. Here is what is coming up and what we have done before."
+        title={t.hubHeading}
+        intro={t.hubIntro}
       />
 
       {/* ------------------------------------------------------------- Upcoming */}
       <section className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
-        <Eyebrow>Upcoming events</Eyebrow>
-        <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">
-          Upcoming events at our Cheras clinic
-        </h2>
+        <Eyebrow>{t.upcomingEyebrow}</Eyebrow>
+        <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">{t.upcomingHeading}</h2>
 
         {upcoming.length === 0 ? (
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
-            Nothing is scheduled right now. We post new events on{' '}
+            {t.nothingScheduledBefore}{' '}
             <a
               href={clinic.socials.instagram}
               target="_blank"
@@ -101,7 +100,7 @@ export default async function EventsPage({ params }: Props) {
             >
               Instagram
             </a>{' '}
-            first.
+            {t.nothingScheduledAfter}
           </p>
         ) : (
           <ul className="mt-10 space-y-8">
@@ -134,9 +133,9 @@ export default async function EventsPage({ params }: Props) {
                   <p className="mt-4 leading-relaxed text-ink-muted">{e.summary}</p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     <GoldButton href={e.registrationUrl} external>
-                      Register now
+                      {t.registerNow}
                     </GoldButton>
-                    <GhostButton href={eventPath(e)}>Event details</GhostButton>
+                    <GhostButton href={eventPath(e)}>{t.eventDetails}</GhostButton>
                   </div>
                 </div>
               </li>
@@ -148,20 +147,16 @@ export default async function EventsPage({ params }: Props) {
       {/* ----------------------------------------------------------------- Past */}
       <section className="border-y border-line bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
-          <Eyebrow>Past events</Eyebrow>
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">
-            Talks, screenings and community days we have run
-          </h2>
+          <Eyebrow>{t.pastEyebrow}</Eyebrow>
+          <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">{t.pastHeading}</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">
-            Most of these were out in Kuala Lumpur, at offices, gyms, sports clubs and charities
-            that invited us in. Want one at your workplace?{' '}
+            {t.pastIntro}{' '}
             <Link
               href={pathFor(locale, '/partner-with-us')}
               className="font-semibold text-brand-slate underline underline-offset-4"
             >
-              See how we partner with companies
+              {t.pastPartnerLink}
             </Link>
-            .
           </p>
 
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -200,9 +195,9 @@ export default async function EventsPage({ params }: Props) {
 
       <CtaBand
         dict={dict}
-        heading="Questions about an event?"
-        body="Message us on WhatsApp and the front desk will get back to you."
-        message={waMessage.event(locale, 'your upcoming events')}
+        heading={t.hubCtaHeading}
+        body={t.ctaBody}
+        message={waMessage.events(locale)}
       />
     </>
   )

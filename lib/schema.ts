@@ -491,14 +491,15 @@ export function personSchema(p: {
  * `eventStatus` stays EventScheduled after the day: the event happened as planned, and Google
  * reads the past `endDate` to drop it from upcoming-event features.
  */
-export function eventSchema(e: ScheduledEvent) {
-  const url = `${SITE_URL}${pathFor('en', `/about/events/${e.slug}`)}`
+export function eventSchema(e: ScheduledEvent, locale: Locale) {
+  const url = `${SITE_URL}${pathFor(locale, `/about/events/${e.slug}`)}`
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',
     '@id': `${url}#event`,
     name: e.name,
     description: e.intro,
+    inLanguage: LOCALE_TAG[locale],
     url,
     image: [`${SITE_URL}${e.poster.src}`, `${SITE_URL}${e.ogImage.src}`],
     startDate: e.startDate,

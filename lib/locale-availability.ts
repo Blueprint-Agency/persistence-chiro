@@ -23,6 +23,7 @@ import { conditionBySlugFor, conditionsFor, publishedConditionsFor } from './con
 import { serviceBySlugFor, servicesFor, publishedServicesFor } from './services'
 import { hasBioFor, practitioners } from './clinic'
 import { postBySlugFor, publishedPosts, publishedPostsFor } from './posts'
+import { scheduledEventBySlugFor, scheduledEventsFor } from './events'
 
 const STATIC_LOCALIZED_PATHS = new Set([
   '/',
@@ -56,6 +57,12 @@ export function pathExistsIn(locale: Locale, path: string): boolean {
   }
   if (path === '/blog') return publishedPostsFor(locale).length > 0
 
+  // Events before practitioners: `/about/events` would otherwise match the profile pattern.
+  // The hub's copy is in all three dictionaries; an event page exists where its locale has it.
+  if (path === '/about/events') return true
+  const eventSlug = path.match(/^\/about\/events\/([^/]+)$/)?.[1]
+  if (eventSlug) return Boolean(scheduledEventBySlugFor(locale, eventSlug))
+
   const practitionerSlug = path.match(/^\/about\/([^/]+)$/)?.[1]
   if (practitionerSlug) return hasBioFor(locale, practitionerSlug)
 
@@ -85,6 +92,8 @@ export function localizedPaths(): LocalizedPaths {
     ...conditionsFor('en').map((c) => `/conditions/${c.slug}`),
     ...servicesFor('en').map((s) => `/services/${s.slug}`),
     ...practitioners.map((p) => `/about/${p.slug}`),
+    '/about/events',
+    ...scheduledEventsFor('en').map((e) => `/about/events/${e.slug}`),
     '/blog',
     ...publishedPosts().map((p) => `/blog/${p.slug}`),
   ]

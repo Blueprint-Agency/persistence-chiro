@@ -146,6 +146,14 @@ export const waMessage = {
     return `${hello}, I'd like to talk about partnering with your clinic.`
   },
 
+  /** The events hub: no one event in mind yet. */
+  events: (locale: Locale) => {
+    const hello = HELLO[locale]
+    if (locale === 'zh') return `${hello},我想询问你们近期的活动。`
+    if (locale === 'ms') return `${hello}, saya ingin bertanya tentang acara anda yang akan datang.`
+    return `${hello}, I'd like to ask about your upcoming events.`
+  },
+
   /** An event page. The event name is passed through as written, like a practitioner's. */
   event: (locale: Locale, name: string) => {
     const hello = HELLO[locale]

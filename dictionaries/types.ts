@@ -8,7 +8,7 @@ export type Dictionary = {
     ourTeam: string
     press: string
     partnerWithUs: string
-    /** Points at /about/events. English-only page for now, so zh/ms menus hide the row. */
+    /** Points at /about/events, live in all three locales since 2026-12-10. */
     events: string
     blog: string
     bookNow: string
@@ -449,5 +449,46 @@ export type Dictionary = {
     related: string
     readAbout: string
     allPosts: string
+  }
+  /**
+   * /about/events and /about/events/[slug]: page chrome and the hub's own copy. The event
+   * itself (name, dates, workshops) is content and lives in lib/events*.ts.
+   */
+  events: {
+    hubTitle: string
+    hubDescription: string
+    hubHeading: string
+    hubIntro: string
+    upcomingEyebrow: string
+    upcomingHeading: string
+    /** Wraps a link to Instagram: before + "Instagram" + after. */
+    nothingScheduledBefore: string
+    nothingScheduledAfter: string
+    pastEyebrow: string
+    pastHeading: string
+    pastIntro: string
+    pastPartnerLink: string
+    registerNow: string
+    eventDetails: string
+    askOnWhatsapp: string
+    hubCtaHeading: string
+    ctaBody: string
+    detailsEyebrow: string
+    atAGlance: (name: string) => string
+    factDate: string
+    factTime: string
+    factPlace: string
+    howToFindUs: string
+    admission: (label: string) => string
+    timeSlot: (time: string) => string
+    agendaEyebrow: string
+    agendaHeading: string
+    tookPlace: (date: string) => string
+    howToRegister: (name: string) => string
+    registerFor: (name: string) => string
+    endedHeading: (name: string) => string
+    endedBody: string
+    allEvents: string
+    questionsAbout: (name: string) => string
   }
 }

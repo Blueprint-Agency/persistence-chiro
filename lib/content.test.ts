@@ -34,6 +34,7 @@ import { gonsteadIntro, gonsteadSteps } from './gonstead.ts'
 import { clinic, founderBio, practitioners, publishedRegistrations } from './clinic.ts'
 import { LOCALES, shortTitle, type Locale } from './i18n.ts'
 import { waMessage } from './whatsapp.ts'
+import { scheduledEventsFor } from './events.ts'
 import { bundles, bundlesFor } from './pricing.ts'
 import { directionsFor, routeIcons } from './directions.ts'
 
@@ -598,6 +599,10 @@ test('no verb-form banned word in zh/ms published copy', async () => {
       bucket.push([`posts/${p.slug}`, collectStrings(p).join(' ')])
       bucket.push([`blog/${locale}/${p.slug}.mdx`, readFileSync(postBodyUrl(locale, p.slug), 'utf8')])
     }
+    // Event pages (2026-12-10): workshops, screening and lucky draw copy, poster alt.
+    for (const e of scheduledEventsFor(locale)) {
+      bucket.push([`events/${e.slug}`, collectStrings(e).join(' ')])
+    }
   }
 
   for (const [where, text] of zhSources) {
@@ -637,6 +642,7 @@ test('no "treat" in English published copy outside a disclaimer', async () => {
   for (const c of conditions) sources.push([`conditions/${c.slug}`, collectStrings(c).join(' \n ')])
   for (const s of services) sources.push([`services/${s.slug}`, collectStrings(s).join(' \n ')])
   for (const b of bundles) sources.push([`pricing/${b.slug}`, collectStrings(b).join(' \n ')])
+  for (const e of scheduledEventsFor('en')) sources.push([`events/${e.slug}`, collectStrings(e).join(' \n ')])
   for (const p of publishedPosts()) {
     if (!p.keyTakeaways && !p.faqs) continue
     const body = readFileSync(new URL(`../content/blog/${p.slug}.mdx`, import.meta.url), 'utf8')
@@ -1195,4 +1201,45 @@ test('condition WhatsApp messages never carry the service word', () => {
       assert.doesNotMatch(tail, serviceWord[locale], `${locale}/${c.slug}: ${condition}`)
     }
   }
+})
+
+/**
+ * A zh/ms event is the same event as the English one, in another language: same date and
+ * time, same prices in the same order, same registration form and images, and the same
+ * agenda and section structure. Only the words differ. Added with the zh/ms editions
+ * (2026-12-10), so a later edit to the English date or price cannot leave a translation
+ * advertising the old one. Also the no-dash house rule over every event string.
+ */
+test('zh/ms event editions match the English facts and carry no dashes', () => {
+  const hits: string[] = []
+  for (const locale of LOCALES) {
+    for (const e of scheduledEventsFor(locale)) {
+      if (/[—–]/.test(collectStrings(e).join(' '))) hits.push(`${locale}/${e.slug}: contains an em/en dash`)
+      if (locale === 'en') continue
+      const en = scheduledEventsFor('en').find((x) => x.slug === e.slug)
+      if (!en) {
+        hits.push(`${locale}/${e.slug}: no English event with this slug`)
+        continue
+      }
+      const facts = (x: typeof e) =>
+        JSON.stringify({
+          startDate: x.startDate,
+          endDate: x.endDate,
+          registrationUrl: x.registrationUrl,
+          prices: x.admission.map((a) => a.priceRM),
+          poster: [x.poster.src, x.poster.width, x.poster.height],
+          og: x.ogImage.src,
+          sections: x.sections.map((s) => [
+            Boolean(s.time),
+            s.points?.length ?? 0,
+            s.links?.map((l) => l.href) ?? [],
+            s.image?.src ?? null,
+          ]),
+          agenda: x.agenda?.length ?? 0,
+          steps: x.steps.length,
+        })
+      if (facts(e) !== facts(en)) hits.push(`${locale}/${e.slug}: facts differ from the English record`)
+    }
+  }
+  assert.deepEqual(hits, [], hits.join('\n'))
 })

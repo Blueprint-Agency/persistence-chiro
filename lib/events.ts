@@ -14,6 +14,10 @@
  * `EventGallery` crossfades them (up to two, see that component) with no JavaScript.
  * The first image is the one shown when motion is reduced, so lead with the strongest.
  */
+import type { Locale } from './i18n.ts'
+import { scheduledEventsZh } from './events.zh.ts'
+import { scheduledEventsMs } from './events.ms.ts'
+
 export type EventImage = { file: string; alt: string }
 export type Event = { title: string; blurb: string; images: readonly EventImage[] }
 
@@ -122,8 +126,8 @@ export const events: Event[] = [
  * revalidate hourly, so an event moves from "Upcoming" to "Past" on its own and its page
  * drops the registration button without a redeploy.
  *
- * ENGLISH ONLY for now: the routes gate zh/ms with notFound() and the nav hides the link in
- * those locales. Copy follows AGENTS.md: no "treat", no em dashes, no health promises.
+ * In English, Chinese and Malay (zh/ms since 2026-12-10, see `scheduledEventsFor`). Copy
+ * follows AGENTS.md: no "treat" (治疗/rawatan in zh/ms), no em dashes, no health promises.
  * ------------------------------------------------------------------------------------------- */
 
 export type EventPoint = { title: string; body: string }
@@ -134,6 +138,8 @@ export type EventSection = {
   time?: string
   body: string
   points?: readonly EventPoint[]
+  /** A photo under the body, for the plain (non-workshop) sections. Real clinic photos only. */
+  image?: { src: string; width: number; height: number; alt: string }
   /** Internal links rendered under the section, e.g. to /what-to-expect. */
   links?: readonly { href: string; label: string }[]
 }
@@ -169,7 +175,11 @@ export type ScheduledEvent = {
   sections: readonly EventSection[]
   /** Numbered steps under "How to register". */
   steps: readonly string[]
+  /** The afternoon in time order, shown as its own block on the event page. */
+  agenda?: readonly EventAgendaItem[]
 }
+
+export type EventAgendaItem = { time: string; title: string; note?: string }
 
 export const scheduledEvents: readonly ScheduledEvent[] = [
   {
@@ -201,9 +211,7 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
     // grand draw, from stamps collected across all three events. The poster and OG image still
     // say "Win ANEW Chair"; those are the client's artwork.
     extraFacts: [
-      // Workshop times from the client's registration form (2026-12-09).
-      { label: 'Workshop 1', value: 'Bath bomb, 1:15pm to 2:15pm' },
-      { label: 'Workshop 2', value: 'Sea salt bath soak, 2:50pm to 3:50pm' },
+      // The workshop times live in `agenda` below (from the client's registration form).
       { label: 'Workshops', value: 'Pick one. Pay twice to join both.' },
       { label: 'Kids', value: 'Welcome. A child who joins a workshop pays the same fee.' },
       {
@@ -263,8 +271,14 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
         ],
       },
       {
-        heading: 'Your first spinal screening with us, the weekend before Christmas',
+        heading: 'Get your free spinal screening with us',
         body: 'If you have never seen a chiropractor, this is an easy way to start. One of our chiropractors will take a short look at your spine and posture and tell you what they notice. A screening is not a full first visit, so if anything needs a closer look, we will explain what a first assessment involves and you can decide in your own time.',
+        image: {
+          src: '/img/consultation-assessment.webp',
+          width: 1100,
+          height: 1400,
+          alt: 'A Persistence chiropractor checking a patient’s spine and posture at the clinic in Sunway Velocity, Cheras',
+        },
         links: [
           { href: '/what-to-expect', label: 'What happens at a first visit' },
           { href: '/about', label: 'Meet our chiropractors' },
@@ -281,11 +295,30 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
       'Come to the clinic at Signature 2, Sunway Velocity on Sunday 20 December. The event runs from 1pm to 4pm.',
       'Pick Workshop 1 (bath bomb, 1:15pm to 2:15pm) or Workshop 2 (sea salt bath soak, 2:50pm to 3:50pm). Each workshop is RM10 for existing patients (T&Cs apply) and RM30 for everyone else, kids included. Pay twice to join both.',
     ],
+    // Client, 2026-12-09: the free spinal screening runs the whole afternoon; the workshop
+    // slots are from the registration form.
+    agenda: [
+      { time: '1pm to 4pm', title: 'Free spinal screening', note: 'Available all afternoon.' },
+      { time: '1:15pm to 2:15pm', title: 'Workshop 1: Bath bomb' },
+      { time: '2:50pm to 3:50pm', title: 'Workshop 2: Sea salt bath soak' },
+    ],
   },
 ]
 
-export function scheduledEventBySlug(slug: string): ScheduledEvent | undefined {
-  return scheduledEvents.find((e) => e.slug === slug)
+/**
+ * zh/ms editions live in lib/events.zh.ts and lib/events.ms.ts: the same type, keyed by the
+ * same slug, with the same dates, prices, registration link and images (content.test.ts
+ * checks that). An event missing from a locale's list is not live in that locale. Added
+ * 2026-12-10; the zh/ms copy is an unreviewed first draft.
+ */
+export function scheduledEventsFor(locale: Locale): readonly ScheduledEvent[] {
+  if (locale === 'zh') return scheduledEventsZh
+  if (locale === 'ms') return scheduledEventsMs
+  return scheduledEvents
+}
+
+export function scheduledEventBySlugFor(locale: Locale, slug: string): ScheduledEvent | undefined {
+  return scheduledEventsFor(locale).find((e) => e.slug === slug)
 }
 
 export function isEventPast(e: ScheduledEvent, now = Date.now()): boolean {
@@ -293,15 +326,15 @@ export function isEventPast(e: ScheduledEvent, now = Date.now()): boolean {
 }
 
 /** Soonest first. */
-export function upcomingEvents(now = Date.now()): ScheduledEvent[] {
-  return scheduledEvents
+export function upcomingEventsFor(locale: Locale, now = Date.now()): ScheduledEvent[] {
+  return scheduledEventsFor(locale)
     .filter((e) => !isEventPast(e, now))
     .sort((a, b) => a.startDate.localeCompare(b.startDate))
 }
 
 /** Most recent first. */
-export function pastScheduledEvents(now = Date.now()): ScheduledEvent[] {
-  return scheduledEvents
+export function pastScheduledEventsFor(locale: Locale, now = Date.now()): ScheduledEvent[] {
+  return scheduledEventsFor(locale)
     .filter((e) => isEventPast(e, now))
     .sort((a, b) => b.startDate.localeCompare(a.startDate))
 }
