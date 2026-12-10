@@ -582,4 +582,500 @@ export const postsMs: Post[] = [
       ],
       draft: false,
     },
+  {
+    // ms edition of pc070 (2026-12-10). Targets "scoliosis exercises" (590/mo, SD 34,
+    // informational, Ubersuggest MY locId 2458, language ms, 2026-12-10), with "senaman
+    // skoliosis" as the Malay phrasing. No Malay-phrased exercise term returns a figure
+    // ("senaman skoliosis", "senaman untuk skoliosis", "senaman scoliosis", "senaman tulang
+    // belakang bengkok", "fisioterapi skoliosis": no data), but Google autocomplete (MY, ms)
+    // offers "senaman untuk skoliosis", "senaman scoliosis", "senaman untuk pesakit scoliosis"
+    // and "senaman schroth", and "scoliosis maksud" (1,000/mo) shows Malay searchers use the
+    // English spelling, the same reasoning as the posture-corrector and kinesiology-tape
+    // editions. The head term "skoliosis" (1,300/mo, 2026-12-10) and "skoliosis adalah" (210)
+    // stay with the ms scoliosis condition page, which is linksTo and now links here from a new
+    // exercise FAQ. SERP for "scoliosis exercises" in Malay (Ubersuggest, collected 2026-11-24):
+    // all English pages (Medical News Today, a YouTube video, PMC, Physiopedia, NHS pilates,
+    // Sakra); no Malay article. Same blocks and length as the English; the pilates-vs-yoga link
+    // (not live in ms) is swapped for the ms beginner yoga edition, PJ at school is named, and
+    // the physiotherapy page is linked. Schroth is explained, not offered. AI and reused
+    // condition-page illustrations, so no alt carries the Cheras modifier. Not yet read by a
+    // Malay-speaking reviewer or Valerie.
+    slug: 'scoliosis-exercises',
+    title: 'Senaman Skoliosis: Yang Membantu, Yang Perlu Dielak, Remaja vs Dewasa',
+    description:
+      'Senaman skoliosis boleh kurangkan lenguh dan kaku tetapi tidak meluruskan lengkungan. Lima senaman ringan, apa perlu dielak, dan beza remaja dengan dewasa.',
+    datePublished: '2026-12-10',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'scoliosis',
+    keyTakeaways: [
+      {
+        q: 'Adakah senaman skoliosis berkesan?',
+        a: 'Ia boleh mengurangkan lenguh, kaku dan cepat penat sebelah yang selalu datang bersama lengkungan, dan mengekalkan kekuatan otot di sekeliling tulang belakang. Ia tidak mungkin meluruskan lengkungan yang sudah terbentuk, terutamanya pada orang dewasa.',
+      },
+      {
+        q: 'Adakah senaman skoliosis berbeza untuk remaja dan dewasa?',
+        a: 'Ya. Anak yang masih membesar perlu pakar memantau lengkungannya, dan senaman berjalan seiring dengan pemantauan itu. Pada orang dewasa lengkungan biasanya stabil, jadi senaman adalah untuk keselesaan dan kekuatan.',
+      },
+      {
+        q: 'Apa itu Schroth?',
+        a: 'Kaedah senaman khusus skoliosis yang mengajar anda membetulkan postur dalam tiga dimensi dan bernafas ke arah sisi tulang rusuk yang tertekan. Ia disesuaikan dengan lengkungan anda sendiri dan diajar secara satu dengan satu.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Sisi mana yang perlu diregangkan atau dikuatkan jika ada skoliosis?',
+        a: 'Bergantung pada di mana lengkungan anda dan ke arah mana ia melengkung, yang hanya X-ray tunjukkan dengan jelas. Sehingga seseorang yang sudah melihat X-ray anda menyusun program, latih kedua-dua sisi sama rata dan jangan meneka.',
+      },
+      {
+        q: 'Boleh ke gim atau angkat berat jika ada skoliosis?',
+        a: 'Kebanyakan orang boleh. Mula lebih ringan daripada yang anda sangka, tambah dalam beberapa minggu, jaga teknik, dan kurangkan jika ada yang menyebabkan sakit tajam. Jika anda pernah menjalani pembedahan tulang belakang, tanya pakar bedah anda dulu sebelum angkat berat.',
+      },
+      {
+        q: 'Adakah yoga atau pilates baik untuk skoliosis?',
+        a: 'Kedua-duanya boleh menjadi senaman umum yang baik untuk belakang yang melengkung. Beritahu jurulatih tentang skoliosis anda, langkau pusingan atau lentikan belakang yang menyakitkan, dan jangan harap kedua-duanya akan mengubah lengkungan itu sendiri.',
+      },
+      {
+        q: 'Berapa besar lengkungan untuk dikira sebagai skoliosis?',
+        a: 'Lebih daripada 10 darjah, diukur pada X-ray. Ia dijumpai pada lebih kurang satu hingga tiga daripada setiap 100 kanak-kanak, dan selalunya tiada punca yang dijumpai.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Skoliosis idiopatik, iaitu lengkungan lebih daripada 10 darjah, dijumpai pada lebih kurang satu hingga tiga daripada setiap 100 kanak-kanak, dengan bilangan lelaki dan perempuan yang lebih kurang sama.',
+        source: 'Janicki & Alman (2007), Paediatrics & Child Health',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2532872/',
+      },
+      {
+        claim:
+          'Kebanyakan orang yang ada skoliosis boleh membuat kebanyakan aktiviti, termasuk bersenam dan bersukan, dan senaman umum tidak perlu dielak melainkan doktor menasihatkan sebaliknya. Tidak jelas sama ada senaman belakang memperbaiki lengkungan, dan skoliosis cenderung kekal sama selepas tamat membesar.',
+        source: 'NHS, "Scoliosis" (page last reviewed 12 April 2023)',
+        url: 'https://www.nhs.uk/conditions/scoliosis/',
+      },
+      {
+        claim:
+          'Bagi orang dewasa yang ada skoliosis, aktiviti yang menguatkan dan meregangkan belakang mungkin membantu mengurangkan sakit, jenis senaman kurang penting berbanding memastikan belakang terus bergerak, dan senaman belakang yang diajar ahli fisioterapi tidak mungkin memperbaiki lengkungan tetapi mungkin membantu sakit.',
+        source: 'NHS, "Scoliosis" adults page (page last reviewed 12 April 2023)',
+        url: 'https://www.nhs.uk/conditions/scoliosis/treatment-in-adults/',
+      },
+      {
+        claim:
+          'Senaman khusus skoliosis patut disesuaikan dengan pesakit, corak lengkungan dan peringkat jagaan, dan diajar secara satu dengan satu. Sukan umum dan pendidikan jasmani di sekolah patut diteruskan, termasuk semasa memakai brace, dengan berhati-hati untuk sukan bersentuhan atau yang sangat dinamik semasa memakai brace, dan sekatan pada sukan pertandingan yang banyak menggerakkan tulang belakang apabila lengkungan berisiko tinggi untuk bertambah.',
+        source: 'Negrini et al. (2018), 2016 SOSORT guidelines, Scoliosis and Spinal Disorders',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5795289/',
+      },
+    ],
+    draft: false,
+  },
+  {
+      // Malay edition of pc066 (2026-12-10). KEYWORD: "posisi tidur yang betul", 590/mo, SD 19,
+      // informational (Ubersuggest, locId 2458), with "cara tidur yang betul" 590 (SD 16) as an
+      // H2 and "posisi tidur" 260 throughout; "posisi tidur ibu hamil" 320 is the pregnancy H2.
+      // "sleeping position" also measures 1,300 in Malay, but that is the English edition's head
+      // term, so it is left to /blog/sleeping-position. Problem modifiers are thin ("posisi tidur
+      // sakit belakang" 30). No collision: the ms condition pages own "sakit pinggang" (back-pain),
+      // "sakit saraf kaki" (sciatica) and "sakit leher" (neck-pain), and this edition links to each.
+      // Same blocks as the English: three takeaways, the index, the figure pair, three figures,
+      // the get-out-of-bed and habit lists, red flags, four FAQs. Local touches: bantal peluk,
+      // salah bantal, tilam toto, a hot night. Pillow height links to the ms edition of pc065 (built
+      // the same day); the English exercise and pregnancy posts have no ms edition, so not linked. AI illustrations, so no alt
+      // carries the Cheras modifier. No research narration. Unreviewed draft.
+      slug: 'sleeping-position',
+      title: 'Posisi Tidur yang Betul untuk Sakit Belakang, Leher dan Saraf',
+      description:
+        'Posisi tidur yang betul memastikan tulang belakang sebaris. Cara tidur untuk sakit pinggang, sakit saraf kaki dan sakit leher, di mana letak bantal, dan cara mengubahnya.',
+      datePublished: '2026-12-10',
+      author: 'Persistence Chiropractic Care',
+      linksTo: 'back-pain',
+      heroImage: {
+        src: '/img/sleeping-position-side-knees.webp',
+        alt: 'Ilustrasi seorang wanita tidur mengiring di atas katil, lutut sedikit bengkok dengan bantal di antaranya dan kepala lurus di atas satu bantal',
+      },
+      keyTakeaways: [
+        {
+          q: 'Apakah posisi tidur yang betul?',
+          a: 'Posisi yang memastikan kepala, bahu dan pinggul lebih kurang sebaris, supaya leher dan pinggang tidak terpulas atau melendut, dan anda bangun tanpa rasa kejang baharu. Bagi kebanyakan orang, itu tidur mengiring atau terlentang dengan bantal di tempat yang betul.',
+        },
+        {
+          q: 'Apakah posisi tidur terbaik untuk sakit pinggang dan sakit saraf kaki?',
+          a: 'Mengiring dengan lutut sedikit bengkok dan bantal di antara lutut, atau terlentang dengan bantal di bawah lutut. Untuk sakit saraf kaki, letak kaki yang sakit di sebelah atas, dan tukar posisi kalau sakit merebak lebih jauh ke bawah kaki.',
+        },
+        {
+          q: 'Adakah tidur meniarap tidak elok untuk belakang dan leher?',
+          a: 'Ia posisi yang paling berat untuk leher, kerana kepala berpaling ke satu sisi berjam-jam, dan pinggang boleh melendut. Kalau susah nak berhenti, guna bantal kepala yang sangat nipis dan bantal leper di bawah pinggul.',
+        },
+      ],
+      faqs: [
+        {
+          q: 'Lebih baik tidur mengiring ke kiri atau ke kanan?',
+          a: 'Untuk belakang dan leher, kedua-dua sisi tiada masalah. Kalau sebelah bahu atau pinggul sakit, baring di sebelah yang lagi satu. Semasa hamil, mulai 28 minggu, mula tidur mengiring ke kiri atau ke kanan dan bukan terlentang.',
+        },
+        {
+          q: 'Tilam keras atau tidur di lantai lebih baik untuk belakang?',
+          a: 'Bagi kebanyakan orang, tilam yang sederhana keras paling sesuai. Terlalu lembut, pinggul akan tenggelam; terlalu keras, bahu dan pinggul orang yang tidur mengiring menanggung semua tekanan. Tidur di lantai atau atas tilam toto sesuai untuk sesetengah orang yang tidur terlentang, tetapi yang tidur mengiring selalunya sakit di permukaan keras. Kalau tilam anda selesa dan tidak mendap, tidak perlu pindah ke lantai.',
+        },
+        {
+          q: 'Berapa banyak bantal yang patut saya guna semasa tidur?',
+          a: 'Satu di bawah kepala pada ketinggian yang betul, dan satu lagi di tempat yang posisi anda perlukan: di antara lutut semasa mengiring, di bawah lutut semasa terlentang, atau di bawah pinggul semasa meniarap. Menyusun bantal tambahan di bawah kepala biasanya membuatkan kepala terlalu tinggi.',
+        },
+        {
+          q: 'Bolehkah kiropraktor membantu kalau saya selalu bangun dengan badan sakit?',
+          a: 'Kiropraktor boleh menilai cara tulang belakang anda bergerak, melihat posisi tidur, bantal dan tabiat harian anda, dan mencadangkan pelarasan serta senaman yang sesuai. Mengubah cara tidur tetap memerlukan usaha di rumah, jadi kami tidak menjanjikan pagi tanpa sakit hanya dengan lawatan ke klinik.',
+        },
+      ],
+      citations: [
+        {
+          claim:
+            'Orang dewasa yang memakai akselerometer di rumah menghabiskan kira-kira 54 peratus masa di atas katil dengan mengiring, 38 peratus terlentang dan 7 peratus meniarap, dan bertukar posisi kira-kira 1.6 kali sejam. Posisi mengiring menjadi lebih biasa dengan peningkatan umur.',
+          source: 'Skarpsno, Mork, Nilsen & Holtermann (2017), Nature and Science of Sleep',
+          url: 'https://doi.org/10.2147/NSS.S145777',
+        },
+        {
+          claim:
+            'Satu tinjauan skop tentang posisi tidur dan simptom tulang belakang semasa bangun mendapati posisi mengiring secara umumnya melindungi daripada sakit dan kejang semasa bangun, sambil menyatakan data berkualiti tinggi masih terlalu sedikit untuk menjawab soalan ini dengan pasti.',
+          source: 'Cary, Briffa & McKenna (2019), BMJ Open',
+          url: 'https://doi.org/10.1136/bmjopen-2018-027633',
+        },
+        {
+          claim:
+            'Orang dewasa yang bangun dengan simptom leher menghabiskan lebih banyak masa dalam posisi tidur yang mencetuskan simptom, lebih kerap bertukar posisi dan melaporkan kualiti tidur yang lebih rendah berbanding orang dewasa tanpa simptom semasa bangun.',
+          source: 'Cary, Jacques & Briffa (2021), PLoS One',
+          url: 'https://doi.org/10.1371/journal.pone.0260582',
+        },
+        {
+          claim:
+            'Satu tinjauan sistematik perbandingan tilam terkawal menyimpulkan bahawa tilam sederhana keras yang boleh dilaras sendiri tekanan anginnya paling optimum untuk keselesaan tidur, kualiti tidur dan penjajaran tulang belakang.',
+          source: 'Radwan et al. (2015), Sleep Health',
+          url: 'https://doi.org/10.1016/j.sleh.2015.08.001',
+        },
+        {
+          claim:
+            'Tidur terlentang selepas 28 minggu kehamilan mungkin meningkatkan risiko kelahiran mati; posisi paling selamat untuk mula tidur ialah mengiring, kiri atau kanan, dan jika terjaga dalam posisi terlentang, pusing semula ke sisi.',
+          source: 'NHS, "Preventing stillbirth" (page last reviewed 24 April 2024)',
+          url: 'https://www.nhs.uk/conditions/stillbirth/prevention/',
+        },
+        {
+          claim:
+            'Sakit belakang bersama kebas atau lemah pada kedua-dua kaki, hilang rasa di sekitar kemaluan atau dubur, atau perubahan pundi kencing atau usus memerlukan jagaan kecemasan.',
+          source: 'NHS, "Back pain" (page last reviewed 5 March 2026)',
+          url: 'https://www.nhs.uk/conditions/back-pain/',
+        },
+      ],
+      draft: false,
+    },
+  {
+      // ms edition of pc065 (2026-12-10). Targets "bantal untuk sakit leher" (90/mo, SD 22,
+      // mixed intent including informational), with "bantal sakit leher" (30/mo, SD 44) and
+      // "bantal ergonomik" (20/mo) alongside it (Ubersuggest MY, locId 2458, language ms,
+      // 2026-12-10). Malay searchers also type the English "pillow for neck pain" (390/mo with
+      // language ms); that term is left to the English page, not used in this edition's headings.
+      // "bantal leher" (390/mo) was rejected as the primary: it mostly means the U-shaped travel
+      // pillow ("bantal leher travel" 110/mo), which this post says is not a sleeping pillow.
+      // Keeps every block of the English. Links /ms/blog/sleeping-position (its ms edition was
+      // built the same day). tech-neck and stiff-neck have no ms edition, so that line is plain
+      // text and the stiff-neck pointer (salah bantal) goes to the ms neck-pain page. Not yet read by a Malay-speaking reviewer
+      // or by Valerie.
+      slug: 'best-pillow-for-neck-pain',
+      title: 'Bantal untuk Sakit Leher: Ketinggian, Kekerasan dan Bahan',
+      description:
+        'Cara memilih bantal untuk sakit leher: ketinggian ikut posisi tidur, lembut atau keras, bahan yang sesuai dengan cuaca panas Malaysia, dan bila perlu tukar bantal.',
+      datePublished: '2026-12-10',
+      author: 'Persistence Chiropractic Care',
+      linksTo: 'neck-pain',
+      heroImage: {
+        src: '/img/pillow-neck-pain-hero.webp',
+        alt: 'Ilustrasi seorang wanita tidur mengiring di atas katil, kepalanya di atas sebiji bantal putih yang mengekalkan kepala dan lehernya selari dengan tulang belakang',
+      },
+      keyTakeaways: [
+        {
+          q: 'Apakah bantal terbaik untuk sakit leher?',
+          a: 'Bantal yang mengekalkan kepala anda selari dengan tulang belakang dalam posisi anda tidur, dan kekal pada ketinggian itu sepanjang malam. Tiada satu jenis atau jenama yang sesuai untuk semua orang, kerana ketinggian yang betul bergantung pada saiz badan, tilam dan cara anda tidur.',
+        },
+        {
+          q: 'Berapa tinggi bantal untuk sakit leher?',
+          a: 'Untuk yang tidur mengiring, lebih kurang jarak dari pangkal leher ke hujung luar bahu. Untuk yang tidur telentang, lebih rendah, dengan sokongan di bawah lengkung leher supaya dagu tidak tertolak ke bawah. Yang tidur meniarap perlukan bantal yang sangat nipis atau tanpa bantal.',
+        },
+        {
+          q: 'Bantal lembut atau keras yang lebih baik untuk sakit leher?',
+          a: 'Biasanya sederhana hingga sederhana keras: cukup keras supaya tidak leper di bawah kepala menjelang pagi. Yang tidur mengiring cenderung perlukan yang lebih keras dan yang tidur meniarap yang paling lembut. Kalau anda selalu melipat atau menyusun bantal, ia mungkin terlalu lembut.',
+        },
+        {
+          q: 'Bahan bantal apa yang sesuai untuk cuaca panas dan lembap seperti Malaysia?',
+          a: 'Lateks asli berlubang udara mengekalkan ketinggian dan cenderung lebih sejuk. Memory foam menyokong dengan baik tetapi boleh terasa panas kecuali jika ia jenis cebisan atau berlubang udara. Bantal gentian cepat leper dan bulu pelepah hilang ketinggian semalaman. Apa pun pilihan anda, gunakan sarung yang boleh dibasuh.',
+        },
+        {
+          q: 'Bila patut tukar bantal?',
+          a: 'Bila ia tidak lagi kembali ke bentuk asal selepas dilipat dua, sudah bergumpal atau leper, atau anda mula lebih kerap bangun dengan leher kejang. Bantal gentian yang murah boleh sampai ke tahap itu dalam setahun dua; lateks dan busa yang baik biasanya tahan lebih lama.',
+        },
+      ],
+      faqs: [
+        {
+          q: 'Lebih baik tidur tanpa bantal kalau sakit leher?',
+          a: 'Hanya untuk sesetengah orang yang tidur meniarap. Kalau anda tidur telentang atau mengiring, tanpa bantal kepala anda lebih rendah daripada tulang belakang dan leher terlentur sepanjang malam, yang biasanya membuatkan kejang lebih teruk, bukan lebih baik.',
+        },
+        {
+          q: 'Bantal servikal atau bantal berkontur bagus untuk sakit leher?',
+          a: 'Ia boleh sesuai untuk yang tidur telentang dan suka sokongan di lekuk leher. Baring di atas bonggolnya dalam posisi biasa anda sebelum membeli: kalau ia menolak dagu ke bawah atau menyengetkan kepala, ia terlalu tinggi untuk anda. Banyak yang ada tepi tinggi dan tepi rendah, jadi cuba kedua-duanya.',
+        },
+        {
+          q: 'Bantal baharu boleh buat sakit leher lebih teruk pada mulanya?',
+          a: 'Sedikit kejang untuk beberapa malam pertama memang biasa semasa badan menyesuaikan diri dengan ketinggian yang berbeza. Kalau leher jelas lebih teruk selepas seminggu atau lebih, bantal itu mungkin terlalu tinggi atau terlalu rendah untuk anda, jadi laraskan atau tukar.',
+        },
+        {
+          q: 'Perlu tukar bantal kalau pagi ini saya salah bantal?',
+          a: 'Belum lagi. Leher kejang selepas satu malam yang tidak elok, yang ramai orang di sini panggil salah bantal, biasanya reda dalam beberapa hari dengan pergerakan yang lembut. Kalau ia asyik berulang, semak ketinggian bantal anda dan sejauh mana ia sudah leper.',
+        },
+        {
+          q: 'Bantal yang mahal lebih bagus untuk sakit leher?',
+          a: 'Bukan kerana harganya. Bantal mahal pada ketinggian yang salah tetap bantal yang salah. Tumpukan usaha pada ketinggian dan kekerasan yang betul, dan pada bantal yang kekal bentuknya dalam cuaca panas kita.',
+        },
+        {
+          q: 'Bantal yang betul boleh hilangkan sakit leher?',
+          a: 'Ia boleh mengurangkan satu sumber tekanan pada leher pada waktu malam, dan itu mungkin cukup untuk kejang yang paling teruk semasa bangun tidur. Sakit leher yang bertambah sepanjang hari, asyik berulang atau merebak ke lengan biasanya ada punca lain dan berbaloi dinilai.',
+        },
+      ],
+      citations: [
+        {
+          claim:
+            'Satu tinjauan sistematik dan meta-analisis terhadap bantal mendapati bantal lateks (getah) dan bantal spring sedikit mengurangkan sakit leher dan simptom semasa bangun tidur dalam kalangan orang dewasa dengan sakit leher kronik, dan kedudukan tulang leher lebih bergantung pada bentuk dan ketinggian bantal berbanding bahannya.',
+          source: 'Pang, Tsang & Fu (2021), Clinical Biomechanics',
+          url: 'https://doi.org/10.1016/j.clinbiomech.2021.105353',
+        },
+        {
+          claim:
+            'Satu tinjauan sistematik terhadap penerbitan tentang bantal dari 2015 hingga 2024 mendapati tiada jenis bantal (lateks, busa atau biasa) yang jelas lebih baik daripada yang lain untuk sakit leher kronik.',
+          source: 'Ghosh, Goyal & Goyal (2025), Rehabilitación',
+          url: 'https://doi.org/10.1016/j.rh.2025.100922',
+        },
+        {
+          claim:
+            'Dalam satu perbandingan lapangan secara buta melibatkan orang yang tidur mengiring, bantal bulu pelepah paling kerap menyebabkan leher kejang, sakit kepala dan sakit lengan semasa bangun tidur, dan bantal lateks paling jarang, manakala bantal busa berkontur tidak lebih baik daripada bantal busa biasa.',
+          source: 'Gordon, Grimmer-Somers & Trott (2010), Journal of Pain Research',
+          url: 'https://doi.org/10.2147/JPR.S10880',
+        },
+        {
+          claim:
+            'Satu tinjauan tentang ketinggian bantal tidak menemui kesimpulan yang kukuh tentang ketinggian terbaik untuk tidur telentang atau mengiring, dan menyenaraikan ukuran badan antara faktor yang menentukannya.',
+          source: 'Lei et al. (2021), Healthcare',
+          url: 'https://doi.org/10.3390/healthcare9101333',
+        },
+        {
+          claim:
+            'Malaysia mempunyai kelembapan yang tinggi: purata kelembapan relatif maksimum harian tidak banyak berbeza dari satu tempat ke tempat lain dan melebihi 94%.',
+          source: 'Malaysian Meteorological Department (MetMalaysia), "Climate of Malaysia"',
+          url: 'https://www.met.gov.my/en/pendidikan/iklim-malaysia/',
+        },
+        {
+          claim:
+            'Kelembapan relatif dalam rumah ialah faktor utama kelangsungan hidup hama habuk rumah; mengekalkan purata kelembapan relatif harian di bawah 50% menyekat pertumbuhan populasinya.',
+          source: 'Arlian, Neal & Vyszenski-Moher (1999), Journal of Allergy and Clinical Immunology',
+          url: 'https://doi.org/10.1016/S0091-6749(99)70298-8',
+        },
+      ],
+      draft: false,
+    },
+  {
+    // ms edition of pc068 (2026-12-10). KEYWORD: "pinggang terseliuh", 90/mo (SD 12; Ubersuggest,
+    // locId 2458, monthly data to Mar 2026, steady at 50 to 110), with the word-order twin
+    // "terseliuh pinggang" 30, "urat pinggang" 30, "salah urat pinggang" 20 and the broader
+    // "salah urat" 90 (any body part) carried in the intro and one FAQ. Too small: "sakit pinggang
+    // lepas angkat berat" 10, "sakit pinggang angkat barang" 0. English terms queried with
+    // language ms ("pulled back muscle" 170, "back strain" 390) mirror the English demand the
+    // English post already serves, so they are not this edition's target. The ms back-pain page
+    // owns "sakit pinggang": this post links to it once and does not use it as its keyword. MY
+    // SERP not checked (no Ubersuggest collection, Firecrawl out of credits). Links only to
+    // pages live in ms: sciatica, slipped-disc, back-pain, sports-injury-rehabilitation. Local
+    // touches kept from the English: ampaian, tong gas 14kg, the Raya or CNY clean; added: a
+    // FAQ on urut for salah urat. Same illustrations as the English. Not yet read by a
+    // Malay-speaking reviewer.
+    slug: 'pulled-back-muscle',
+    title: 'Pinggang Terseliuh (Salah Urat): Apa Perlu Buat dan Cara Angkat Barang',
+    description:
+      'Pinggang terseliuh selepas angkat barang dapur, baju basah atau anak? Apa perlu buat pada hari pertama, berapa lama ia pulih, cara angkat yang betul dan bila perlu diperiksa.',
+    datePublished: '2026-12-10',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'back-pain',
+    heroImage: {
+      src: '/img/lifting-laundry-basket.webp',
+      alt: 'Ilustrasi seorang wanita dilihat dari sisi mengangkat bakul baju yang penuh, kaki dibuka, pinggul dan lutut sedikit bengkok dan bakul dipegang rapat ke pinggang',
+    },
+    keyTakeaways: [
+      {
+        q: 'Apa perlu buat bila pinggang terseliuh selepas angkat barang?',
+        a: 'Terus bergerak perlahan-lahan dengan berjalan sekejap dan buat aktiviti harian yang ringan, dan guna tuam panas atau pek ais berbalut tuala supaya lebih selesa. Elakkan angkat barang berat pada beberapa hari pertama dan jangan berbaring terlalu lama. Ahli farmasi boleh mencadangkan ubat tahan sakit yang sesuai untuk anda.',
+      },
+      {
+        q: 'Berapa lama pinggang terseliuh baru pulih?',
+        a: 'Kebanyakan orang rasa jauh lebih baik dalam satu hingga dua minggu dan pulih dalam beberapa minggu. Rasa kaku dan berhati-hati semasa membongkok boleh kekal sedikit lebih lama. Sakit yang tidak berkurang selepas seminggu dua elok diperiksa.',
+      },
+      {
+        q: 'Apa cara yang betul untuk angkat barang berat?',
+        a: 'Berdiri rapat dengan kaki dibuka, bengkok sedikit di pinggul, lutut dan belakang, peluk barang rapat ke pinggang, angkat dengan lancar dan pusing dengan kaki, bukan memulas pinggang. Kalau terlalu berat untuk diangkat dengan senang, bahagikan, tolak atau minta tolong.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Pinggang terseliuh patut tuam panas atau sejuk?',
+        a: 'Kedua-duanya boleh, jadi guna yang mana terasa lebih selesa. Ramai yang suka pek ais berbalut tuala selama 10 hingga 15 minit pada hari pertama atau kedua, dan tuam panas untuk otot kaku dan kejang selepas itu. Jangan letak terus pada kulit, dan jangan tertidur di atas pad pemanas.',
+      },
+      {
+        q: 'Boleh pergi kerja bila pinggang terseliuh?',
+        a: 'Biasanya boleh. Kerja meja tidak mengapa asalkan anda bangun setiap 30 minit atau lebih kurang. Kerja fizikal mungkin perlu tugas yang lebih ringan untuk beberapa hari, tetapi bercuti berminggu-minggu jarang membantu pinggang pulih.',
+      },
+      {
+        q: 'Salah urat pinggang, patut pergi urut?',
+        a: 'Urutan yang lembut boleh terasa lega dan membantu otot yang kejang rasa lebih longgar. Urutan yang terlalu kuat pada otot yang baru terseliuh pula boleh membuat sakit bertambah, jadi kalau pinggang lebih teruk pada hari berikutnya, berhenti. Bila sakit menjalar ke kaki, datang bersama kebas atau lemah, atau tidak berkurang selepas seminggu dua, dapatkan penilaian dahulu.',
+      },
+      {
+        q: 'Perlu pakai tali pinggang sokongan belakang semasa angkat barang?',
+        a: 'Tali pinggang sokongan boleh membuat pinggang yang sakit terasa lebih stabil untuk beberapa hari. Memakainya sepanjang masa tidak banyak mencegah terseliuh lagi dan boleh membuat anda terlalu bergantung padanya. Membina kekuatan dan mengangkat dengan barang rapat ke badan lebih berguna.',
+      },
+      {
+        q: 'Boleh kiropraktor bantu pinggang terseliuh?',
+        a: 'Kebanyakan pinggang terseliuh pulih dengan pergerakan dan masa, jadi anda mungkin tidak memerlukan apa-apa jagaan langsung. Jika ia lambat pulih, asyik berulang, atau anda tidak pasti ia memang terseliuh, kiropraktor boleh menilainya, memeriksa tanda bahaya, dan menggunakan pelarasan, kerja tisu lembut dan senaman jika sesuai untuk anda.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Cara asas mengangkat dengan selamat: rancang angkatan, pegang beban rapat ke pinggang dengan bahagian paling berat dekat dengan badan, berdiri stabil dengan kaki dibuka, mulakan dengan sedikit bengkok di belakang, pinggul dan lutut berbanding membongkok penuh atau mencangkung dalam, elakkan memusing atau condong ke sisi, bergerak dengan lancar, dan jangan angkat lebih daripada yang mampu dengan senang.',
+        source: 'UK Health and Safety Executive, "Manual handling at work: How to handle and lift loads"',
+        url: 'https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm',
+      },
+      {
+        claim:
+          'Satu tinjauan sistematik dengan analisis gabungan tidak menemui tanda bahawa membongkokkan belakang bawah semasa mengangkat ialah faktor risiko sakit belakang bawah bermula atau berterusan.',
+        source: 'Saraceni et al. (2020), Journal of Orthopaedic and Sports Physical Therapy',
+        url: 'https://doi.org/10.2519/jospt.2020.9218',
+      },
+      {
+        claim:
+          'Satu ulasan klinikal berhujah bahawa angkat secara mencangkung belum ditunjukkan lebih mencegah sakit belakang bawah berbanding angkat secara membongkok, dan teknik mengangkat patut sesuai dengan orang dan tugasnya.',
+        source: 'Washmuth, McAfee & Bickel (2022), International Journal of Sports Physical Therapy',
+        url: 'https://doi.org/10.26603/001c.30023',
+      },
+      {
+        claim:
+          'Nasihat dan latihan teknik mengendalikan beban, dengan atau tanpa alat bantu mengangkat, tidak mencegah sakit belakang dalam kalangan pekerja berbanding tiada intervensi atau intervensi lain.',
+        source: 'Verbeek et al. (2011), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD005958.pub3',
+      },
+      {
+        claim:
+          'Bagi sakit belakang bawah akut, mereka yang dinasihatkan untuk kekal aktif mengalami sakit yang sedikit kurang dan fungsi yang sedikit lebih baik berbanding mereka yang dinasihatkan berehat di katil.',
+        source: 'Dahm et al. (2010), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD007612.pub2',
+      },
+      {
+        claim:
+          'Sakit belakang biasanya bertambah baik dalam beberapa minggu, dan otot yang terseliuh ialah punca yang lazim. Kekal aktif, ubat tahan sakit anti-radang jika sesuai, dan pek ais atau pek panas berbalut tuala boleh membantu; paracetamol seorang diri tidak disyorkan untuk sakit belakang. Sakit belakang dengan lemah atau kebas pada kedua-dua kaki, hilang rasa di sekitar kemaluan atau dubur, atau perubahan buang air kecil atau besar memerlukan jagaan kecemasan.',
+        source: 'NHS, "Back pain"',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+    ],
+    draft: false,
+  },
+  {
+      // ms edition of pc067 (2026-12-10). Targets "kerusi ergonomik" (480/mo, SD 8, Ubersuggest
+      // MY, locId 2458, transactional). "kerusi pejabat ergonomik" 140 and "kerusi ergonomik
+      // terbaik" 30 in the same cluster; "kerusi pejabat" 1,600 and "harga kerusi pejabat" 170 are
+      // shop intent; every Malay guide or back-pain variant measures 0 ("kerusi ergonomik sakit
+      // belakang", "kerusi sakit belakang", "maksud kerusi ergonomik"). The English term searched
+      // in Malay, "ergonomic chair" 6,600, is the English page's own head term, so this edition
+      // takes the Malay one. SERP (Ubersuggest, collected 2026-11-18): an AI overview, then shop
+      // category pages (musso.my, officepro.my, ctfurniture, Lazada) mixed with low-authority
+      // Malay guides (niture.com.my "Panduan Kerusi Ergonomik" #3, sitzonechair "Panduan Terbaik
+      // untuk Memilih Kerusi Ergonomik" #10, myyakin #11) and a soyacincau video; domain authority
+      // 3 to 27 outside Facebook, YouTube and Lazada, so a clinic guide has room. Same blocks as the
+      // English, same images with Malay alt. The English links to tech-neck and
+      // lower-back-pain-exercises have no ms edition, so that line links to the ms posture-corrector
+      // post instead. RM figures as in the English. No brands. All figures are AI illustrations, so
+      // no alt carries the Cheras modifier. Not yet read by a Malay-speaking reviewer or Valerie.
+      slug: 'ergonomic-chair',
+      title: 'Kerusi Ergonomik: Cara Pilih dan Laras Ikut Badan Anda',
+      description:
+        'Cara memilih kerusi ergonomik yang muat badan anda dan melarasnya di meja kerja: ketinggian, kedalaman, sokongan lumbar, mesh dalam cuaca panas dan bajet.',
+      datePublished: '2026-12-10',
+      author: 'Persistence Chiropractic Care',
+      linksTo: 'posture-correction',
+      heroImage: {
+        src: '/img/ergonomic-chair-setup.webp',
+        alt: 'Ilustrasi seorang wanita dilihat dari sisi, duduk di meja di atas kerusi pejabat jaring hitam, kaki rata di lantai dan belakang bersandar, menaip dengan lengan bawah mendatar di sebelah tempat letak tangan, bahagian atas monitor sama paras atau sedikit di bawah paras matanya',
+      },
+      keyTakeaways: [
+        {
+          q: 'Apa yang perlu dicari pada kerusi ergonomik?',
+          a: 'Ketinggian dan kedalaman tempat duduk yang boleh dilaras, sokongan lumbar yang boleh dinaikkan dan diturunkan, sandaran yang boleh condong dengan ketegangan yang boleh ditetapkan, dan tempat letak tangan yang cukup rendah supaya bahu boleh rehat. Sandaran mesh sesuai untuk kebanyakan rumah di Malaysia. Setiap julat perlu muat dengan badan anda, jadi cuba duduk dulu sebelum beli.',
+        },
+        {
+          q: 'Bagaimana cara melaras kerusi ergonomik?',
+          a: 'Mula dengan ketinggian, supaya kaki rata dan lutut lebih kurang sama paras dengan pinggul. Kemudian kedalaman tempat duduk, tinggalkan dua atau tiga jari di belakang lutut, sokongan lumbar pada lekuk belakang bawah, ketegangan sandaran, dan tempat letak tangan tepat di bawah lengan bawah. Selepas itu, bawa papan kekunci dan skrin kepada anda.',
+        },
+        {
+          q: 'Boleh ke kerusi ergonomik hilangkan sakit belakang?',
+          a: 'Tidak dengan sendirinya. Kerusi yang sesuai boleh menjadikan duduk lebih selesa, tetapi bangun setiap 30 hingga 45 minit sama penting dengan kerusi itu. Sakit yang merebak ke kaki atau lengan, terus berulang atau berlarutan lebih daripada beberapa minggu patut diperiksa.',
+        },
+      ],
+      faqs: [
+        {
+          q: 'Kerusi ergonomik berbaloi ke?',
+          a: 'Kalau anda duduk beberapa jam hampir setiap hari, kerusi yang muat badan anda biasanya berbaloi, kerana anda menggunakannya lebih daripada hampir semua barang lain yang anda ada. Ia kurang berbaloi kalau tak pernah dilaras. Untuk sejam dua sehari, kerusi biasa yang elok dengan kusyen di belakang pinggang mungkin sudah cukup.',
+        },
+        {
+          q: 'Berapa bajet untuk kerusi ergonomik di Malaysia?',
+          a: 'Cukup untuk mendapatkan pelarasan yang badan anda perlukan. Di kedai di Malaysia pada akhir 2026, kerusi bawah kira-kira RM500 selalunya tiada pelarasan kedalaman tempat duduk dan tempat letak tangan yang cukup rendah. Lebih kurang RM500 hingga RM1,500 biasanya merangkumi semua yang kebanyakan orang perlukan jika duduk enam jam atau lebih pada hari bekerja. Lebih daripada itu, wang tambahan kebanyakannya untuk bahagian yang lebih tahan lasak, pelarasan yang lebih halus dan waranti yang lebih panjang.',
+        },
+        {
+          q: 'Perlu ke kerusi ergonomik yang ada penyandar kepala?',
+          a: 'Hanya jika anda bersandar ke belakang pada siang hari, untuk panggilan telefon, membaca atau rehat sekejap. Semasa menaip, anda duduk ke depan dan kepala tidak sepatutnya bersandar padanya. Jika jarang bersandar, tak perlu penyandar kepala; belanjakan wang itu untuk tempat duduk dan sokongan lumbar yang lebih baik.',
+        },
+        {
+          q: 'Kerusi gaming bagus untuk belakang ke?',
+          a: 'Ada yang bagus, banyak yang tidak. Gaya kerusi lumba selalunya ada penyokong sisi yang tetap, tiada pelarasan kedalaman tempat duduk, dan bantal lumbar serta bantal leher longgar yang akhirnya berada di tempat yang salah. Nilai kerusi gaming dengan pelarasan yang sama seperti kerusi lain.',
+        },
+        {
+          q: 'Berapa lama untuk biasa dengan kerusi ergonomik baharu?',
+          a: 'Beberapa hari hingga dua minggu. Kerusi yang menyokong badan dengan cara berbeza boleh terasa pelik pada mulanya. Jika masih ada bahagian yang tertekan atau lenguh selepas dua minggu, laras sekali lagi sebelum membuat keputusan bahawa kerusi itu tak sesuai dengan anda.',
+        },
+      ],
+      citations: [
+        {
+          claim:
+            'Sandaran kerusi patut ada sokongan lumbar yang boleh dilaras ketinggiannya dan muat pada lekuk belakang bawah; ketinggian tempat duduk betul apabila seluruh tapak kaki rata di lantai; dan tempat duduk patut menyokong sebahagian besar peha tanpa menyentuh belakang lutut.',
+          source: 'US Occupational Safety and Health Administration (OSHA), Computer Workstations eTool: Chairs',
+          url: 'https://www.osha.gov/etools/computer-workstations/components/chairs',
+        },
+        {
+          claim:
+            'Sandaran yang boleh condong membolehkan sebahagian berat badan atas dipindahkan ke kerusi, dan ketegangan condong patut membolehkan pengguna bersandar ke belakang dengan usaha minimum sambil masih menyokong belakang.',
+          source: 'Department of Occupational Safety and Health Malaysia, Guidelines on Occupational Safety and Health for Seating at Work 2024',
+          url: 'https://dosh.gov.my/wp-content/uploads/2025/12/On-Occupational-Safety-And-Health-For-Seating-At-Work-2024-kecik.pdf',
+        },
+        {
+          claim:
+            'Ketinggian dan tonjolan sokongan lumbar yang disukai berbeza mengikut umur, jantina, saiz badan, postur dan citarasa sendiri, dan tiada kedalaman lumbar tertentu yang disyorkan. Duduk lama boleh menyebabkan rasa tidak selesa, jadi pekerja yang duduk patut boleh menukar kedudukan, berdiri, bergerak dan berehat sekejap.',
+          source: 'Department of Occupational Safety and Health Malaysia, Guidelines on Occupational Safety and Health for Seating at Work 2024 (sections 6.4, 7.1.4 and 7.5.2)',
+          url: 'https://dosh.gov.my/wp-content/uploads/2025/12/On-Occupational-Safety-And-Health-For-Seating-At-Work-2024-kecik.pdf',
+        },
+        {
+          claim:
+            'Pekerja pejabat yang menerima kerusi yang sangat mudah dilaras bersama latihan ergonomik pejabat mengalami kurang pertambahan simptom otot dan tulang sepanjang hari bekerja selepas 12 bulan; latihan sahaja tidak mengurangkan pertambahan itu.',
+          source: 'Amick et al. (2003), Spine',
+          url: 'https://doi.org/10.1097/01.brs.0000099740.87791.f7',
+        },
+        {
+          claim:
+            'Tinjauan terhadap 41 ulasan tidak menemui kata sepakat bahawa postur tulang belakang atau aktiviti seperti duduk, berdiri atau membongkok menyebabkan sakit belakang bawah; ada kaitan, tetapi bukan sebab dan akibat.',
+          source: 'Swain, Pan, Owen, Schmidt & Belavy (2020), Journal of Biomechanics',
+          url: 'https://doi.org/10.1016/j.jbiomech.2019.08.006',
+        },
+        {
+          claim:
+            'Malaysia mempunyai kelembapan yang tinggi: purata kelembapan relatif maksimum harian tidak banyak berbeza dari satu tempat ke tempat lain dan melebihi 94%.',
+          source: 'Malaysian Meteorological Department (MetMalaysia), "Climate of Malaysia"',
+          url: 'https://www.met.gov.my/en/pendidikan/iklim-malaysia/',
+        },
+      ],
+      draft: false,
+    },
 ]

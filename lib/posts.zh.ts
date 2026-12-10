@@ -577,4 +577,403 @@ export const postsZh: Post[] = [
       ],
       draft: false,
     },
+  {
+      // Chinese edition of pc066 (2026-12-10). KEYWORD: 睡姿, 170/mo (Ubersuggest, locId 2458);
+      // 睡觉姿势 170 and 正确睡姿 50 sit in the title, 侧睡 140 in the side-sleeping copy. Problem
+      // modifiers measure near zero (腰痛睡姿 10, 坐骨神经痛 睡姿 10, 孕妇睡姿 10), so the head
+      // term carries it. No collision: the zh condition pages own 腰酸背痛 (back-pain), 坐骨神经痛
+      // (sciatica) and 落枕 (neck-pain), and this edition links to each instead of chasing them.
+      // SERP (2026-12-10): an AI overview, images, People Also Ask, then Baidu Q&A pages; no
+      // Malaysian page, nothing on getting in and out of bed or changing a habit. Same blocks as
+      // the English: three takeaways, the side/back/front index, the figure pair, three figures,
+      // the get-out-of-bed and habit lists, red flags, four FAQs. Local touches: bantal peluk,
+      // 落枕, a hot night. Pillow height links to the zh edition of pc065 (built the same day); the
+      // English exercise and pregnancy posts have no zh edition, so those links are left out. AI illustrations, so no alt carries the Cheras
+      // modifier. No research narration. Unreviewed draft.
+      slug: 'sleeping-position',
+      title: '正确睡姿怎么睡?腰痛、颈痛与坐骨神经痛的睡觉姿势',
+      description:
+        '正确睡姿让脊椎保持一直线。侧睡、仰睡还是趴睡?腰痛、坐骨神经痛和颈痛该怎么睡,枕头放在哪里,以及怎样改掉旧的睡姿。',
+      datePublished: '2026-12-10',
+      author: 'Persistence Chiropractic Care',
+      linksTo: 'back-pain',
+      heroImage: {
+        src: '/img/sleeping-position-side-knees.webp',
+        alt: '插图:一名女子侧睡在床上,膝盖微弯,两膝之间夹着一个枕头,头平放在一个枕头上',
+      },
+      keyTakeaways: [
+        {
+          q: '什么是正确的睡姿?',
+          a: '让头、肩膀和髋部大致保持一直线,颈部和下背不会扭着或塌着,醒来也没有新的僵硬感。对大多数人来说,就是侧睡或仰睡,再把枕头放对位置。',
+        },
+        {
+          q: '腰痛和坐骨神经痛,怎么睡比较好?',
+          a: '侧睡,膝盖微弯、两膝之间夹一个枕头;或仰睡,在膝盖下垫一个枕头。坐骨神经痛的话,让痛的那条腿在上面,如果痛往小腿方向扩散,就换一个姿势。',
+        },
+        {
+          q: '趴睡对腰和脖子不好吗?',
+          a: '趴睡对颈部负担最大,因为头要连续几个小时转向一边,下背也可能往下塌。真的改不掉的话,用很薄的头枕,再在髋部下面垫一个扁枕头。',
+        },
+      ],
+      faqs: [
+        {
+          q: '左侧睡还是右侧睡比较好?',
+          a: '对腰背和颈部来说,哪一边都可以。如果一边的肩膀或髋部在痛,就睡另一边。怀孕 28 周起,入睡时选左侧或右侧都行,只是不要仰睡。',
+        },
+        {
+          q: '硬床褥或睡地板对腰比较好吗?',
+          a: '大多数人的腰背,睡中等偏硬的床褥最舒服。太软的话髋部会陷下去;太硬的话,侧睡时肩膀和髋部要承受全部压力。睡地板适合一些习惯仰睡的人,但侧睡的人在硬地上常常会酸痛。如果床褥睡得舒服、也没有凹陷,就没必要改睡地板。',
+        },
+        {
+          q: '睡觉要用几个枕头?',
+          a: '头下一个,高度合适;再加一个放在睡姿需要的地方:侧睡夹在两膝之间,仰睡垫在膝盖下,趴睡垫在髋部下。头下叠好几个枕头,通常会让头太高。',
+        },
+        {
+          q: '每天早上醒来都酸痛,脊椎矫正师能帮忙吗?',
+          a: '脊椎矫正师可以评估您的脊椎怎么活动,一起看看您的睡姿、枕头和白天的习惯,在适合的情况下给予调整和运动建议。改变睡觉习惯还是要靠您在家努力,所以我们不会承诺只靠几次就诊,早上就不再酸痛。',
+        },
+      ],
+      citations: [
+        {
+          claim:
+            '佩戴加速度计的成年人在家睡觉时,约 54% 的卧床时间侧睡、38% 仰睡、7% 趴睡,平均每小时换姿势约 1.6 次。年纪越大,侧睡越常见。',
+          source: 'Skarpsno, Mork, Nilsen & Holtermann (2017), Nature and Science of Sleep',
+          url: 'https://doi.org/10.2147/NSS.S145777',
+        },
+        {
+          claim:
+            '一篇关于睡姿与醒来时脊椎症状的范围性回顾指出,侧睡大致上能减少醒来时的疼痛和僵硬,但高质量的资料仍太少,无法下定论。',
+          source: 'Cary, Briffa & McKenna (2019), BMJ Open',
+          url: 'https://doi.org/10.1136/bmjopen-2018-027633',
+        },
+        {
+          claim:
+            '醒来时有颈部症状的成年人,处于容易引发症状的睡姿的时间较长,换姿势较频繁,睡眠质量也比没有醒来症状的成年人差。',
+          source: 'Cary, Jacques & Briffa (2021), PLoS One',
+          url: 'https://doi.org/10.1371/journal.pone.0260582',
+        },
+        {
+          claim:
+            '一篇汇总床褥对照比较的系统性回顾认为,中等偏硬、可自行调整充气的床褥,对睡眠舒适度、睡眠质量和脊椎排列最理想。',
+          source: 'Radwan et al. (2015), Sleep Health',
+          url: 'https://doi.org/10.1016/j.sleh.2015.08.001',
+        },
+        {
+          claim:
+            '怀孕 28 周后仰睡入睡可能增加死胎风险;最安全的入睡姿势是侧睡,左侧或右侧都可以,醒来发现自己仰躺的话,再翻回侧面。',
+          source: 'NHS, "Preventing stillbirth" (page last reviewed 24 April 2024)',
+          url: 'https://www.nhs.uk/conditions/stillbirth/prevention/',
+        },
+        {
+          claim:
+            '腰痛伴随双腿麻木或无力、生殖器或肛门周围失去感觉,或大小便出现变化,需要紧急就医。',
+          source: 'NHS, "Back pain" (page last reviewed 5 March 2026)',
+          url: 'https://www.nhs.uk/conditions/back-pain/',
+        },
+      ],
+      draft: false,
+    },
+  {
+      // zh edition of pc065 (2026-12-10). Targets 颈椎枕头 (50/mo, SD 62) with 护颈枕 (50/mo,
+      // SD 62) alongside it (Ubersuggest MY, locId 2458, 2026-12-10). Both are shop-heavy, so the
+      // title asks the informational question (怎么选). Checked and rejected: 枕头高度, 什么枕头对
+      // 颈椎好, 颈椎病枕头, 枕头推荐, 乳胶枕, 记忆枕 and 落枕 枕头 return no data; 落枕 (880/mo) is
+      // the zh neck-pain page's targetKeyword, so this post links to it on 落枕 and never targets
+      // it. Keeps every block of the English (two indexes, figure pair, three figures, home-test
+      // index, qualifier, lists, FAQ). Links /zh/blog/sleeping-position (its zh edition was built
+      // the same day). tech-neck and stiff-neck have no zh edition, so that line is plain text and
+      // the stiff-neck pointer goes to the zh neck-pain page instead. Bolster given as 抱枕 (bantal peluk), salah
+      // bantal as 落枕. Not yet read by a Chinese-speaking reviewer or by Valerie.
+      slug: 'best-pillow-for-neck-pain',
+      title: '颈椎枕头怎么选?枕头高度、软硬与材质',
+      description:
+        '颈椎枕头(护颈枕)怎么选?按侧睡、仰睡、趴睡选对枕头高度和软硬,哪种材质适合马来西亚的热天,以及枕头多久该换。',
+      datePublished: '2026-12-10',
+      author: 'Persistence Chiropractic Care',
+      linksTo: 'neck-pain',
+      heroImage: {
+        src: '/img/pillow-neck-pain-hero.webp',
+        alt: '插图:一名女子侧睡在床上,头枕着一个白色枕头,头和脖子与脊椎保持在同一条线上',
+      },
+      keyTakeaways: [
+        {
+          q: '颈椎痛用什么枕头最好?',
+          a: '能在您的睡姿下让头和脊椎保持一条线,而且整晚撑得住这个高度的枕头。没有哪一种或哪个牌子适合每个人,因为合适的高度要看身形、床垫和睡姿。',
+        },
+        {
+          q: '颈椎枕头要多高?',
+          a: '侧睡的话,大约是脖子根部到肩膀外侧的距离。仰睡要低一些,同时托住脖子后面的弧度,不让下巴被推向胸口。趴睡用很薄的枕头,或者不用。',
+        },
+        {
+          q: '颈椎痛该用软枕头还是硬枕头?',
+          a: '通常是中等到中等偏硬:够硬,到早上也不会被头压扁。侧睡的人多半需要偏硬的,趴睡的人需要最软的。如果您老是要把枕头对折或叠起来,它多半太软了。',
+        },
+        {
+          q: '马来西亚天气又热又湿,哪种枕头材质比较适合?',
+          a: '有透气孔的天然乳胶枕能维持高度,睡起来也比较凉。记忆枕支撑好,但除非是碎棉或有透气设计,否则可能偏热。纤维枕很快变扁,羽毛枕一晚下来就塌。不管选哪种,都配一个可以洗的保护套。',
+        },
+        {
+          q: '枕头多久要换一次?',
+          a: '对折后弹不回来、变得结块或扁平,或者您开始更常睡醒脖子僵,就该换了。便宜的纤维枕一两年内就可能到这一步,乳胶枕和好的记忆枕通常用得更久。',
+        },
+      ],
+      faqs: [
+        {
+          q: '颈痛的话,不用枕头睡会不会比较好?',
+          a: '只对部分趴睡的人是这样。如果您仰睡或侧睡,不用枕头会让头比脊椎低,脖子整晚弯着,僵硬通常只会更严重。',
+        },
+        {
+          q: '颈椎枕头或护颈枕对颈痛有用吗?',
+          a: '喜欢脖子后面有东西托着的仰睡者,可能会适合。买之前用平时的睡姿躺在那条凸起上试一下:如果它把下巴往下推,或让头歪掉,就是太高了。很多颈椎枕头有一高一低两边,两边都试试。',
+        },
+        {
+          q: '换了新枕头,颈痛会不会一开始更严重?',
+          a: '头几晚有点僵很常见,身体需要时间适应不同的高度。如果一个星期左右后明显更痛,枕头多半对您来说太高或太低,调整一下或换一个。',
+        },
+        {
+          q: '今天早上落枕了,要马上换枕头吗?',
+          a: '先不用。睡了一晚就落枕,通常轻轻活动几天就会缓和。如果常常落枕,就检查一下枕头的高度,看看它是不是已经扁了。',
+        },
+        {
+          q: '贵的枕头对颈椎比较好吗?',
+          a: '不是因为价钱。高度不对的贵枕头,还是不对的枕头。把心思花在选对高度和软硬,以及一个在我们的热天里也能保持形状的枕头上。',
+        },
+        {
+          q: '换对枕头,颈痛就会好吗?',
+          a: '它可以减少晚上颈部承受的一个负担,对早上起床最僵的那种颈痛,可能就够了。整天越来越痛、反复出现,或延伸到手臂的颈痛,通常还有别的原因,值得找人评估。',
+        },
+      ],
+      citations: [
+        {
+          claim:
+            '一篇枕头相关的系统性回顾与荟萃分析发现,对慢性颈痛的成年人,乳胶(橡胶)枕和弹簧枕能稍微减轻颈痛和睡醒时的症状;颈椎的排列更多取决于枕头的形状和高度,而不是材质。',
+          source: 'Pang, Tsang & Fu (2021), Clinical Biomechanics',
+          url: 'https://doi.org/10.1016/j.clinbiomech.2021.105353',
+        },
+        {
+          claim:
+            '一篇回顾 2015 至 2024 年枕头文献的系统性回顾发现,在慢性颈痛上,没有哪一种枕头(乳胶、记忆棉或普通枕头)明显比其他的好。',
+          source: 'Ghosh, Goyal & Goyal (2025), Rehabilitación',
+          url: 'https://doi.org/10.1016/j.rh.2025.100922',
+        },
+        {
+          claim:
+            '在一项针对侧睡者的盲法实地比较中,羽毛枕最常引起睡醒时颈部僵硬、头痛和手臂痛,乳胶枕最少;有弧度的记忆棉枕并没有比普通记忆棉枕好。',
+          source: 'Gordon, Grimmer-Somers & Trott (2010), Journal of Pain Research',
+          url: 'https://doi.org/10.2147/JPR.S10880',
+        },
+        {
+          claim:
+            '一篇关于枕头高度的回顾认为,仰睡或侧睡的最佳枕头高度还没有定论,并把身体尺寸列为决定高度的因素之一。',
+          source: 'Lei et al. (2021), Healthcare',
+          url: 'https://doi.org/10.3390/healthcare9101333',
+        },
+        {
+          claim: '马来西亚湿度很高:各地每日最高相对湿度的平均值相差不大,都超过 94%。',
+          source: 'Malaysian Meteorological Department (MetMalaysia), "Climate of Malaysia"',
+          url: 'https://www.met.gov.my/en/pendidikan/iklim-malaysia/',
+        },
+        {
+          claim: '室内相对湿度是尘螨能否存活的关键;把每日平均相对湿度保持在 50% 以下,可以抑制尘螨数量增长。',
+          source: 'Arlian, Neal & Vyszenski-Moher (1999), Journal of Allergy and Clinical Immunology',
+          url: 'https://doi.org/10.1016/S0091-6749(99)70298-8',
+        },
+      ],
+      draft: false,
+    },
+  {
+    // zh edition of pc068 (2026-12-10). KEYWORD: 闪到腰, 170/mo (SD 38, rising to 260 in Oct
+    // and Nov 2026; Ubersuggest, locId 2458). 腰肌劳损 110/mo is the chronic, overuse cousin and
+    // gets one FAQ that tells the two apart. Measured and too small: 腰扭伤 10, 闪腰 10, 急性腰扭伤
+    // 10, 腰拉伤 10, 闪到腰怎么办 0, 扭到腰 0, 搬东西 腰痛 0. The zh back-pain page owns 腰酸背痛, so
+    // this post never uses that as its keyword and links to it once, from the assessment
+    // paragraph. MY SERP not checked (Ubersuggest has no collection for 闪到腰 and Firecrawl was
+    // out of credits). Links only to pages live in zh: sciatica, slipped-disc, back-pain and
+    // sports-injury-rehabilitation; the English links to the sleep, slipped-disc-remedy and
+    // lower-back-pain-exercises posts are dropped (no zh editions). Local swaps: 煤气桶, 晾衣架
+    // and 过年前大扫除. Same illustrations as the English. Not yet read by a Chinese-speaking
+    // reviewer.
+    slug: 'pulled-back-muscle',
+    title: '闪到腰怎么办?腰部拉伤的处理与正确搬东西的方法',
+    description:
+      '搬菜、洗衣服、抱孩子时闪到腰?头几天该怎么做、腰部拉伤多久会好、怎样搬东西不伤腰,以及什么情况要找人检查。',
+    datePublished: '2026-12-10',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'back-pain',
+    heroImage: {
+      src: '/img/lifting-laundry-basket.webp',
+      alt: '插图:一名女子侧身搬起满满一篮衣服,双脚打开,髋部和膝盖稍微弯曲,洗衣篮紧贴在腰前',
+    },
+    keyTakeaways: [
+      {
+        q: '搬东西闪到腰,应该怎么做?',
+        a: '轻轻地继续活动,短距离走一走,做些轻松的日常事,再用热敷或包着毛巾的冰袋让自己舒服一点。头几天不要搬重物,也不要长时间躺在床上。可以请药剂师建议适合您的止痛药。',
+      },
+      {
+        q: '闪到腰多久会好?',
+        a: '大多数人一两个星期内明显好转,几个星期内恢复。弯腰时那种僵硬、小心翼翼的感觉可能会久一点。一两个星期后还没有好转,就值得找人检查。',
+      },
+      {
+        q: '搬重物的正确姿势是什么?',
+        a: '靠近东西、双脚打开,髋部、膝盖和背都稍微弯一点,把东西抱在腰前,平稳地起来,转身时移动脚步而不是扭腰。如果重到不能轻松应付,就分开搬、推过去或找人帮忙。',
+      },
+    ],
+    faqs: [
+      {
+        q: '闪到腰应该冰敷还是热敷?',
+        a: '两种都可以,哪一种舒服就用哪一种。很多人头一两天喜欢用包着毛巾的冰袋敷10到15分钟,之后肌肉僵硬或抽紧时改用热敷。不管冰敷或热敷都不要直接贴皮肤,也不要敷着热敷垫睡着。',
+      },
+      {
+        q: '闪到腰还可以去上班吗?',
+        a: '通常可以。坐办公室的话,每30分钟左右起身一次就好。需要出力的工作,头几天可能要做轻一点的工作,但请几个星期的假,很少能让腰部拉伤好得更快。',
+      },
+      {
+        q: '闪到腰和腰肌劳损有什么不同?',
+        a: '闪到腰是突然发生的,通常是某一次搬东西或转身时拉伤,头几天最痛,之后一天天好转。腰肌劳损是长期累积的,例如长年久坐、弯腰工作,腰常常酸、反反复复。两者的处理都以活动和练肌力为主;酸痛拖了几个月,就值得做一次评估。',
+      },
+      {
+        q: '搬东西时要不要绑护腰带?',
+        a: '腰痛的那几天,护腰带可能让人觉得比较稳。长期绑着,不太能防止下一次拉伤,还可能让您越来越依赖它。练好肌力、搬东西时让重物贴近身体,作用更大。',
+      },
+      {
+        q: '脊椎矫正师可以帮助闪到腰吗?',
+        a: '大多数腰部拉伤靠活动和时间就会好,您可能根本不需要任何护理。如果好得很慢、反复发作,或不确定是不是拉伤,脊椎矫正师可以为您评估、检查有没有警讯,并在适合时使用矫正调整、软组织手法和运动。',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          '基本的安全搬运方法:先计划,让重物贴近腰部、最重的一边靠近身体,双脚打开站稳,起始时背、髋部和膝盖都稍微弯曲,而不是完全弯腰或深蹲,避免扭身或侧弯,动作平稳,不要搬超过自己能轻松应付的重量。',
+        source: 'UK Health and Safety Executive, "Manual handling at work: How to handle and lift loads"',
+        url: 'https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm',
+      },
+      {
+        claim: '一篇系统性回顾与统合分析没有发现搬运时腰椎弯曲会导致下背痛发生或持续。',
+        source: 'Saraceni et al. (2020), Journal of Orthopaedic and Sports Physical Therapy',
+        url: 'https://doi.org/10.2519/jospt.2020.9218',
+      },
+      {
+        claim: '一篇临床评论指出,蹲着搬并没有比弯腰搬更能预防下背痛,搬运方式应该配合个人和工作本身。',
+        source: 'Washmuth, McAfee & Bickel (2022), International Journal of Sports Physical Therapy',
+        url: 'https://doi.org/10.26603/001c.30023',
+      },
+      {
+        claim: '对工人提供搬运技巧的建议和训练,不论有没有搭配搬运辅助工具,与不介入或其他做法相比,都没有预防背痛。',
+        source: 'Verbeek et al. (2011), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD005958.pub3',
+      },
+      {
+        claim: '急性下背痛的人,被建议保持活动的,比被建议卧床休息的疼痛稍轻、功能稍好。',
+        source: 'Dahm et al. (2010), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD007612.pub2',
+      },
+      {
+        claim:
+          '背痛通常几个星期内会改善,肌肉拉伤是常见原因。保持活动、在适合时服用消炎止痛药,以及用毛巾包着的冰袋或热敷包都可能有帮助;单用 paracetamol 不建议用于背痛。背痛伴随双腿无力或麻木、生殖器或肛门周围失去感觉,或大小便改变,需要紧急就医。',
+        source: 'NHS, "Back pain"',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+    ],
+    draft: false,
+  },
+  {
+      // zh edition of pc067 (2026-12-10). Targets 人体工学椅 (480/mo, Ubersuggest MY, locId 2458);
+      // 人体工学椅子 70, 人体工学椅推荐 50 and 人體工學椅 30 sit in the same cluster, 办公椅 210 is
+      // shop intent. Guide qualifiers measure 0 to 10 (人体工学椅怎么选 10, 人体工学椅有用吗 10,
+      // 人体工学椅 腰痛 0, 人体工学椅调整 0), the same shape as the English, whose head term is also
+      // transactional and whose guide qualifiers are 10/mo each. Ubersuggest has no MY zh SERP for
+      // the term and Firecrawl was out of credits, so the MY zh SERP was not checked; a general
+      // search shows choose-and-set-up guides are a normal format for the query in Chinese.
+      // Same blocks as the English (one merged look-for-and-set-up list, two picture blocks, the
+      // showroom test, the walking figure, red flags, five FAQs), same images with Chinese alt.
+      // The English links to tech-neck and lower-back-pain-exercises have no zh edition, so that
+      // line links to the zh posture-corrector post instead. RM figures as in the English. No
+      // brands. All figures are AI illustrations, so no alt carries the Cheras modifier. Not yet
+      // read by a Chinese-speaking reviewer or Valerie.
+      slug: 'ergonomic-chair',
+      title: '人体工学椅怎么选?挑选与调整指南',
+      description:
+        '人体工学椅怎么选、怎么调?座椅高度、座深、腰托和扶手的调法,马来西亚天气选网布还是泡棉,试坐要注意什么,以及大概的预算。',
+      datePublished: '2026-12-10',
+      author: 'Persistence Chiropractic Care',
+      linksTo: 'posture-correction',
+      heroImage: {
+        src: '/img/ergonomic-chair-setup.webp',
+        alt: '插图:从侧面看,一名女子坐在办公桌前的黑色网布办公椅上,双脚平放在地上,背靠着靠背,前臂与扶手齐平地打字,屏幕上缘在眼睛高度或稍低',
+      },
+      keyTakeaways: [
+        {
+          q: '人体工学椅要看哪些功能?',
+          a: '座椅高度和座深能调,腰托能上下移动,靠背能后仰而且松紧可调,扶手能降到让肩膀放松的高度。马来西亚大部分家里适合网布靠背。每个调整范围都要适合您的身体,所以买之前一定要坐坐看。',
+        },
+        {
+          q: '人体工学椅怎么调?',
+          a: '先调座椅高度,让双脚平放、膝盖大约与髋部同高。接着调座深,膝盖后面留两三根手指的空间,再把腰托放在下背凹进去的地方,调好后仰的松紧,扶手刚好在前臂下面。最后把键盘和屏幕移过来配合您。',
+        },
+        {
+          q: '人体工学椅能改善背痛吗?',
+          a: '单靠椅子不行。合适的椅子能让坐着舒服一些,但每30到45分钟起身走走,跟椅子一样重要。疼痛延伸到腿或手臂、反复出现,或持续超过几个星期,就值得找人检查。',
+        },
+      ],
+      faqs: [
+        {
+          q: '人体工学椅值得买吗?',
+          a: '如果您大部分日子都要坐好几个小时,一张适合自己的椅子通常值得,因为您用它的时间比家里几乎任何东西都多。买了却从来不调,就不太值得。每天只坐一两个小时的话,一张不错的普通椅子,再在下背垫个靠垫,可能就够了。',
+        },
+        {
+          q: '在马来西亚买人体工学椅,预算多少比较合适?',
+          a: '够买到您身体需要的调整功能就好。2026年底马来西亚店里的情况是,RM500 以下的椅子常常没有座深调整,扶手也降不够低。工作日坐六个小时以上的人,大约 RM500 到 RM1,500 通常已经有大多数人需要的功能。再往上,多付的钱主要是更耐用的零件、更细的调整和更长的保修。',
+        },
+        {
+          q: '人体工学椅需要头枕吗?',
+          a: '只有在白天会往后靠的时候才需要,例如讲电话、看文件或小休。打字时身体往前坐,头不应该靠在头枕上。如果您很少往后靠,就不用头枕,把钱花在更好的座垫和腰托上。',
+        },
+        {
+          q: '电竞椅对背部好吗?',
+          a: '有些好,很多不好。赛车座椅的款式常有固定的两侧护板,没有座深调整,腰枕和颈枕也是松的,用着用着就跑到不对的位置。挑电竞椅时,跟其他椅子一样,看它有没有这些调整功能。',
+        },
+        {
+          q: '新的人体工学椅要多久才习惯?',
+          a: '几天到两个星期左右。椅子承托身体的方式不同,一开始可能觉得怪怪的。如果两个星期后还是有地方压着或酸痛,先重新调一次,再决定这张椅子适不适合您。',
+        },
+      ],
+      citations: [
+        {
+          claim:
+            '椅背应有可调高度的腰部支撑,贴合下背凹处;整个脚掌平放在地上时,座椅高度才算合适;座面应承托大部分大腿,但不碰到膝盖后方。',
+          source: 'US Occupational Safety and Health Administration (OSHA), Computer Workstations eTool: Chairs',
+          url: 'https://www.osha.gov/etools/computer-workstations/components/chairs',
+        },
+        {
+          claim:
+            '可后仰的靠背能让部分上半身的重量转移到椅子上;后仰松紧应让使用者不太费力就能往后靠,同时仍然承托背部。',
+          source: 'Department of Occupational Safety and Health Malaysia, Guidelines on Occupational Safety and Health for Seating at Work 2024',
+          url: 'https://dosh.gov.my/wp-content/uploads/2025/12/On-Occupational-Safety-And-Health-For-Seating-At-Work-2024-kecik.pdf',
+        },
+        {
+          claim:
+            '每个人偏好的腰托高度和突出程度,会因年龄、性别、体型、姿势和个人喜好而不同,没有建议的固定深度。久坐可能引起不适,所以坐着工作的人应该能变换姿势、站起来走动和短暂休息。',
+          source: 'Department of Occupational Safety and Health Malaysia, Guidelines on Occupational Safety and Health for Seating at Work 2024 (sections 6.4, 7.1.4 and 7.5.2)',
+          url: 'https://dosh.gov.my/wp-content/uploads/2025/12/On-Occupational-Safety-And-Health-For-Seating-At-Work-2024-kecik.pdf',
+        },
+        {
+          claim:
+            '办公室员工获得高度可调的椅子并接受办公室人体工学培训,12个月后,一天工作下来累积的肌肉骨骼不适较少;只接受培训并没有减少这种累积。',
+          source: 'Amick et al. (2003), Spine',
+          url: 'https://doi.org/10.1097/01.brs.0000099740.87791.f7',
+        },
+        {
+          claim:
+            '在41篇综合分析中,没有一致结论认为久坐、久站或弯腰等脊椎姿势或身体负荷会导致下背痛;两者有关联,但不等于因果。',
+          source: 'Swain, Pan, Owen, Schmidt & Belavy (2020), Journal of Biomechanics',
+          url: 'https://doi.org/10.1016/j.jbiomech.2019.08.006',
+        },
+        {
+          claim: '马来西亚湿度高:各地每日最高相对湿度的平均值差别不大,都超过94%。',
+          source: 'Malaysian Meteorological Department (MetMalaysia), "Climate of Malaysia"',
+          url: 'https://www.met.gov.my/en/pendidikan/iklim-malaysia/',
+        },
+      ],
+      draft: false,
+    },
 ]

@@ -61,12 +61,21 @@ import WhatIsChiropracticZh from '@/content/blog/zh/what-is-chiropractic.mdx'
 import DoPostureCorrectorsWorkZh from '@/content/blog/zh/do-posture-correctors-work.mdx'
 import YogaForStressZh from '@/content/blog/zh/yoga-for-stress.mdx'
 import KinesiologyTapeZh from '@/content/blog/zh/kinesiology-tape.mdx'
+import ErgonomicChairZh from '@/content/blog/zh/ergonomic-chair.mdx'
+import PulledBackMuscleZh from '@/content/blog/zh/pulled-back-muscle.mdx'
+import BestPillowForNeckPainZh from '@/content/blog/zh/best-pillow-for-neck-pain.mdx'
+import SleepingPositionZh from '@/content/blog/zh/sleeping-position.mdx'
 import BeginnerYogaPosesMs from '@/content/blog/ms/beginner-yoga-poses.mdx'
 import KneePainExercisesMs from '@/content/blog/ms/knee-pain-exercises.mdx'
 import WhatIsChiropracticMs from '@/content/blog/ms/what-is-chiropractic.mdx'
 import DoPostureCorrectorsWorkMs from '@/content/blog/ms/do-posture-correctors-work.mdx'
 import YogaForStressMs from '@/content/blog/ms/yoga-for-stress.mdx'
 import KinesiologyTapeMs from '@/content/blog/ms/kinesiology-tape.mdx'
+import ErgonomicChairMs from '@/content/blog/ms/ergonomic-chair.mdx'
+import PulledBackMuscleMs from '@/content/blog/ms/pulled-back-muscle.mdx'
+import BestPillowForNeckPainMs from '@/content/blog/ms/best-pillow-for-neck-pain.mdx'
+import SleepingPositionMs from '@/content/blog/ms/sleeping-position.mdx'
+import ScoliosisExercisesMs from '@/content/blog/ms/scoliosis-exercises.mdx'
 
 export const postBodies: Record<string, ComponentType> = {
   'gonstead-technique': GonsteadTechnique,
@@ -130,6 +139,10 @@ const postBodiesZh: Record<string, ComponentType> = {
   'do-posture-correctors-work': DoPostureCorrectorsWorkZh,
   'yoga-for-stress': YogaForStressZh,
   'kinesiology-tape': KinesiologyTapeZh,
+  'ergonomic-chair': ErgonomicChairZh,
+  'pulled-back-muscle': PulledBackMuscleZh,
+  'best-pillow-for-neck-pain': BestPillowForNeckPainZh,
+  'sleeping-position': SleepingPositionZh,
 }
 
 const postBodiesMs: Record<string, ComponentType> = {
@@ -139,6 +152,11 @@ const postBodiesMs: Record<string, ComponentType> = {
   'do-posture-correctors-work': DoPostureCorrectorsWorkMs,
   'yoga-for-stress': YogaForStressMs,
   'kinesiology-tape': KinesiologyTapeMs,
+  'ergonomic-chair': ErgonomicChairMs,
+  'pulled-back-muscle': PulledBackMuscleMs,
+  'best-pillow-for-neck-pain': BestPillowForNeckPainMs,
+  'sleeping-position': SleepingPositionMs,
+  'scoliosis-exercises': ScoliosisExercisesMs,
 }
 
 const postBodiesByLocale: Record<Locale, Record<string, ComponentType>> = {

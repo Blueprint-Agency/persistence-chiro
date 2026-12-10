@@ -826,6 +826,8 @@ export const conditionsMs: Condition[] = [
      * `stiffness neck pain` memulangkan 1,600. `skoliosis` ialah istilah klinikal yang memang
      * digunakan orang, jadi 0 di sini tidak boleh dipercayai. Sahkan dengan GSC apabila data
      * bahasa Malaysia mula terkumpul, dan jangan tukar istilah semata mata kerana angka itu.
+     * Dikemas kini 2026-12-10: Ubersuggest kini memulangkan 1,300/bulan untuk `skoliosis`
+     * (dan `skoliosis adalah` 210), jadi istilah ini memang ada permintaan.
      */
     targetKeyword: 'skoliosis',
     related: ['back-pain', 'shoulder-imbalance'],
@@ -915,6 +917,14 @@ export const conditionsMs: Condition[] = [
       {
         q: 'Apa yang berlaku pada lawatan pertama?',
         a: 'Kami bertanya tentang sejarahnya, memeriksa pergerakan dan kesimetrian tulang belakang, dan menjalankan pemeriksaan saraf jika perlu. Anda akan pulang mengetahui sama ada ini sesuatu yang kami boleh bantu, sesuatu yang perlu dipantau oleh pakar, atau kedua duanya.',
+      },
+      {
+        q: 'Adakah senaman selamat jika ada skoliosis?',
+        a: 'Bagi kebanyakan orang, kekal aktif membantu, dan kecergasan umum biasanya lebih mudah diterima badan daripada mengelak bergerak. Apa yang sesuai bergantung pada lengkungan dan simptom anda, jadi program disusun selepas penilaian, bukan daripada templat. Jika anda di bawah jagaan pakar ortopedik atau memakai brace, bawa nasihat itu bersama. Panduan senaman skoliosis kami ada senaman ringan untuk bermula.',
+        // Added 2026-12-10 with the ms edition of pc070: the Malay version of the English
+        // exercise FAQ (whose body Valerie reviewed 2026-10-19), linking the ms post the way
+        // the English FAQ links the English one. Not yet read by a Malay-speaking reviewer.
+        links: [{ phrase: 'Panduan senaman skoliosis kami', href: '/blog/scoliosis-exercises' }],
       },
     ],
     citations: [
