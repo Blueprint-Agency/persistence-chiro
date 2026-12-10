@@ -3,144 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>persistencechiropractic.com — New vs Legacy URL structure (redirect map)</title>
+<title>persistencechiropractic.com: new vs legacy URL structure (redirect map)</title>
 <style>
-  body { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; max-width: 980px; margin: 2rem auto; padding: 0 1.5rem; color: #1a1a1a; }
+  body { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; max-width: 1120px; margin: 2rem auto; padding: 0 1.5rem; color: #1a1a1a; }
   h1 { font-size: 1.1rem; }
   h2 { font-size: 0.95rem; margin: 2rem 0 0.5rem; }
   small { color: #888; font-weight: normal; }
   table { border-collapse: collapse; width: 100%; margin: 0.4rem 0 0; font-size: 0.82rem; table-layout: fixed; }
+  table.summary { max-width: 640px; table-layout: auto; }
   th, td { text-align: left; padding: 4px 10px; border-bottom: 1px solid #eee; vertical-align: top; overflow-wrap: anywhere; }
-  th:nth-child(1), td:nth-child(1) { width: 46%; }
-  td.arrow { width: 1.5rem; }
-  td.code { width: 3rem; }
+  th:nth-child(1), td:nth-child(1) { width: 30%; }
+  th:nth-child(3), td:nth-child(3) { width: 28%; }
+  td.arrow, th:nth-child(2) { width: 1.5rem; }
+  td.code, th:nth-child(4) { width: 3rem; }
+  table.summary td, table.summary th { width: auto; }
   th { color: #888; font-weight: 600; border-bottom: 1px solid #ccc; }
   td.old { color: #a33; }
   td.isnew { color: #178f4e; }
   td.arrow { color: #bbb; text-align: center; }
+  td.note-cell { color: #666; font-size: 0.76rem; }
   code { color: inherit; }
   a { color: #0b57d0; text-decoration: none; }
   a:hover { text-decoration: underline; }
   .code { color: #888; font-size: 0.78rem; white-space: nowrap; }
-  .note { color: #888; font-size: 0.78rem; max-width: 760px; margin: 0.2rem 0 0.4rem; }
+  .note { color: #888; font-size: 0.78rem; max-width: 820px; margin: 0.2rem 0 0.4rem; }
   .warn { border-left: 3px solid #e8c111; padding: 0.6rem 0 0.6rem 0.9rem; margin: 1.2rem 0; color: #555; font-size: 0.8rem; }
   @media (prefers-color-scheme: dark) {
     body { background: #111; color: #ddd; }
     th, td { border-color: #2a2a2a; } th { border-color: #444; color: #999; }
-    small, .note { color: #777; }
+    small, .note, td.note-cell { color: #888; }
     td.old { color: #e88; } td.isnew { color: #4ecb83; } td.arrow { color: #555; }
     a { color: #7aa7ff; } .warn { color: #aaa; }
   }
 </style>
 </head>
 <body>
-<h1>persistencechiropractic.com <small>&mdash; new vs legacy URL structure &amp; redirects</small></h1>
+<h1>persistencechiropractic.com <small>new vs legacy URL structure and redirects</small></h1>
 
 <h2>Summary</h2>
-<table>
+<table class="summary">
 <tr><th>Metric</th><th>Count</th></tr>
-<tr><td>New site URLs (built)</td><td><b>34</b></td></tr>
-<tr><td>&nbsp;&nbsp;&bull; submitted in sitemap</td><td>32</td></tr>
-<tr><td>&nbsp;&nbsp;&bull; reachable but noindex</td><td>2</td></tr>
-<tr><td>Legacy URLs redirected</td><td>21</td></tr>
-<tr><td>&nbsp;&nbsp;&bull; pages</td><td>7</td></tr>
-<tr><td>&nbsp;&nbsp;&bull; blog posts</td><td>14</td></tr>
-<tr><td>Legacy URLs dropped (404)</td><td class="old">0</td></tr>
+<tr><td>URLs submitted in the sitemap</td><td><b>184</b></td></tr>
+<tr><td>&nbsp;&nbsp;&bull; English</td><td>85</td></tr>
+<tr><td>&nbsp;&nbsp;&bull; Chinese (<code>/zh/</code>)</td><td>49</td></tr>
+<tr><td>&nbsp;&nbsp;&bull; Malay (<code>/ms/</code>)</td><td>50</td></tr>
+<tr><td>Pages reachable but noindex</td><td>0</td></tr>
+<tr><td>Legacy Wix URLs accounted for</td><td><b>26</b></td></tr>
+<tr><td>&nbsp;&nbsp;&bull; pages (3 kept their path)</td><td>12</td></tr>
+<tr><td>&nbsp;&nbsp;&bull; blog posts (7 same slug, 4 renamed, 2 merged, 1 held)</td><td>14</td></tr>
+<tr><td>Legacy URLs dropped (404)</td><td class="">0</td></tr>
+<tr><td>Redirect rules shipped (including one wildcard)</td><td>24</td></tr>
 </table>
 
 <div class="warn">
 <b>Every rule is a literal 301.</b> Set via Next's <code>statusCode</code> rather than the
-<code>permanent: true</code> shorthand, which would emit 308. Google consolidates signals identically for
-either, but 301 is what this document promises and what a header audit will show.
+<code>permanent: true</code> shorthand, which would emit 308. Google consolidates signals the same way
+for either, but 301 is what this document promises and what a header audit will show.
 </div>
 
 <div class="warn">
-<b>The legacy inventory is known-incomplete.</b> <code>/big-pharmacy-less-pain-more-gain-with-regular-chiropractic</code>
-is live today but absent from the Wix sitemap &mdash; it was found only by following a link. There may be further
-orphaned pages the sitemap never listed. A full crawl of the live site is needed before launch, or those URLs 404.
+<b>The legacy inventory may be incomplete.</b> <code>/big-pharmacy-less-pain-more-gain-with-regular-chiropractic</code>
+was live on Wix but absent from its sitemap, and was found only by following a link. Other pages the
+sitemap never listed may exist; any found should get a rule in <code>redirects.ts</code>.
 </div>
 
-<h2>Unchanged paths</h2>
-<p class="note">Same path on Wix and on the new site. No redirect required — these keep their history by staying put.</p>
+<h2>Legacy pages <small>(13)</small></h2>
+<p class="note">Every page in the Wix sitemap, plus the redirects the rebuild added for pages outside it.</p>
 <table>
-<tr><th>New URL</th><th></th><th>Legacy URL</th><th>Code</th></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/">/</a></td><td class="arrow">&larr;</td><td class="old"><code>/</code></td><td class="code">n/a</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/about-us">/about-us</a></td><td class="arrow">&larr;</td><td class="old"><code>/about-us</code></td><td class="code">n/a</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/contact-us">/contact-us</a></td><td class="arrow">&larr;</td><td class="old"><code>/contact-us</code></td><td class="code">n/a</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/what-to-expect">/what-to-expect</a></td><td class="arrow">&larr;</td><td class="old"><code>/what-to-expect</code></td><td class="code">n/a</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog">/blog</a></td><td class="arrow">&larr;</td><td class="old"><code>/blog</code></td><td class="code">n/a</td></tr>
+<tr><th>URL on the new site</th><th></th><th>Legacy URL</th><th>Code</th><th>Notes</th></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/">/</a></td><td class="arrow">&larr;</td><td class="old"><code>/</code></td><td class="code">kept</td><td class="note-cell">Same path, no redirect needed &middot; English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh">/zh</a> <a href="https://www.persistencechiropractic.com/ms">/ms</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog">/blog</a></td><td class="arrow">&larr;</td><td class="old"><code>/blog</code></td><td class="code">kept</td><td class="note-cell">Same path, no redirect needed &middot; English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog">/zh/blog</a> <a href="https://www.persistencechiropractic.com/ms/blog">/ms/blog</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/what-to-expect">/what-to-expect</a></td><td class="arrow">&larr;</td><td class="old"><code>/what-to-expect</code></td><td class="code">kept</td><td class="note-cell">Same path, no redirect needed &middot; English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/what-to-expect">/zh/what-to-expect</a> <a href="https://www.persistencechiropractic.com/ms/what-to-expect">/ms/what-to-expect</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services">/services</a></td><td class="arrow">&larr;</td><td class="old"><code>/our-services</code></td><td class="code">301</td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services">/zh/services</a> <a href="https://www.persistencechiropractic.com/ms/services">/ms/services</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/about">/about</a></td><td class="arrow">&larr;</td><td class="old"><code>/about-us</code></td><td class="code">301</td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/about">/zh/about</a> <a href="https://www.persistencechiropractic.com/ms/about">/ms/about</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/locate-us">/locate-us</a></td><td class="arrow">&larr;</td><td class="old"><code>/contact-us</code></td><td class="code">301</td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/locate-us">/zh/locate-us</a> <a href="https://www.persistencechiropractic.com/ms/locate-us">/ms/locate-us</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/press">/press</a></td><td class="arrow">&larr;</td><td class="old"><code>/press-and-publications</code></td><td class="code">301</td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/press">/zh/press</a> <a href="https://www.persistencechiropractic.com/ms/press">/ms/press</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/press">/press</a></td><td class="arrow">&larr;</td><td class="old"><code>/going-places-magazine-september-feature</code></td><td class="code">301</td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/press">/zh/press</a> <a href="https://www.persistencechiropractic.com/ms/press">/ms/press</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/press">/press</a></td><td class="arrow">&larr;</td><td class="old"><code>/big-pharmacy-less-pain-more-gain-with-regular-chiropractic</code></td><td class="code">301</td><td class="note-cell">Wix page missing from the Wix sitemap; found by following a link &middot; English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/press">/zh/press</a> <a href="https://www.persistencechiropractic.com/ms/press">/ms/press</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/partner-with-us">/partner-with-us</a></td><td class="arrow">&larr;</td><td class="old"><code>/our-partners</code></td><td class="code">301</td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/partner-with-us">/zh/partner-with-us</a> <a href="https://www.persistencechiropractic.com/ms/partner-with-us">/ms/partner-with-us</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/">/</a></td><td class="arrow">&larr;</td><td class="old"><code>/landingpage</code></td><td class="code">301</td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh">/zh</a> <a href="https://www.persistencechiropractic.com/ms">/ms</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services/chiropractic-care">/services/chiropractic-care</a></td><td class="arrow">&larr;</td><td class="old"><code>/services/chiropractic-treatment</code></td><td class="code">301</td><td class="note-cell">Not a Wix URL: this site published it, then renamed it on 2026-08-01 when the word "treatment" was dropped &middot; English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services/chiropractic-care">/zh/services/chiropractic-care</a> <a href="https://www.persistencechiropractic.com/ms/services/chiropractic-care">/ms/services/chiropractic-care</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/locate-us">/locate-us</a></td><td class="arrow">&larr;</td><td class="old"><code>/book-now</code></td><td class="code">301</td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/locate-us">/zh/locate-us</a> <a href="https://www.persistencechiropractic.com/ms/locate-us">/ms/locate-us</a></td></tr>
 </table>
 
-<h2>Pages redirected</h2>
-<p class="note">Legacy pages whose content now lives at a different URL.</p>
+<h2>Legacy blog posts <small>(20)</small></h2>
+<p class="note">Wix served posts at <code>/post/&lt;slug&gt;</code>. Most keep their slug under <code>/blog/</code> through one wildcard rule (<code>/post/:slug &rarr; /blog/:slug</code>). Posts that were rewritten for a new keyword, merged into a page or held have their own rules ahead of the wildcard, and each goes there in one hop.</p>
 <table>
-<tr><th>New URL</th><th></th><th>Legacy URL</th><th>Code</th></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/conditions">/conditions</a></td><td class="arrow">&larr;</td><td class="old"><code>/our-services</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/press">/press</a></td><td class="arrow">&larr;</td><td class="old"><code>/press-and-publications</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/press">/press</a></td><td class="arrow">&larr;</td><td class="old"><code>/going-places-magazine-september-feature</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/press">/press</a></td><td class="arrow">&larr;</td><td class="old"><code>/big-pharmacy-less-pain-more-gain-with-regular-chiropractic</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/about-us#partners">/about-us#partners</a></td><td class="arrow">&larr;</td><td class="old"><code>/our-partners</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/contact-us">/contact-us</a></td><td class="arrow">&larr;</td><td class="old"><code>/book-now</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/">/</a></td><td class="arrow">&larr;</td><td class="old"><code>/landingpage</code></td><td class="code">301</td></tr>
+<tr><th>URL on the new site</th><th></th><th>Legacy URL</th><th>Code</th><th>Notes</th></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/scoliosis-exercises">/blog/scoliosis-exercises</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/a-deeper-understanding-of-scoliosis</code></td><td class="code">301</td><td class="note-cell">Rewritten and moved to a keyword slug &middot; English, Malay &middot; <a href="https://www.persistencechiropractic.com/ms/blog/scoliosis-exercises">/ms/blog/scoliosis-exercises</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/scoliosis-exercises">/blog/scoliosis-exercises</a></td><td class="arrow">&larr;</td><td class="old"><code>/blog/a-deeper-understanding-of-scoliosis</code></td><td class="code">301</td><td class="note-cell">The rebuild&rsquo;s own old URL for it</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractic-care-through-the-stages-of-a-woman-s-life">/blog/chiropractic-care-through-the-stages-of-a-woman-s-life</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/chiropractic-care-through-the-stages-of-a-woman-s-life</code></td><td class="code">301</td><td class="note-cell">Same slug &middot; English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries">/blog/chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries</code></td><td class="code">301</td><td class="note-cell">Same slug &middot; English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/spike-higher-play-longer">/blog/spike-higher-play-longer</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/spike-higher-play-longer</code></td><td class="code">301</td><td class="note-cell">Same slug &middot; English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog">/blog</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/blog-boost-your-bone-health-webinar</code></td><td class="code">301</td><td class="note-cell">Held for editorial work, so it lands on the blog index</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/derek-s-journey-with-gonstead-chiropractic-care">/blog/derek-s-journey-with-gonstead-chiropractic-care</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/derek-s-journey-with-gonstead-chiropractic-care</code></td><td class="code">301</td><td class="note-cell">Same slug &middot; English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community">/blog/three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community</code></td><td class="code">301</td><td class="note-cell">Same slug &middot; English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/less-pain-more-gain-with-regular-chiropractic-care">/blog/less-pain-more-gain-with-regular-chiropractic-care</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/less-pain-more-gain-with-regular-chiropractic-care</code></td><td class="code">301</td><td class="note-cell">Same slug &middot; English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/sleeping-position">/blog/sleeping-position</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep</code></td><td class="code">301</td><td class="note-cell">Rewritten and moved to a keyword slug &middot; English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/sleeping-position">/zh/blog/sleeping-position</a> <a href="https://www.persistencechiropractic.com/ms/blog/sleeping-position">/ms/blog/sleeping-position</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/sleeping-position">/blog/sleeping-position</a></td><td class="arrow">&larr;</td><td class="old"><code>/blog/sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep</code></td><td class="code">301</td><td class="note-cell">The rebuild&rsquo;s own old URL for it</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractic-care-charity-talk-for-ti-ratana-welfare">/blog/chiropractic-care-charity-talk-for-ti-ratana-welfare</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/chiropractic-care-charity-talk-for-ti-ratana-welfare</code></td><td class="code">301</td><td class="note-cell">Same slug &middot; English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/what-to-expect">/what-to-expect</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/what-to-expect-when-going-to-the-chiropractor-for-the-first-time</code></td><td class="code">301</td><td class="note-cell">Merged into this page, which now answers the same searches</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/what-to-expect">/what-to-expect</a></td><td class="arrow">&larr;</td><td class="old"><code>/blog/what-to-expect-when-going-to-the-chiropractor-for-the-first-time</code></td><td class="code">301</td><td class="note-cell">The rebuild&rsquo;s own old URL for it</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/pulled-back-muscle">/blog/pulled-back-muscle</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say</code></td><td class="code">301</td><td class="note-cell">Rewritten and moved to a keyword slug &middot; English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/pulled-back-muscle">/zh/blog/pulled-back-muscle</a> <a href="https://www.persistencechiropractic.com/ms/blog/pulled-back-muscle">/ms/blog/pulled-back-muscle</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/pulled-back-muscle">/blog/pulled-back-muscle</a></td><td class="arrow">&larr;</td><td class="old"><code>/blog/are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say</code></td><td class="code">301</td><td class="note-cell">The rebuild&rsquo;s own old URL for it</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/ergonomic-chair">/blog/ergonomic-chair</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/health-benefits-of-ergonomic-chairs</code></td><td class="code">301</td><td class="note-cell">Rewritten and moved to a keyword slug &middot; English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/ergonomic-chair">/zh/blog/ergonomic-chair</a> <a href="https://www.persistencechiropractic.com/ms/blog/ergonomic-chair">/ms/blog/ergonomic-chair</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/ergonomic-chair">/blog/ergonomic-chair</a></td><td class="arrow">&larr;</td><td class="old"><code>/blog/health-benefits-of-ergonomic-chairs</code></td><td class="code">301</td><td class="note-cell">The rebuild&rsquo;s own old URL for it</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/migraine">/conditions/migraine</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/chiropractic-care-a-fresh-perspective-on-migraine-relief</code></td><td class="code">301</td><td class="note-cell">Merged into this page, which now answers the same searches</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/migraine">/conditions/migraine</a></td><td class="arrow">&larr;</td><td class="old"><code>/blog/chiropractic-care-a-fresh-perspective-on-migraine-relief</code></td><td class="code">301</td><td class="note-cell">The rebuild&rsquo;s own old URL for it</td></tr>
 </table>
 
-<h2>Conditions</h2>
-<p class="note">New symptom-intent pages. No Wix equivalent existed — the old site had no per-condition content, so nothing redirects in.</p>
+<h2>Main pages <small>(10)</small></h2>
+<p class="note">Pages with no Wix equivalent.</p>
 <table>
-<tr><th>New URL</th><th></th><th>Legacy URL</th><th>Code</th></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/conditions/back-pain">/conditions/back-pain</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/conditions/slipped-disc">/conditions/slipped-disc</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/conditions/sciatica">/conditions/sciatica</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/conditions/scoliosis">/conditions/scoliosis</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/conditions/neck-pain-posture">/conditions/neck-pain-posture</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/conditions/sports-injury">/conditions/sports-injury</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
+<tr><th>URL on the new site</th><th></th><th>Legacy URL</th><th>Code</th><th>Notes</th></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services">/services</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services">/zh/services</a> <a href="https://www.persistencechiropractic.com/ms/services">/ms/services</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services/chiropractic-care">/services/chiropractic-care</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services/chiropractic-care">/zh/services/chiropractic-care</a> <a href="https://www.persistencechiropractic.com/ms/services/chiropractic-care">/ms/services/chiropractic-care</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions">/conditions</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions">/zh/conditions</a> <a href="https://www.persistencechiropractic.com/ms/conditions">/ms/conditions</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/offers">/offers</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/offers">/zh/offers</a> <a href="https://www.persistencechiropractic.com/ms/offers">/ms/offers</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/female-chiropractor">/female-chiropractor</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/about">/about</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/about">/zh/about</a> <a href="https://www.persistencechiropractic.com/ms/about">/ms/about</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/about/events">/about/events</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/about/events">/zh/about/events</a> <a href="https://www.persistencechiropractic.com/ms/about/events">/ms/about/events</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/press">/press</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/press">/zh/press</a> <a href="https://www.persistencechiropractic.com/ms/press">/ms/press</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/locate-us">/locate-us</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/locate-us">/zh/locate-us</a> <a href="https://www.persistencechiropractic.com/ms/locate-us">/ms/locate-us</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/partner-with-us">/partner-with-us</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/partner-with-us">/zh/partner-with-us</a> <a href="https://www.persistencechiropractic.com/ms/partner-with-us">/ms/partner-with-us</a></td></tr>
 </table>
 
-<h2>Chiropractic &amp; physiotherapy</h2>
-<p class="note">The live site sold seven physio services with no dedicated pages; these four absorb all seven (three fold in, keeping their own headings).</p>
+<h2>Conditions <small>(17)</small></h2>
+<p class="note">One page per symptom. The old site had no per-condition content, so nothing redirects in.</p>
 <table>
-<tr><th>New URL</th><th></th><th>Legacy URL</th><th>Code</th></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/chiropractic">/chiropractic</a></td><td class="arrow">&mdash;</td><td class="isnew">new — Gonstead method, content lifted from /our-services</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/physiotherapy">/physiotherapy</a></td><td class="arrow">&mdash;</td><td class="isnew">new — hub</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/physiotherapy/dry-needling">/physiotherapy/dry-needling</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/physiotherapy/manual-therapy">/physiotherapy/manual-therapy</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/physiotherapy/sports-rehab">/physiotherapy/sports-rehab</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/physiotherapy/rehab-programming">/physiotherapy/rehab-programming</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
+<tr><th>URL on the new site</th><th></th><th>Legacy URL</th><th>Code</th><th>Notes</th></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/back-pain">/conditions/back-pain</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/back-pain">/zh/conditions/back-pain</a> <a href="https://www.persistencechiropractic.com/ms/conditions/back-pain">/ms/conditions/back-pain</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/slipped-disc">/conditions/slipped-disc</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/slipped-disc">/zh/conditions/slipped-disc</a> <a href="https://www.persistencechiropractic.com/ms/conditions/slipped-disc">/ms/conditions/slipped-disc</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/sciatica">/conditions/sciatica</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/sciatica">/zh/conditions/sciatica</a> <a href="https://www.persistencechiropractic.com/ms/conditions/sciatica">/ms/conditions/sciatica</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/scoliosis">/conditions/scoliosis</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/scoliosis">/zh/conditions/scoliosis</a> <a href="https://www.persistencechiropractic.com/ms/conditions/scoliosis">/ms/conditions/scoliosis</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/neck-pain">/conditions/neck-pain</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/neck-pain">/zh/conditions/neck-pain</a> <a href="https://www.persistencechiropractic.com/ms/conditions/neck-pain">/ms/conditions/neck-pain</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/migraine">/conditions/migraine</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/migraine">/zh/conditions/migraine</a> <a href="https://www.persistencechiropractic.com/ms/conditions/migraine">/ms/conditions/migraine</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/hip-pain">/conditions/hip-pain</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/hip-pain">/zh/conditions/hip-pain</a> <a href="https://www.persistencechiropractic.com/ms/conditions/hip-pain">/ms/conditions/hip-pain</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/shoulder-imbalance">/conditions/shoulder-imbalance</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/shoulder-imbalance">/zh/conditions/shoulder-imbalance</a> <a href="https://www.persistencechiropractic.com/ms/conditions/shoulder-imbalance">/ms/conditions/shoulder-imbalance</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/pinched-nerve">/conditions/pinched-nerve</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/pinched-nerve">/zh/conditions/pinched-nerve</a> <a href="https://www.persistencechiropractic.com/ms/conditions/pinched-nerve">/ms/conditions/pinched-nerve</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/tension-headache">/conditions/tension-headache</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/tension-headache">/zh/conditions/tension-headache</a> <a href="https://www.persistencechiropractic.com/ms/conditions/tension-headache">/ms/conditions/tension-headache</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/whiplash">/conditions/whiplash</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/whiplash">/zh/conditions/whiplash</a> <a href="https://www.persistencechiropractic.com/ms/conditions/whiplash">/ms/conditions/whiplash</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/spinal-stenosis">/conditions/spinal-stenosis</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/spinal-stenosis">/zh/conditions/spinal-stenosis</a> <a href="https://www.persistencechiropractic.com/ms/conditions/spinal-stenosis">/ms/conditions/spinal-stenosis</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/spondylolisthesis">/conditions/spondylolisthesis</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/spondylolisthesis">/zh/conditions/spondylolisthesis</a> <a href="https://www.persistencechiropractic.com/ms/conditions/spondylolisthesis">/ms/conditions/spondylolisthesis</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/carpal-tunnel-syndrome">/conditions/carpal-tunnel-syndrome</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/carpal-tunnel-syndrome">/zh/conditions/carpal-tunnel-syndrome</a> <a href="https://www.persistencechiropractic.com/ms/conditions/carpal-tunnel-syndrome">/ms/conditions/carpal-tunnel-syndrome</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/frozen-shoulder">/conditions/frozen-shoulder</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/frozen-shoulder">/zh/conditions/frozen-shoulder</a> <a href="https://www.persistencechiropractic.com/ms/conditions/frozen-shoulder">/ms/conditions/frozen-shoulder</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/upper-back-pain">/conditions/upper-back-pain</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/conditions/knee-pain">/conditions/knee-pain</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/conditions/knee-pain">/zh/conditions/knee-pain</a> <a href="https://www.persistencechiropractic.com/ms/conditions/knee-pain">/ms/conditions/knee-pain</a></td></tr>
 </table>
 
-<h2>Team</h2>
-<p class="note">New per-practitioner pages. Two carry <code>robots: noindex</code> and are excluded from the sitemap until the clinic supplies real bios.</p>
+<h2>Services <small>(7)</small></h2>
 <table>
-<tr><th>New URL</th><th></th><th>Legacy URL</th><th>Code</th></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/about-us/valerie-na">/about-us/valerie-na</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/about-us/kee-shan-lim">/about-us/kee-shan-lim</a></td><td class="arrow">&mdash;</td><td class="isnew">new — noindex, awaiting bio</td><td class="code"></td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/about-us/rynn-hoh">/about-us/rynn-hoh</a></td><td class="arrow">&mdash;</td><td class="isnew">new — noindex, awaiting bio</td><td class="code"></td></tr>
+<tr><th>URL on the new site</th><th></th><th>Legacy URL</th><th>Code</th><th>Notes</th></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services/physiotherapy">/services/physiotherapy</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services/physiotherapy">/zh/services/physiotherapy</a> <a href="https://www.persistencechiropractic.com/ms/services/physiotherapy">/ms/services/physiotherapy</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services/physiotherapy-house-call">/services/physiotherapy-house-call</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services/physiotherapy-house-call">/zh/services/physiotherapy-house-call</a> <a href="https://www.persistencechiropractic.com/ms/services/physiotherapy-house-call">/ms/services/physiotherapy-house-call</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services/sports-injury-rehabilitation">/services/sports-injury-rehabilitation</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services/sports-injury-rehabilitation">/zh/services/sports-injury-rehabilitation</a> <a href="https://www.persistencechiropractic.com/ms/services/sports-injury-rehabilitation">/ms/services/sports-injury-rehabilitation</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services/sports-massage">/services/sports-massage</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services/sports-massage">/zh/services/sports-massage</a> <a href="https://www.persistencechiropractic.com/ms/services/sports-massage">/ms/services/sports-massage</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services/posture-correction">/services/posture-correction</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services/posture-correction">/zh/services/posture-correction</a> <a href="https://www.persistencechiropractic.com/ms/services/posture-correction">/ms/services/posture-correction</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services/yoga-classes">/services/yoga-classes</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services/yoga-classes">/zh/services/yoga-classes</a> <a href="https://www.persistencechiropractic.com/ms/services/yoga-classes">/ms/services/yoga-classes</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/services/dry-needling">/services/dry-needling</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/services/dry-needling">/zh/services/dry-needling</a> <a href="https://www.persistencechiropractic.com/ms/services/dry-needling">/ms/services/dry-needling</a></td></tr>
 </table>
 
-<h2>Blog posts</h2>
-<p class="note">Slugs are preserved byte-identical; only the <code>/post/</code> prefix changes. Shipped as one wildcard rule (<code>/post/:slug &rarr; /blog/:slug</code>), listed here in full for sign-off.</p>
+<h2>Team <small>(4)</small></h2>
 <table>
-<tr><th>New URL</th><th></th><th>Legacy URL</th><th>Code</th></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/a-deeper-understanding-of-scoliosis">/blog/a-deeper-understanding-of-scoliosis</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/a-deeper-understanding-of-scoliosis</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractic-care-through-the-stages-of-a-woman-s-life">/blog/chiropractic-care-through-the-stages-of-a-woman-s-life</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/chiropractic-care-through-the-stages-of-a-woman-s-life</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries">/blog/chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/spike-higher-play-longer">/blog/spike-higher-play-longer</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/spike-higher-play-longer</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/derek-s-journey-with-gonstead-chiropractic-care">/blog/derek-s-journey-with-gonstead-chiropractic-care</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/derek-s-journey-with-gonstead-chiropractic-care</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community">/blog/three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/less-pain-more-gain-with-regular-chiropractic-care">/blog/less-pain-more-gain-with-regular-chiropractic-care</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/less-pain-more-gain-with-regular-chiropractic-care</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep">/blog/sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractic-care-charity-talk-for-ti-ratana-welfare">/blog/chiropractic-care-charity-talk-for-ti-ratana-welfare</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/chiropractic-care-charity-talk-for-ti-ratana-welfare</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/what-to-expect-when-going-to-the-chiropractor-for-the-first-time">/blog/what-to-expect-when-going-to-the-chiropractor-for-the-first-time</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/what-to-expect-when-going-to-the-chiropractor-for-the-first-time</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say">/blog/are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractic-care-a-fresh-perspective-on-migraine-relief">/blog/chiropractic-care-a-fresh-perspective-on-migraine-relief</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/chiropractic-care-a-fresh-perspective-on-migraine-relief</code></td><td class="code">301</td></tr>
+<tr><th>URL on the new site</th><th></th><th>Legacy URL</th><th>Code</th><th>Notes</th></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/about/valerie-na">/about/valerie-na</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/about/valerie-na">/zh/about/valerie-na</a> <a href="https://www.persistencechiropractic.com/ms/about/valerie-na">/ms/about/valerie-na</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/about/kee-shan-lim">/about/kee-shan-lim</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/about/kee-shan-lim">/zh/about/kee-shan-lim</a> <a href="https://www.persistencechiropractic.com/ms/about/kee-shan-lim">/ms/about/kee-shan-lim</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/about/rynn-hoh">/about/rynn-hoh</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/about/rynn-hoh">/zh/about/rynn-hoh</a> <a href="https://www.persistencechiropractic.com/ms/about/rynn-hoh">/ms/about/rynn-hoh</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/about/chek-ru-e">/about/chek-ru-e</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
 </table>
 
-<h2>Held posts</h2>
-<p class="note">These two need editorial work before republication, so <code>/blog/&lt;slug&gt;</code> does not exist for them. They redirect to the blog index rather than falling through the wildcard into a 404 — and their rules are ordered ahead of it.</p>
+<h2>Events <small>(1)</small></h2>
 <table>
-<tr><th>New URL</th><th></th><th>Legacy URL</th><th>Code</th></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog">/blog</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/blog-boost-your-bone-health-webinar</code></td><td class="code">301</td></tr>
-<tr><td><a href="https://www.persistencechiropractic.com/blog">/blog</a></td><td class="arrow">&larr;</td><td class="old"><code>/post/health-benefits-of-ergonomic-chairs</code></td><td class="code">301</td></tr>
+<tr><th>URL on the new site</th><th></th><th>Legacy URL</th><th>Code</th><th>Notes</th></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/about/events/community-wellness-day-2026">/about/events/community-wellness-day-2026</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/about/events/community-wellness-day-2026">/zh/about/events/community-wellness-day-2026</a> <a href="https://www.persistencechiropractic.com/ms/about/events/community-wellness-day-2026">/ms/about/events/community-wellness-day-2026</a></td></tr>
+</table>
+
+<h2>Blog posts written for the new site <small>(32)</small></h2>
+<p class="note">No Wix URL, so no redirect points at them.</p>
+<table>
+<tr><th>URL on the new site</th><th></th><th>Legacy URL</th><th>Code</th><th>Notes</th></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/best-pillow-for-neck-pain">/blog/best-pillow-for-neck-pain</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/best-pillow-for-neck-pain">/zh/blog/best-pillow-for-neck-pain</a> <a href="https://www.persistencechiropractic.com/ms/blog/best-pillow-for-neck-pain">/ms/blog/best-pillow-for-neck-pain</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/is-cracking-your-back-bad">/blog/is-cracking-your-back-bad</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/beginner-yoga-poses">/blog/beginner-yoga-poses</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/beginner-yoga-poses">/zh/blog/beginner-yoga-poses</a> <a href="https://www.persistencechiropractic.com/ms/blog/beginner-yoga-poses">/ms/blog/beginner-yoga-poses</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/knee-pain-exercises">/blog/knee-pain-exercises</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/knee-pain-exercises">/zh/blog/knee-pain-exercises</a> <a href="https://www.persistencechiropractic.com/ms/blog/knee-pain-exercises">/ms/blog/knee-pain-exercises</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/what-is-chiropractic">/blog/what-is-chiropractic</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/what-is-chiropractic">/zh/blog/what-is-chiropractic</a> <a href="https://www.persistencechiropractic.com/ms/blog/what-is-chiropractic">/ms/blog/what-is-chiropractic</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/do-posture-correctors-work">/blog/do-posture-correctors-work</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/do-posture-correctors-work">/zh/blog/do-posture-correctors-work</a> <a href="https://www.persistencechiropractic.com/ms/blog/do-posture-correctors-work">/ms/blog/do-posture-correctors-work</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/yoga-for-stress">/blog/yoga-for-stress</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/yoga-for-stress">/zh/blog/yoga-for-stress</a> <a href="https://www.persistencechiropractic.com/ms/blog/yoga-for-stress">/ms/blog/yoga-for-stress</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/kinesiology-tape">/blog/kinesiology-tape</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English, Chinese, Malay &middot; <a href="https://www.persistencechiropractic.com/zh/blog/kinesiology-tape">/zh/blog/kinesiology-tape</a> <a href="https://www.persistencechiropractic.com/ms/blog/kinesiology-tape">/ms/blog/kinesiology-tape</a></td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/how-often-to-see-a-chiropractor">/blog/how-often-to-see-a-chiropractor</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/sciatica-vs-piriformis-syndrome">/blog/sciatica-vs-piriformis-syndrome</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/forward-head-posture">/blog/forward-head-posture</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/stiff-neck">/blog/stiff-neck</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/slipped-disc-remedy">/blog/slipped-disc-remedy</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/does-dry-needling-hurt">/blog/does-dry-needling-hurt</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/yoga-for-back-pain">/blog/yoga-for-back-pain</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/migraine-triggers">/blog/migraine-triggers</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/chair-yoga">/blog/chair-yoga</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/pilates-vs-yoga">/blog/pilates-vs-yoga</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/neck-hump">/blog/neck-hump</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractic-vs-massage">/blog/chiropractic-vs-massage</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/migraine-vs-cluster-headache">/blog/migraine-vs-cluster-headache</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractor-vs-doctor">/blog/chiropractor-vs-doctor</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/lower-back-pain-exercises">/blog/lower-back-pain-exercises</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/tech-neck">/blog/tech-neck</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/sciatica-exercises">/blog/sciatica-exercises</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/tit-tar-vs-chiropractic">/blog/tit-tar-vs-chiropractic</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/dry-needling-vs-acupuncture">/blog/dry-needling-vs-acupuncture</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/chiropractic-vs-physiotherapy">/blog/chiropractic-vs-physiotherapy</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/bulging-disc-vs-herniated-disc">/blog/bulging-disc-vs-herniated-disc</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/gonstead-technique">/blog/gonstead-technique</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/best-chiropractor-kuala-lumpur">/blog/best-chiropractor-kuala-lumpur</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
+<tr><td><a href="https://www.persistencechiropractic.com/blog/muscle-knots">/blog/muscle-knots</a></td><td class="arrow">&mdash;</td><td class="isnew">new</td><td class="code"></td><td class="note-cell">English</td></tr>
 </table>
 
 <div class="warn">
@@ -149,6 +222,7 @@ orphaned pages the sitemap never listed. A full crawl of the live site is needed
 regenerated as host-level config (<code>vercel.json</code>, Netlify <code>_redirects</code>, nginx).
 </div>
 
-<p class="note">Generated from <code>redirects.ts</code> by <code>scripts/redirect-map.mjs</code>. Do not edit this file by hand &mdash; re-run the script.</p>
+<p class="note">Generated from <code>redirects.ts</code> and the content modules by <code>scripts/redirect-map.mjs</code>.
+Do not edit this file by hand; re-run the script.</p>
 </body>
 </html>

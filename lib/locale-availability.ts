@@ -18,12 +18,12 @@
  * in the same session this list was last updated, and every one of them would have shipped
  * with wrong hreflang/switcher behaviour if this file had not been updated alongside them.
  */
-import { LOCALES, type Locale } from './i18n'
-import { conditionBySlugFor, conditionsFor, publishedConditionsFor } from './conditions'
-import { serviceBySlugFor, servicesFor, publishedServicesFor } from './services'
-import { hasBioFor, practitioners } from './clinic'
-import { postBySlugFor, publishedPosts, publishedPostsFor } from './posts'
-import { scheduledEventBySlugFor, scheduledEventsFor } from './events'
+import { LOCALES, type Locale } from './i18n.ts'
+import { conditionBySlugFor, conditionsFor, publishedConditionsFor } from './conditions.ts'
+import { serviceBySlugFor, servicesFor, publishedServicesFor } from './services.ts'
+import { hasBioFor, practitioners } from './clinic.ts'
+import { postBySlugFor, publishedPosts, publishedPostsFor } from './posts.ts'
+import { scheduledEventBySlugFor, scheduledEventsFor } from './events.ts'
 
 const STATIC_LOCALIZED_PATHS = new Set([
   '/',

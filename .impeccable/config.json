@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-07-26T05:23:55.016Z",
         "reason": "User confirmed: .post-body blockquote is a pull-quote rule, not a card side-tab"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "createdAt": "2026-12-10T04:44:26.731Z",
+        "reason": "Claude, 2026-12-10: redirect-map.html is a generated technical deliverable (URL tables), not a site page; its monospace stack is unchanged from the August version (commit 0f25064)"
       }
     ]
   }
