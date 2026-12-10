@@ -107,6 +107,12 @@ export const scheduledEventsMs: readonly ScheduledEvent[] = [
       {
         heading: 'Cara cabutan bertuah berfungsi',
         body: 'Kumpul satu setem di setiap satu daripada empat pusat semakan sepanjang petang itu. Lengkapkan keempat-empatnya dan anda layak menyertai cabutan bertuah pada hari itu untuk baucar Persistence Chiropractic bernilai RM100. Beli mana-mana pakej kami pada hari itu dan anda akan mendapat kad pusat semakan berganda, jadi peluang anda menjadi dua kali ganda. Simpan kad anda selepas acara: setem daripada acara ini dan dua acara seterusnya dikira untuk cabutan utama di acara ketiga, dengan hadiah kerusi ANEW bernilai RM1,200.',
+        image: {
+          src: '/img/lucky-draw-anew-chair.webp',
+          width: 1168,
+          height: 876,
+          alt: 'Tiga kerusi ergonomik ANEW berwarna putih, hitam dan kelabu di atas pentas cabutan bertuah Krismas, hadiah utama di Persistence Chiropractic Care',
+        },
         links: [{ href: '/offers', label: 'Lihat pakej kami' }],
       },
     ],

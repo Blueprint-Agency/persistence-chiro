@@ -108,6 +108,12 @@ export const scheduledEventsZh: readonly ScheduledEvent[] = [
       {
         heading: '幸运抽奖怎么玩',
         body: '活动期间,在四个关卡各收集一个印章。集满四个印章,就能参加当天的幸运抽奖,奖品是价值 RM100 的 Persistence Chiropractic 礼券。当天购买我们任何一个配套,可获得双倍关卡卡,抽奖机会也加倍。活动结束后请保留您的卡:这次和接下来两场活动的印章会累计,在第三场活动参加大抽奖,奖品是价值 RM1,200 的 ANEW 椅子。',
+        image: {
+          src: '/img/lucky-draw-anew-chair.webp',
+          width: 1168,
+          height: 876,
+          alt: '白色、黑色和灰色三款 ANEW 人体工学椅摆在圣诞幸运抽奖舞台上,是 Persistence Chiropractic Care 的大抽奖奖品',
+        },
         links: [{ href: '/offers', label: '查看我们的配套' }],
       },
     ],

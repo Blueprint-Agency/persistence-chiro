@@ -287,6 +287,12 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
       {
         heading: 'How the lucky draw works',
         body: 'Collect a stamp at each of the four checkpoints during the afternoon. Complete all four and you go into the lucky draw on the day, for a Persistence Chiropractic voucher worth RM100. Buy one of our bundles on the day and you get a double checkpoint card, so you go in twice. Keep your card after the event: your stamps from this event and the next two add up for the grand draw at the third, where the prize is an ANEW chair worth RM1,200.',
+        image: {
+          src: '/img/lucky-draw-anew-chair.webp',
+          width: 1168,
+          height: 876,
+          alt: 'Three ANEW ergonomic chairs in white, black and grey on a festive lucky draw stage, the grand prize at Persistence Chiropractic Care',
+        },
         links: [{ href: '/offers', label: 'See our bundles' }],
       },
     ],
