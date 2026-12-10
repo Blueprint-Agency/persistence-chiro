@@ -3199,13 +3199,106 @@ export const posts: Post[] = [
     draft: false,
   },
   {
-    slug: 'a-deeper-understanding-of-scoliosis',
-    title: 'Scoliosis: A Deeper Understanding',
+    // Retargeted 2026-12-10 (schedule pc070) from a 2023 Wix explainer ("Let's Deal with
+    // Scoliosis") to "scoliosis exercises". Moved the same day from the Wix slug
+    // a-deeper-understanding-of-scoliosis to scoliosis-exercises (RENAMED_POSTS in redirects.ts
+    // 301s /post/ and /blog/ old URLs here) after the user's review: the exact primary keyword,
+    // the house *-exercises pattern (sciatica-, knee-pain-, lower-back-pain-exercises), and the
+    // slug spine-health.com and two US scoliosis clinics rank with. Why not a merge into /conditions/scoliosis: GSC (sc-domain, 2026-06-10
+    // to 2026-12-09) shows the condition page taking the local queries ("scoliosis treatment in
+    // kuala lumpur" 148 impressions, "scoliosis chiropractor in kl" 42, "chiropractor for
+    // scoliosis kl" 22) while this post's /blog/ and /post/ URLs had 68 impressions and 1 click
+    // on unrelated long-tail ("scoliosis 28 degree curve", "scoliosis cracking", "ciri
+    // skoliosis"), so the two were not splitting one query. Ubersuggest MY (locId 2458,
+    // 2026-12-10): "scoliosis exercises" 590/mo (SD 28, informational), "scoliosis workouts" 590,
+    // "scoliosis workout" 480, "physical therapy for scoliosis" 480, "physiotherapy for
+    // scoliosis" 210, "pilates scoliosis" 110, "scoliosis stretching" 90, "scoliosis exercises to
+    // avoid" 40; "scoliosis in adults" 0. No page owned the exercise intent (the condition page
+    // has one exercise FAQ), so this takes it and absorbs backlog pc043 (adult and exercise
+    // angle), which is dropped. The MY SERP (2026-12-10) is generic listicles (Medical News
+    // Today, Sakra, a US surgeon), Hopkins on Schroth, an NHS pilates video and a US PDF; none
+    // splits growing teens from adults, says what exercise cannot change, or explains why
+    // "which side" needs an X-ray. Kept from the Wix post: the signs parents spot, the 10 degree
+    // threshold, bracing and the chiro plus physio split. Dropped: the leaning tower of Pisa
+    // analogy, "fix the misaligned bone", "preventing it from further progressing" and the
+    // 3 to 18 "better chance of correction" claim (outcome promises), the Cobb severity table
+    // (a measurement topic, not this intent) and the Wix figure captions with no images. Author
+    // moved from Kee Shan Lim to the clinic, as in pc055, since the words are no longer hers. The
+    // five exercise figures are reused AI art from lower-back-pain-exercises and
+    // sciatica-exercises, so no alt carries the Cheras modifier. Schroth is explained, not
+    // offered: we have no record the clinic practises it. Trimmed 2026-12-10 after the user's
+    // review ("too many words, readers won't read it all"): the checks-before-you-start and
+    // Schroth sections folded into others, steps cut to one paragraph each, a TapTiles index
+    // and two signs figures added; takeaways and FAQs cut to what the body does not already
+    // say. The dash and claims guards now run on it (no longer a legacy slug); the research
+    // narration guard does not (datePublished 2024), so that was checked by hand. Not yet
+    // reviewed by Valerie; no lastReviewed.
+    slug: 'scoliosis-exercises',
+    title: 'Scoliosis Exercises: What Helps, What to Avoid, Teens vs Adults',
     description:
-      'What scoliosis actually is, how a curve is measured and monitored, and where chiropractic care fits into managing it. From our chiropractors in Cheras, KL.',
+      'Scoliosis exercises can ease aching and stiffness but will not straighten a curve. Five gentle moves, what to go easy on, and how teens and adults differ.',
     datePublished: '2024-12-09',
-    author: 'Kee Shan Lim',
+    dateModified: '2026-12-10',
+    author: 'Persistence Chiropractic Care',
     linksTo: 'scoliosis',
+    keyTakeaways: [
+      {
+        q: 'Do scoliosis exercises work?',
+        a: 'They can ease the aching, stiffness and one-sided fatigue that often come with a curve, and keep the muscles around the spine strong. They are unlikely to straighten a curve that has already formed, especially in an adult.',
+      },
+      {
+        q: 'Are scoliosis exercises different for teenagers and adults?',
+        a: 'Yes. A growing child needs a specialist watching the curve, and exercise sits alongside that. In adults the curve is usually stable, so exercise is about comfort and strength.',
+      },
+      {
+        q: 'What is Schroth?',
+        a: 'A scoliosis-specific exercise method that teaches you to correct your posture in three dimensions and breathe into the compressed side of your ribs. It is set for your own curve and taught one to one.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which side should I stretch or strengthen with scoliosis?',
+        a: 'It depends on where your curve sits and which way it bends, which only an X-ray shows clearly. Until someone who has seen yours sets a programme, work both sides evenly rather than guessing.',
+      },
+      {
+        q: 'Can I go to the gym or lift weights with scoliosis?',
+        a: 'Most people can. Start lighter than you think, build up over weeks, keep good form, and back off if something causes sharp pain. If you have had spinal surgery, check with your surgeon before lifting.',
+      },
+      {
+        q: 'Is yoga or pilates good for scoliosis?',
+        a: 'Both can be good general exercise for a back with a curve. Tell the instructor about your scoliosis, skip any twist or backbend that hurts, and do not expect either to change the curve itself.',
+      },
+      {
+        q: 'How big does a curve have to be to count as scoliosis?',
+        a: 'More than 10 degrees, measured on an X-ray. It turns up in about one to three in every 100 children, and most of the time no cause is found.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Idiopathic scoliosis, counted as a curve of more than 10 degrees, is found in about one to three in every 100 children, in roughly equal numbers of boys and girls.',
+        source: 'Janicki & Alman (2007), Paediatrics & Child Health',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2532872/',
+      },
+      {
+        claim:
+          'Most people with scoliosis can do most activities, including exercise and sport, and general exercise should not be avoided unless a doctor advises otherwise. It is not clear whether back exercises improve the curve, and scoliosis tends to stay the same after growth stops.',
+        source: 'NHS, "Scoliosis" (page last reviewed 12 April 2023)',
+        url: 'https://www.nhs.uk/conditions/scoliosis/',
+      },
+      {
+        claim:
+          'For adults with scoliosis, activities that strengthen and stretch the back may help reduce pain, the type of exercise matters less than keeping the back moving, and back exercises taught by a physiotherapist are unlikely to improve the curve but may help with pain.',
+        source: 'NHS, "Scoliosis" adults page (page last reviewed 12 April 2023)',
+        url: 'https://www.nhs.uk/conditions/scoliosis/treatment-in-adults/',
+      },
+      {
+        claim:
+          'Scoliosis-specific exercises should be individualised to the patient, curve pattern and phase of care, and taught one to one. General sport and school physical education should continue, including during brace wear, with caution for contact or highly dynamic sports in a brace and restrictions on spine-mobilising competitive sports when a curve is at high risk of progressing.',
+        source: 'Negrini et al. (2018), 2016 SOSORT guidelines, Scoliosis and Spinal Disorders',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5795289/',
+      },
+    ],
     draft: false,
   },
   {
@@ -3453,13 +3546,118 @@ export const posts: Post[] = [
     draft: false,
   },
   {
-    slug: 'sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep',
-    title: 'Sleeping Well, Waking Better: The Key to Spinal Health and Quality Sleep',
+    // Rewritten 2026-12-10 (schedule pc066). First rewritten in place under its legacy Wix slug
+    // (sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep); moved the same day
+    // to `sleeping-position` after review, with both old URLs 301ing here via RENAMED_POSTS in
+    // redirects.ts. Slug choice (Ubersuggest MY, 2026-12-10): "sleeping position" 1,300/mo
+    // (SD 52) and "sleeping positions" 1,300 are the head terms, and "good sleeping position" 880
+    // and "best sleeping position" 880 (SD 43) both contain it, so the root phrase covers every
+    // variant and survives a later title switch from "Good" to "Best". Ranking slugs in MY are
+    // the same shape: sleepfoundation.org/sleeping-positions, healthline.com/.../
+    // best-sleeping-position, siloamhospitals.com/.../the-good-sleeping-position. Same pattern as
+    // stiff-neck and neck-hump. Also trimmed the same day from about 2,440 words with 4 visual
+    // blocks to about 1,470 (1,180 rendered) with 7: mattress, heat and habit sections merged,
+    // back pain and sciatica merged. The 2023 body was a mattress brand promotion with a discount code; none of it survives, and no
+    // brand or product is named. Targets "good sleeping position" (880/mo, SD 45, informational)
+    // with "proper sleeping position" (260/mo, 320 to 390 in recent months), "best sleeping
+    // position for back pain" (170), "good sleeping position for back pain" (170), "sleeping
+    // position back pain" (260) and "sciatica sleeping position" (140) as supporting sections
+    // (Ubersuggest MY, locId 2458, 2026-12-10). "sleeping position" 1,300 and "best sleeping
+    // position" 880 are close variants. Also takes the sleeping half of dropped pc048 (the
+    // forward head posture post links here from its body). The Malaysian SERP (2026-12-10) is an
+    // AI Overview, People Also Ask, videos, short videos, forums and one thin US lien-directory
+    // article; the back pain and sciatica variants are US and Canadian clinic and pillow-shop
+    // pages. None covers getting in and out of bed, changing a habit, floor mattresses or our
+    // heat, or says when position is not the cause. Pillow height is left to
+    // best-pillow-for-neck-pain (pc065) and linked. Three new illustrations
+    // (sleeping-position-*.webp) made 2026-12-10 with Higgsfield (auto, GPT Image 2.6) from the
+    // pc065 hero as reference, so it is the same character; the neck section reuses pc065's
+    // back-sleeper figure, the sciatica section pc042's slipped-disc side-lying figure and the
+    // habit section pc065's bolster figure. AI art, so no alt carries the Cheras modifier. No
+    // GSC data for the old URL in the last 90 days. No research narration (checked by hand; the
+    // December guard keys on datePublished). Not yet reviewed by Valerie; no lastReviewed.
+    slug: 'sleeping-position',
+    title: 'Good Sleeping Position for Back Pain, Neck and Sciatica',
     description:
-      'How sleep position, pillow height and mattress choice affect your spine, plus practical fixes for waking with a stiff neck or an aching lower back.',
+      'A good sleeping position keeps your spine in line. The best positions for back pain, sciatica and neck pain, where your pillows go, and how to change yours.',
     datePublished: '2023-05-31',
+    dateModified: '2026-12-10',
     author: 'Persistence Chiropractic Care',
-    linksTo: 'neck-pain',
+    linksTo: 'back-pain',
+    heroImage: {
+      src: '/img/sleeping-position-side-knees.webp',
+      alt: 'Illustration of a woman asleep on her side on a bed, knees slightly bent with a pillow between them and her head level on a single pillow',
+    },
+    keyTakeaways: [
+      {
+        q: 'What is a good sleeping position?',
+        a: 'One that keeps your head, shoulders and hips roughly in line, so your neck and lower back are not twisted or sagging, and lets you wake without new stiffness. For most people that is on the side or the back, with pillows in the right places.',
+      },
+      {
+        q: 'What is the best sleeping position for back pain and sciatica?',
+        a: 'On your side with your knees slightly bent and a pillow between them, or on your back with a pillow under your knees. With sciatica, keep the painful leg on top, and change position if pain spreads further down the leg.',
+      },
+      {
+        q: 'Is sleeping on your stomach bad for your back and neck?',
+        a: 'It is the hardest position on the neck, because your head is turned to one side for hours, and it can let the lower back sink. If you cannot give it up, use a very thin head pillow and a flat pillow under your hips.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is it better to sleep on your left or right side?',
+        a: 'For your back and neck, either side is fine. If one shoulder or hip is sore, lie on the other one. In pregnancy, from 28 weeks, go to sleep on either your left or right side rather than your back.',
+      },
+      {
+        q: 'Is a firm mattress or the floor better for your back?',
+        a: 'For most backs a medium-firm mattress works best. Too soft and your hips sink; too firm, and a side sleeper\'s shoulder and hip take all the pressure. Sleeping on the floor suits some back sleepers, but side sleepers often ache on a hard surface. If your mattress is comfortable and not sagging, there is no need to move to the floor.',
+      },
+      {
+        q: 'How many pillows should I sleep with?',
+        a: 'One under your head at the right height, plus one where your position needs it: between your knees on your side, under your knees on your back, or under your hips on your front. Stacking extra pillows under your head usually makes it too high.',
+      },
+      {
+        q: 'Can a chiropractor help if I keep waking up sore?',
+        a: 'A chiropractor can assess how your spine moves, look at your sleeping position, pillow and daytime habits, and suggest adjustments and exercises where they suit you. Changing how you sleep still takes effort at home, so we do not promise a sore-free morning from visits alone.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Adults wearing accelerometers at home spent about 54 percent of their time in bed on their side, 38 percent on their back and 7 percent on their front, and shifted position about 1.6 times an hour. The side position became more common with age.',
+        source: 'Skarpsno, Mork, Nilsen & Holtermann (2017), Nature and Science of Sleep',
+        url: 'https://doi.org/10.2147/NSS.S145777',
+      },
+      {
+        claim:
+          'A scoping review of sleep posture and waking spinal symptoms found that side lying was generally protective against waking pain and stiffness, while noting there were too few high-quality studies to answer the question firmly.',
+        source: 'Cary, Briffa & McKenna (2019), BMJ Open',
+        url: 'https://doi.org/10.1136/bmjopen-2018-027633',
+      },
+      {
+        claim:
+          'Adults who woke with neck symptoms spent more time in provocative sleep postures, changed posture more often and reported poorer sleep quality than adults without waking symptoms.',
+        source: 'Cary, Jacques & Briffa (2021), PLoS One',
+        url: 'https://doi.org/10.1371/journal.pone.0260582',
+      },
+      {
+        claim:
+          'A systematic review of controlled mattress trials concluded that a medium-firm, custom inflated (self-adjusted) mattress was optimal for sleep comfort, sleep quality and spinal alignment.',
+        source: 'Radwan et al. (2015), Sleep Health',
+        url: 'https://doi.org/10.1016/j.sleh.2015.08.001',
+      },
+      {
+        claim:
+          'Going to sleep on your back after 28 weeks of pregnancy may increase the risk of stillbirth; the safest position to fall asleep in is on your side, left or right, and if you wake on your back, turn onto your side again.',
+        source: 'NHS, "Preventing stillbirth" (page last reviewed 24 April 2024)',
+        url: 'https://www.nhs.uk/conditions/stillbirth/prevention/',
+      },
+      {
+        claim:
+          'Back pain with numbness or weakness in both legs, loss of feeling around the genitals or anus, or bladder or bowel changes needs emergency care.',
+        source: 'NHS, "Back pain" (page last reviewed 5 March 2026)',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+    ],
     draft: false,
   },
   {
@@ -3487,32 +3685,238 @@ export const posts: Post[] = [
       'Merged into /what-to-expect on 2026-11-09 (pc054): it was splitting the first-visit queries with that page. Both its /post/ and /blog/ URLs 301 there via MERGED_POSTS in redirects.ts.',
   },
   {
-    slug: 'are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say',
-    title: "Are House Chores a Pain in the Back? Here's What Chiropractors Say.",
+    // Rewritten 2026-12-10 (schedule pc068) in place under its legacy Wix slug, same as pc055
+    // and pc066: keep the slug byte-identical and add no redirect. The 2025 body (nerve
+    // interference framing, a Panasonic laundry video that never migrated, a Zoom workshop as a
+    // reference) is gone. Retargeted from "back pain from lifting" (10/mo) to "pulled back
+    // muscle" (170/mo, SD 30, informational), with "pulled muscle in back" 170, "back muscle
+    // strain" 210 (SD 29), "lower back muscle strain pain" 210, "back strain" 210 (SD 51),
+    // "lower back muscle strain" 110, "proper lifting technique" 50, "lower back strain" 50,
+    // "safe lifting techniques" 20, "back pain from lifting" 10, "lower back pain after
+    // lifting" 10, "how to lift properly" 10 as sections. Chores terms measure 0 ("back pain
+    // from housework", "back pain after mopping", "back pain after carrying baby") or 10
+    // ("lower back pain after cleaning") (Ubersuggest MY, locId 2458, 2026-12-10). The Post
+    // type has no targetKeyword field, so the target lives here and in content-schedule.md.
+    // No other page owns strain or lifting: /conditions/back-pain lists lifting only as a cause.
+    // MY SERP (Ubersuggest, collected 2026-12-04): AI Overview, PAA, forums, then Cleveland
+    // Clinic, HealthPartners, NHS, Johns Hopkins, GoodRx, Spine-health; no Malaysian page and
+    // none covers lifting at home (gas tank, kids, laundry, the Raya/CNY clean). GSC, 180 days
+    // to 2026-12-10: 25 impressions, 0 clicks, all chores queries ("why does folding laundry
+    // hurt my back", "why does washing dishes hurt my back", "lower back pain after cleaning"),
+    // kept as a chores section. Three new illustrations (lifting-laundry-basket,
+    // chores-groceries-both-hands, chores-mopping-upright) made 2026-12-10 with Higgsfield
+    // (auto, GPT Image 2.6) from the pc066 side-sleeper as style reference, so no Cheras
+    // modifier in the alt. The old stock cover stays on disk: physiotherapy-house-call uses it.
+    // Moved 2026-12-10 from the Wix slug are-house-chores-a-pain-in-the-back-here-s-what-
+    // chiropractors-say (RENAMED_POSTS in redirects.ts 301s both old URLs here). Slug is the
+    // primary keyword: the MY SERPs for "pulled back muscle" and "back muscle strain" share
+    // Cleveland Clinic at #1 plus HealthPartners (/blog/pulled-back-muscle/), Alberta and
+    // myspinedoc, so one page serves both; the title carries "(Back Strain)" for that side.
+    // Cut the same day from about 2,900 words and 12 H2s to about 1,200 and 6 after user
+    // review ("too many words, not enough visuals"). pulled-muscle-map-back/-leg are the
+    // hip-map-lower-back/-sciatica illustrations padded to square for PostFigurePair. No
+    // longer a legacy slug, so the content guards run on it. Not yet reviewed by Valerie, so
+    // no lastReviewed.
+    slug: 'pulled-back-muscle',
+    title: 'Pulled Back Muscle (Back Strain): What to Do and How to Lift',
     description:
-      'Mopping, laundry, lifting groceries and reaching overhead all load the back in ways people underestimate. How to avoid strain during everyday chores.',
+      'Pulled a back muscle lifting groceries, laundry or your child? What to do in the first days, how long a back strain takes, how to lift and when to get checked.',
     datePublished: '2025-05-07',
+    dateModified: '2026-12-10',
     author: 'Persistence Chiropractic Care',
     linksTo: 'back-pain',
-    // Licensed stock carried over from the original Wix post cover, not clinic photography
-    // or a real patient, so no local modifier in the alt.
     heroImage: {
-      src: '/img/post-house-chores.webp',
-      alt: 'Woman kneeling and resting her head on a pile of laundry beside a laundry basket',
+      src: '/img/lifting-laundry-basket.webp',
+      alt: 'Illustration of a woman seen from the side lifting a full laundry basket, feet apart, hips and knees slightly bent and the basket held close against her waist',
     },
+    keyTakeaways: [
+      {
+        q: 'What should I do after pulling a back muscle lifting?',
+        a: 'Keep moving gently with short walks and light everyday activity, and use heat or a wrapped ice pack for comfort. Skip heavy lifting for the first few days and avoid long spells in bed. A pharmacist can suggest a painkiller that suits you.',
+      },
+      {
+        q: 'How long does a pulled back muscle take to heal?',
+        a: 'Most feel clearly better within one to two weeks and settle within a few weeks. A stiff, careful feeling when you bend can last a little longer. Pain that is not improving after a week or two is worth having checked.',
+      },
+      {
+        q: 'What is the proper way to lift something heavy?',
+        a: 'Get close with your feet apart, bend a little at the hips, knees and back, hug the load near your waist, lift smoothly and turn with your feet rather than twisting. If it is more than you can easily manage, split it, slide it or get help.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I use heat or ice for a pulled back muscle?',
+        a: 'Either is fine, so use whichever feels better. Many people prefer a wrapped ice pack for 10 to 15 minutes in the first day or two and heat for stiffness and spasm after that. Never put either straight on your skin, and do not fall asleep on a heat pad.',
+      },
+      {
+        q: 'Can I go to work with a pulled back muscle?',
+        a: 'Usually, yes. Desk work is fine if you get up every 30 minutes or so. A physical job may need lighter duties for a few days, but staying off work for weeks rarely helps a back strain recover.',
+      },
+      {
+        q: 'Should I wear a back support belt when lifting?',
+        a: 'A belt can make a sore back feel more secure for a few days. Wearing one all the time is unlikely to prevent another strain and can leave you leaning on it. Building strength and lifting with the load close to your body do more.',
+      },
+      {
+        q: 'Can a chiropractor help with a pulled back muscle?',
+        a: 'Most strains settle with movement and time, so you may not need any care at all. If yours is slow to improve, keeps coming back, or you are not sure it is a strain, a chiropractor can assess it, check for warning signs, and use adjustments, soft tissue work and exercises where they suit you.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'A basic safe lift: plan the lift, keep the load close to the waist with the heaviest side next to the body, adopt a stable position with the feet apart, start with a slight bend of the back, hips and knees rather than a full stoop or a deep squat, avoid twisting or leaning sideways, move smoothly, and do not handle more than you can easily manage.',
+        source: 'UK Health and Safety Executive, "Manual handling at work: How to handle and lift loads"',
+        url: 'https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm',
+      },
+      {
+        claim:
+          'A systematic review with meta-analysis found no evidence that lumbar flexion during lifting was a risk factor for the onset or persistence of low back pain.',
+        source: 'Saraceni et al. (2020), Journal of Orthopaedic and Sports Physical Therapy',
+        url: 'https://doi.org/10.2519/jospt.2020.9218',
+      },
+      {
+        claim:
+          'A clinical commentary argued that squat lifting has not been shown to prevent low back pain better than stoop lifting, and that lifting technique should suit the person and the task.',
+        source: 'Washmuth, McAfee & Bickel (2022), International Journal of Sports Physical Therapy',
+        url: 'https://doi.org/10.26603/001c.30023',
+      },
+      {
+        claim:
+          'Advice and training on manual handling technique, with or without lifting aids, did not prevent back pain in workers compared with no intervention or other interventions.',
+        source: 'Verbeek et al. (2011), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD005958.pub3',
+      },
+      {
+        claim:
+          'For acute low back pain, people advised to stay active had slightly less pain and better function than people advised to rest in bed.',
+        source: 'Dahm et al. (2010), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD007612.pub2',
+      },
+      {
+        claim:
+          'Back pain usually improves within a few weeks, and a pulled muscle (strain) is a common cause. Staying active, anti-inflammatory painkillers where suitable, and ice or heat packs wrapped in a towel can help; paracetamol on its own is not recommended for back pain. Back pain with weakness or numbness in both legs, loss of feeling around the genitals or anus, or bladder or bowel changes needs emergency care.',
+        source: 'NHS, "Back pain"',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+    ],
     draft: false,
   },
   {
-    slug: 'health-benefits-of-ergonomic-chairs',
-    title: 'Health Benefits of Ergonomic Chairs: Why You Need One',
+    // Rewritten 2026-12-10 (schedule pc067) as a choose-and-set-up guide, and published: it
+    // was held as a draft because the Wix body was a promo for a furniture retailer with the
+    // expired code PCC2023 and a video that never migrated. All of that is gone. Takes the
+    // intent of dropped pc049 (office workers). "ergonomic chair" is 6,600/mo but transactional
+    // (SD 11); "ergonomic office chair" 1,900, "ergonomic chair malaysia" 880 (commercial),
+    // "best ergonomic chair" 260, "mesh chair" 210, "lumbar support chair" 140, "ergonomic
+    // chair for back pain" 70, "ergonomic sitting posture" 70, "office chair for back pain" 30,
+    // "best chair for back pain" 20, "how to choose ergonomic chair" 10, "ergonomic chair setup"
+    // 10 (Ubersuggest MY, locId 2458, 2026-12-10). The Malaysian SERP is shop category pages
+    // plus shop-written buying guides, each ending in its own chairs, Reddit and one US review
+    // site. Angle: what a clinic can say neutrally that a shop cannot: fit before features,
+    // mesh vs foam in our heat, a nine-step setup with desk and screen, a showroom test, budget
+    // tiers by feature with rough RM ranges seen in shops in late 2026, and when a chair is not
+    // the answer. No brand named, the clinic's lucky draw chair included. linksTo moved from
+    // neck-pain to posture-correction, whose qualifier covers workstation setup. Two Higgsfield
+    // illustrations (ergonomic-chair-*.webp, gpt_image_2_6, 2026-12-10), so no Cheras modifier
+    // in the alt. No research narration. Not yet reviewed by Valerie, so no lastReviewed.
+    //
+    // Same day, after the user's review: moved from the legacy Wix slug
+    // health-benefits-of-ergonomic-chairs to the head-term slug `ergonomic-chair`
+    // (RENAMED_POSTS in redirects.ts 301s both old URLs here). Every supporting query contains
+    // "ergonomic chair", the /blog/ path already signals a guide on a SERP of shop category
+    // pages, and guide qualifiers ("how to choose", "setup", "guide") measure 10/mo each. Body
+    // cut from about 2,500 to about 1,250 words and made visual-first: budget tiers moved to an
+    // FAQ, mesh vs foam folded into the feature list, showroom test trimmed to four checks, the
+    // bottom-line recap dropped. Hero redrawn so the top of the monitor sits at or slightly
+    // below eye level, matching the setup step; new dining-table stopgap illustration
+    // (ergonomic-chair-dining-table.webp, gpt_image_2_6, 2026-12-10).
+    slug: 'ergonomic-chair',
+    title: 'Ergonomic Chair Guide: How to Choose and Set One Up',
     description:
-      'What actually matters in an ergonomic chair if you sit at a desk all day: seat depth, lumbar support, armrest height, and what is just marketing.',
+      'How to choose an ergonomic chair that fits you and set it up at your desk: seat height and depth, lumbar support, mesh in Malaysian heat, and budgets.',
     datePublished: '2023-01-30',
+    dateModified: '2026-12-10',
     author: 'Persistence Chiropractic Care',
-    linksTo: 'neck-pain',
-    draft: true,
-    holdReason:
-      'Body is largely a promo for a third-party brand and carries expired discount code PCC2023, plus "watch the video" references to a video that did not migrate. Strip the promo and the dead code before publishing.',
+    linksTo: 'posture-correction',
+    heroImage: {
+      src: '/img/ergonomic-chair-setup.webp',
+      alt: 'Illustration of a woman seen from the side sitting at a desk on a black mesh office chair, feet flat on the floor and back against the backrest, typing with her forearms level beside the armrests, the top of the monitor at or slightly below her eye level',
+    },
+    keyTakeaways: [
+      {
+        q: 'What should I look for in an ergonomic chair?',
+        a: 'Adjustable seat height and seat depth, lumbar support you can move up and down, a backrest that reclines with tension you can set, and armrests that go low enough for your shoulders to relax. A mesh back suits most Malaysian homes. Each range has to fit your body, so sit in the chair before you buy it.',
+      },
+      {
+        q: 'How do you set up an ergonomic chair?',
+        a: 'Seat height first, so your feet are flat and your knees are about level with your hips. Then seat depth, leaving two to three fingers behind your knees, lumbar support in the small of your back, recline tension, and armrests just under your forearms. Then bring the keyboard and screen to you.',
+      },
+      {
+        q: 'Can an ergonomic chair fix back pain?',
+        a: 'Not on its own. A chair that fits can make sitting more comfortable, but getting up every 30 to 45 minutes matters as much as the chair. Pain that spreads into a leg or arm, keeps coming back or lasts more than a few weeks is worth having checked.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is an ergonomic chair worth it?',
+        a: 'If you sit for several hours most days, a chair that fits you is usually worth it, because you use it more than almost anything else you own. It is worth much less if it is never adjusted. For an hour or two a day, a decent basic chair with a cushion behind your lower back may be enough.',
+      },
+      {
+        q: 'How much should I spend on an ergonomic chair in Malaysia?',
+        a: 'Enough to get the adjustments your body needs. In Malaysian shops in late 2026, chairs under about RM500 often leave out seat depth adjustment and armrests that go low enough. Roughly RM500 to RM1,500 usually covers everything most people need if they sit for six hours or more on workdays. Above that, the extra mostly buys sturdier parts, finer adjustment and a longer warranty.',
+      },
+      {
+        q: 'Do I need an ergonomic chair with a headrest?',
+        a: 'Only if you lean back during the day, for calls, reading or a short rest. While typing you sit forward and your head should not be on it. If you rarely recline, skip the headrest and spend the money on a better seat and lumbar support.',
+      },
+      {
+        q: 'Are gaming chairs good for your back?',
+        a: 'Some are, many are not. The racing seat style often has fixed side bolsters, no seat depth adjustment, and loose lumbar and neck pillows that end up in the wrong place. Judge a gaming chair by the same adjustments as any other chair.',
+      },
+      {
+        q: 'How long does it take to get used to a new ergonomic chair?',
+        a: 'A few days to a couple of weeks. A chair that supports you differently can feel odd at first. If something still presses or aches after two weeks, adjust it again before deciding the chair does not suit you.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'A chair backrest should have a height-adjustable lumbar support that fits into the small of the back; the seat is at the right height when the whole sole of the foot rests on the floor; and the seat pan should support most of the thigh without touching the back of the knee.',
+        source: 'US Occupational Safety and Health Administration (OSHA), Computer Workstations eTool: Chairs',
+        url: 'https://www.osha.gov/etools/computer-workstations/components/chairs',
+      },
+      {
+        claim:
+          'A reclining backrest lets some of the upper body weight transfer to the chair, and tilt tension should let the user lean back with minimal effort while still supporting the back.',
+        source: 'Department of Occupational Safety and Health Malaysia, Guidelines on Occupational Safety and Health for Seating at Work 2024',
+        url: 'https://dosh.gov.my/wp-content/uploads/2025/12/On-Occupational-Safety-And-Health-For-Seating-At-Work-2024-kecik.pdf',
+      },
+      {
+        claim:
+          'Preferred lumbar support height and protrusion vary with age, sex, body size, posture and personal preference, and no specific lumbar depth is recommended. Sitting for long periods can lead to discomfort, so seated workers should be able to change position, stand up, move around and take short breaks.',
+        source: 'Department of Occupational Safety and Health Malaysia, Guidelines on Occupational Safety and Health for Seating at Work 2024 (sections 6.4, 7.1.4 and 7.5.2)',
+        url: 'https://dosh.gov.my/wp-content/uploads/2025/12/On-Occupational-Safety-And-Health-For-Seating-At-Work-2024-kecik.pdf',
+      },
+      {
+        claim:
+          'Office workers who received a highly adjustable chair together with office ergonomics training had less build-up of musculoskeletal symptoms over the workday after 12 months; training alone did not reduce that build-up.',
+        source: 'Amick et al. (2003), Spine',
+        url: 'https://doi.org/10.1097/01.brs.0000099740.87791.f7',
+      },
+      {
+        claim:
+          'A review of 41 systematic reviews found no consensus that spinal postures or physical exposures such as sitting, standing or bending cause low back pain; associations were reported, but not causation.',
+        source: 'Swain, Pan, Owen, Schmidt & Belavy (2020), Journal of Biomechanics',
+        url: 'https://doi.org/10.1016/j.jbiomech.2019.08.006',
+      },
+      {
+        claim:
+          'Malaysia has high humidity: the average daily maximum relative humidity varies little from place to place and is over 94%.',
+        source: 'Malaysian Meteorological Department (MetMalaysia), "Climate of Malaysia"',
+        url: 'https://www.met.gov.my/en/pendidikan/iklim-malaysia/',
+      },
+    ],
+    draft: false,
   },
   {
     slug: 'chiropractic-care-a-fresh-perspective-on-migraine-relief',
@@ -3522,7 +3926,9 @@ export const posts: Post[] = [
     datePublished: '2024-12-09',
     author: 'Kee Shan Lim',
     linksTo: 'migraine',
-    draft: false,
+    draft: true,
+    holdReason:
+      'Merged into /conditions/migraine on 2026-12-10 (pc069): the post had 15 impressions in six months, the migraine relief SERP is held by Mayo, NHS, Pantai and Healthline, and home-relief readers are not chiropractic patients. The condition page carries the searches worth having. Both its /post/ and /blog/ URLs 301 there via MERGED_POSTS in redirects.ts.',
   },
 ]
 

@@ -719,9 +719,10 @@ export const conditions: Condition[] = [
       'Scoliosis assessment and chiropractic management in Cheras, Maluri. Postural analysis, X-ray review and conditioning programmes for teens and adults.',
     // Refreshed 2026-10-12 (schedule pc034): scoliosis vs pelvic curve vs uneven shoulders
     // table with body maps, cause illustrations, a posture FAQ and a link to shoulder
-    // imbalance. Not linked to the legacy scoliosis post, whose migrated Wix copy has not been
-    // checked against the promissory-claims rules. Title and targetKeyword unchanged: GSC was
-    // disconnected.
+    // imbalance. Title and targetKeyword unchanged: GSC was disconnected. The legacy scoliosis
+    // post was rewritten 2026-12-10 (pc070) as the "scoliosis exercises" post and is now linked
+    // from the exercise FAQ below; it was unlinked until then because its Wix copy carried
+    // outcome claims.
     targetKeyword: 'scoliosis treatment malaysia',
     related: ['shoulder-imbalance', 'back-pain', 'neck-pain'],
     helpedBy: ['physiotherapy', 'chiropractic-care'],
@@ -800,7 +801,10 @@ export const conditions: Condition[] = [
       },
       {
         q: 'Is exercise safe with scoliosis?',
-        a: 'For most people, staying active is helpful, and general conditioning tends to be better tolerated than avoiding movement. What is appropriate depends on your curve and your symptoms, so the programme is set after assessment rather than from a template. If you are under orthopaedic care or wearing a brace, bring that guidance with you.',
+        a: 'For most people, staying active is helpful, and general conditioning tends to be better tolerated than avoiding movement. What is appropriate depends on your curve and your symptoms, so the programme is set after assessment rather than from a template. If you are under orthopaedic care or wearing a brace, bring that guidance with you. Our guide to scoliosis exercises has gentle moves to start with.',
+        // Added 2026-12-10 (pc070), after Valerie's 2026-10-19 review: one closing sentence
+        // linking the retargeted exercise post. The rest of the answer is unchanged.
+        links: [{ phrase: 'scoliosis exercises', href: '/blog/scoliosis-exercises' }],
       },
     ],
     keyTakeaways: [
@@ -1211,6 +1215,12 @@ export const conditions: Condition[] = [
       {
         q: 'Can taking painkillers often make headaches worse?',
         a: 'It can. Medication overuse headache is a recognised condition in which regular use of headache medicines, on 10 or 15 or more days a month for over three months depending on the medicine, keeps the headaches going. If you are taking something for headaches on most days, raise it with your doctor rather than cutting down on your own.',
+      },
+      {
+        // Added 2026-12-10 (pc069), when the legacy migraine relief post was merged into this
+        // page: the one piece of it worth keeping. Not yet reviewed by Valerie.
+        q: 'What can I do at home when a migraine starts?',
+        a: 'Act early. Take whatever your doctor or pharmacist has advised as soon as the headache begins, then rest somewhere dark and quiet with a cold pack and some water. Sleep often ends an attack. If you need painkillers on more than two days a week, see your doctor about medicine to prevent attacks.',
       },
     ],
     /**

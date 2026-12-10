@@ -21,7 +21,10 @@
 
 export type Redirect = { source: string; destination: string; statusCode: 301 }
 
-/** Blog posts keep their slug byte-identical; only the prefix changes. */
+/**
+ * Blog posts keep their slug byte-identical; only the prefix changes. The exceptions are
+ * RENAMED_POSTS below, which keep their old slug here (it is still a Wix URL that must resolve).
+ */
 export const LEGACY_POST_SLUGS = [
   'a-deeper-understanding-of-scoliosis',
   'chiropractic-care-through-the-stages-of-a-woman-s-life',
@@ -162,9 +165,10 @@ export const LEGACY_PAGE_URLS = [
  * Order matters: Next applies the first matching rule, so these must precede the wildcard.
  * Keep in sync with `draft: true` entries in lib/posts.ts — content.test.ts enforces it.
  */
+// health-benefits-of-ergonomic-chairs left this list on 2026-12-10 (pc067): rewritten and
+// published, then moved to /blog/ergonomic-chair the same day (see RENAMED_POSTS below).
 export const HELD_POST_SLUGS = [
   'blog-boost-your-bone-health-webinar',
-  'health-benefits-of-ergonomic-chairs',
 ] as const
 
 const HELD_POST_REDIRECTS: Redirect[] = HELD_POST_SLUGS.map((slug) => ({
@@ -186,7 +190,39 @@ const HELD_POST_REDIRECTS: Redirect[] = HELD_POST_SLUGS.map((slug) => ({
  */
 export const MERGED_POSTS: Record<string, string> = {
   'what-to-expect-when-going-to-the-chiropractor-for-the-first-time': '/what-to-expect',
+  // 2026-12-10 (pc069): 15 impressions in six months on the old post, while
+  // /conditions/migraine held the chiropractic migraine queries (207 impressions). A
+  // home-relief retarget was tried and dropped: that SERP belongs to Mayo, NHS, Pantai and
+  // Healthline, and its readers are not chiropractic patients.
+  'chiropractic-care-a-fresh-perspective-on-migraine-relief': '/conditions/migraine',
 }
+
+/**
+ * Legacy posts rewritten for a new keyword and moved to a short keyword slug (old slug ->
+ * new slug). The post lives in lib/posts.ts under the NEW slug only. Both the Wix /post/<old>
+ * URL and the rebuild's /blog/<old> URL 301 straight to /blog/<new>, ahead of the wildcard,
+ * so neither takes a chained hop through /blog/<old>. Every internal link must use the new
+ * slug. content.test.ts checks the map against LEGACY_POST_SLUGS and lib/posts.ts.
+ *
+ * Added 2026-12-10 for the Month 4 legacy refreshes (pc066, pc067, pc068, pc070): each old
+ * URL had 15 to 70 impressions in six months, so a keyword slug cost almost nothing.
+ */
+export const RENAMED_POSTS: Record<string, string> = {
+  'sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep': 'sleeping-position',
+  // pc070: retargeted to "scoliosis exercises" (590/mo MY), the house *-exercises slug.
+  'a-deeper-understanding-of-scoliosis': 'scoliosis-exercises',
+  // pc068: retargeted to "pulled back muscle" (170/mo MY), the post's primary keyword.
+  'are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say': 'pulled-back-muscle',
+  // pc067: the head term "ergonomic chair" (6,600/mo MY), which every supporting query contains.
+  'health-benefits-of-ergonomic-chairs': 'ergonomic-chair',
+}
+
+const RENAMED_POST_REDIRECTS: Redirect[] = Object.entries(RENAMED_POSTS).flatMap(
+  ([oldSlug, newSlug]) => [
+    { source: `/post/${oldSlug}`, destination: `/blog/${newSlug}`, statusCode: 301 as const },
+    { source: `/blog/${oldSlug}`, destination: `/blog/${newSlug}`, statusCode: 301 as const },
+  ],
+)
 
 const MERGED_POST_REDIRECTS: Redirect[] = Object.entries(MERGED_POSTS).flatMap(
   ([slug, destination]) => [
@@ -208,6 +244,7 @@ export const redirects: Redirect[] = [
   ...PAGE_REDIRECTS,
   ...HELD_POST_REDIRECTS,
   ...MERGED_POST_REDIRECTS,
+  ...RENAMED_POST_REDIRECTS,
   POST_REDIRECT,
 ]
 

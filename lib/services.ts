@@ -1322,6 +1322,12 @@ export const services: Service[] = [
       {
         q: 'Do you see non-athletes, and weekend or desk injuries?',
         a: 'Yes. A tweaked back from lifting, a knee that flares up on a weekend run or an overuse strain from repetitive work are all approached the same way, by assessing what happened and rebuilding the area properly. You do not have to compete at anything to be seen.',
+        links: [
+          {
+            phrase: 'A tweaked back from lifting',
+            href: '/blog/pulled-back-muscle',
+          },
+        ],
       },
       {
         q: 'Do I need a scan or X-ray before starting?',

@@ -42,17 +42,17 @@ import ChiropracticXRay from '@/content/blog/chiropractic-x-ray.mdx'
 import ChiropractorVsDoctor from '@/content/blog/chiropractor-vs-doctor.mdx'
 import MigraineVsClusterHeadache from '@/content/blog/migraine-vs-cluster-headache.mdx'
 import ChiropracticVsMassage from '@/content/blog/chiropractic-vs-massage.mdx'
-import ADeeperUnderstandingOfScoliosis from '@/content/blog/a-deeper-understanding-of-scoliosis.mdx'
-import AreHouseChores from '@/content/blog/are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say.mdx'
+import ScoliosisExercises from '@/content/blog/scoliosis-exercises.mdx'
+import PulledBackMuscle from '@/content/blog/pulled-back-muscle.mdx'
 import BoneHealthWebinar from '@/content/blog/blog-boost-your-bone-health-webinar.mdx'
 import MigraineRelief from '@/content/blog/chiropractic-care-a-fresh-perspective-on-migraine-relief.mdx'
 import TiRatanaCharityTalk from '@/content/blog/chiropractic-care-charity-talk-for-ti-ratana-welfare.mdx'
 import CareForAthletes from '@/content/blog/chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries.mdx'
 import StagesOfAWomansLife from '@/content/blog/chiropractic-care-through-the-stages-of-a-woman-s-life.mdx'
 import DereksJourney from '@/content/blog/derek-s-journey-with-gonstead-chiropractic-care.mdx'
-import ErgonomicChairs from '@/content/blog/health-benefits-of-ergonomic-chairs.mdx'
+import ErgonomicChair from '@/content/blog/ergonomic-chair.mdx'
 import LessPainMoreGain from '@/content/blog/less-pain-more-gain-with-regular-chiropractic-care.mdx'
-import SleepingWell from '@/content/blog/sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep.mdx'
+import SleepingPosition from '@/content/blog/sleeping-position.mdx'
 import SpikeHigher from '@/content/blog/spike-higher-play-longer.mdx'
 import ThreeYears from '@/content/blog/three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community.mdx'
 import BeginnerYogaPosesZh from '@/content/blog/zh/beginner-yoga-poses.mdx'
@@ -102,17 +102,17 @@ export const postBodies: Record<string, ComponentType> = {
   'chiropractor-vs-doctor': ChiropractorVsDoctor,
   'migraine-vs-cluster-headache': MigraineVsClusterHeadache,
   'chiropractic-vs-massage': ChiropracticVsMassage,
-  'a-deeper-understanding-of-scoliosis': ADeeperUnderstandingOfScoliosis,
-  'are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say': AreHouseChores,
+  'scoliosis-exercises': ScoliosisExercises,
+  'pulled-back-muscle': PulledBackMuscle,
   'blog-boost-your-bone-health-webinar': BoneHealthWebinar,
   'chiropractic-care-a-fresh-perspective-on-migraine-relief': MigraineRelief,
   'chiropractic-care-charity-talk-for-ti-ratana-welfare': TiRatanaCharityTalk,
   'chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries': CareForAthletes,
   'chiropractic-care-through-the-stages-of-a-woman-s-life': StagesOfAWomansLife,
   'derek-s-journey-with-gonstead-chiropractic-care': DereksJourney,
-  'health-benefits-of-ergonomic-chairs': ErgonomicChairs,
+  'ergonomic-chair': ErgonomicChair,
   'less-pain-more-gain-with-regular-chiropractic-care': LessPainMoreGain,
-  'sleeping-well-waking-better-the-key-to-spinal-health-and-quality-sleep': SleepingWell,
+  'sleeping-position': SleepingPosition,
   'spike-higher-play-longer': SpikeHigher,
   'three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community':
     ThreeYears,

@@ -17,6 +17,7 @@ import { posts, postsFor, publishedPosts, publishedPostsFor } from './posts.ts'
 import {
   HELD_POST_SLUGS,
   MERGED_POSTS,
+  RENAMED_POSTS,
   LEGACY_PAGE_URLS,
   LEGACY_POST_SLUGS,
   redirects,
@@ -812,8 +813,58 @@ test('every redirect is a 301', () => {
 test('every legacy post slug has an index entry', () => {
   const known = new Set(posts.map((p) => p.slug))
   for (const slug of LEGACY_POST_SLUGS) {
-    assert.ok(known.has(slug), `legacy post "${slug}" is missing from lib/posts.ts`)
+    // A renamed legacy post lives under its new slug only (RENAMED_POSTS in redirects.ts).
+    const indexed = RENAMED_POSTS[slug] ?? slug
+    assert.ok(known.has(indexed), `legacy post "${slug}" is missing from lib/posts.ts as "${indexed}"`)
   }
+})
+
+/**
+ * A legacy post moved to a keyword slug (first case: the Month 4 refreshes, 2026-12-10).
+ * The old slug must be gone from lib/posts.ts, the new one live, both old URLs must 301
+ * straight to the new one ahead of the wildcard, and nothing in the repo may still link to
+ * the old /blog/ URL, which would cost every reader and crawler a redirect hop.
+ */
+test('renamed legacy posts redirect straight to their new slug and nothing links the old one', async () => {
+  const legacy = new Set<string>(LEGACY_POST_SLUGS)
+  const known = new Set(posts.map((p) => p.slug))
+  const live = new Set(publishedPosts().map((p) => p.slug))
+  const wildcardIndex = redirects.findIndex((r) => r.source === '/post/:slug')
+  for (const [oldSlug, newSlug] of Object.entries(RENAMED_POSTS)) {
+    assert.ok(legacy.has(oldSlug), `RENAMED_POSTS key "${oldSlug}" is not a legacy Wix slug`)
+    assert.ok(!(oldSlug in MERGED_POSTS), `"${oldSlug}" is both merged and renamed`)
+    assert.ok(!known.has(oldSlug), `"${oldSlug}" was renamed but lib/posts.ts still has it`)
+    assert.ok(live.has(newSlug), `renamed post "${newSlug}" is not a published post`)
+    assert.match(newSlug, /^[a-z0-9-]+$/)
+    for (const source of [`/post/${oldSlug}`, `/blog/${oldSlug}`]) {
+      const i = redirects.findIndex((r) => r.source === source)
+      assert.ok(i !== -1, `no redirect from ${source}`)
+      assert.equal(redirects[i].destination, `/blog/${newSlug}`, `${source} must 301 straight to /blog/${newSlug}`)
+      assert.ok(i < wildcardIndex, `${source} must precede the /post/:slug wildcard`)
+    }
+  }
+
+  const { readdirSync, readFileSync, statSync } = await import('node:fs')
+  const oldLinks = Object.keys(RENAMED_POSTS).map((s) => `/blog/${s}`)
+  if (oldLinks.length === 0) return
+  const offenders: string[] = []
+  const walk = (dir: URL, prefix: string) => {
+    for (const entry of readdirSync(dir)) {
+      const child = new URL(`${entry}${statSync(new URL(entry, dir)).isDirectory() ? '/' : ''}`, dir)
+      if (statSync(child).isDirectory()) walk(child, `${prefix}${entry}/`)
+      else if (/\.(ts|tsx|mdx)$/.test(entry) && !/\.test\.ts$/.test(entry)) {
+        const text = readFileSync(child, 'utf8')
+        for (const link of oldLinks) {
+          // Match the whole slug: a link followed by more slug characters is a different post.
+          if (new RegExp(`${link}(?![a-z0-9-])`).test(text)) offenders.push(`${prefix}${entry} -> ${link}`)
+        }
+      }
+    }
+  }
+  for (const dir of ['app', 'components', 'content', 'lib', 'dictionaries']) {
+    walk(new URL(`../${dir}/`, import.meta.url), `${dir}/`)
+  }
+  assert.deepEqual(offenders, [], 'internal links still point at a renamed post\'s old URL')
 })
 
 test('legacy post slugs stay byte-identical; new posts claim no /post/ redirect', () => {
@@ -958,7 +1009,14 @@ test('unconfirmed registration numbers never publish', () => {
 })
 
 test('no redirect points at a route that does not exist', () => {
-  const known = new Set([...staticRoutes, '/blog/:slug'])
+  // Merged posts point at a condition page and renamed posts at a blog post, so published
+  // condition and post paths count as routes too (a draft one would 404, so it does not).
+  const known = new Set([
+    ...staticRoutes,
+    '/blog/:slug',
+    ...conditions.filter((c) => !c.draft).map((c) => `/conditions/${c.slug}`),
+    ...publishedPosts().map((p) => `/blog/${p.slug}`),
+  ])
   for (const r of redirects) {
     const dest = r.destination.split('#')[0]
     assert.ok(known.has(dest), `redirect ${r.source} -> ${dest}, which is not a known route`)
