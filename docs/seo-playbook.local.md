@@ -15,7 +15,7 @@ Last checked: 2026-12-07
 |---|---|
 | Site | persistencechiropractic.com |
 | Languages | English by default, Chinese and Bahasa Malaysia (`AGENTS.md`, "Multilingual") |
-| Conversion | External booking on SweetPew (primary); WhatsApp (secondary). CTAs are links; there is no booking logic in the repo |
+| Conversion | WhatsApp: every CTA button opens a chat. SweetPew survives only as the "Book Now" nav link. CTAs are links; there is no booking logic in the repo |
 | Who stands behind the content | Dr. Valerie Na (founder), Dr. Kee Shan, Dr. Rynn Hoh. `lastReviewed` is set only after one of them has actually read the clinical content |
 | Regulator and banned claims | Healthcare advertising. Client-banned word: "treat" and "treatment" in any published copy, with zh/ms equivalents (`AGENTS.md`, Non-negotiables) |
 | AI training crawlers | No decision recorded. The live robots.txt on 2026-12-07 allows everything (`User-Agent: *`). Record the decision here |

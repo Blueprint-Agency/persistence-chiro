@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { sendGTMEvent } from '@next/third-parties/google'
 
-import { CTA_EVENTS, GA4_ID, GTM_ID } from '@/lib/analytics'
+import { CTA_EVENTS } from '@/lib/analytics'
 
 /**
  * "First time deal!" pop-up. Homepage only, once per browser session.
@@ -117,13 +117,11 @@ export function FirstTimeDealPopup({ href, copy }: { href: string; copy: FirstTi
   // maps hrefs) never sees it. Reported under its own event so the client can tell whether
   // the pop-up is actually sending anyone to /offers.
   const onCtaClick = () => {
-    if (GTM_ID || GA4_ID) {
-      sendGTMEvent({
-        event: CTA_EVENTS.offerPopup,
-        cta_location: window.location.pathname,
-        cta_text: copy.cta,
-      })
-    }
+    sendGTMEvent({
+      event: CTA_EVENTS.offerPopup,
+      cta_location: window.location.pathname,
+      cta_text: copy.cta,
+    })
     setOpen(false)
   }
 

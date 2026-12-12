@@ -12,7 +12,7 @@ import {
 } from 'react'
 import { sendGTMEvent } from '@next/third-parties/google'
 
-import { CTA_EVENTS, GA4_ID, GTM_ID } from '@/lib/analytics'
+import { CTA_EVENTS } from '@/lib/analytics'
 
 /**
  * TEMPORARY: Community Wellness Day pop-up (client request, 2026-12-09). Homepage only.
@@ -139,13 +139,11 @@ export function EventPopup({
 
   // Outbound to Google Forms, which ctaEventFor does not classify, so it reports itself.
   const onCtaClick = () => {
-    if (GTM_ID || GA4_ID) {
-      sendGTMEvent({
-        event: CTA_EVENTS.eventPopup,
-        cta_location: window.location.pathname,
-        cta_text: copy.cta,
-      })
-    }
+    sendGTMEvent({
+      event: CTA_EVENTS.eventPopup,
+      cta_location: window.location.pathname,
+      cta_text: copy.cta,
+    })
     setOpen(false)
   }
 

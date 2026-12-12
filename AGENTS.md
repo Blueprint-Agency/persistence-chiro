@@ -30,9 +30,12 @@ truth lives in one module; never retype it into a component.
 
 ## Booking
 
-Booking is **external** — SweetPew: `https://www.sweetpew.com/en/my/persistence-chiropratic-care`
-(their slug has a typo; it's correct as written). WhatsApp is the secondary conversion
-path. There is no booking logic in this codebase and there shouldn't be — CTAs are links.
+Booking is by **WhatsApp**: every conversion button on the site opens a WhatsApp chat
+(since 2026-07-26), and a WhatsApp tap is the conversion this site exists to produce. The one
+exception is the "Book Now" nav item, which the client asked to point at SweetPew on
+2026-08-01: `clinic.bookingUrl`, used by `mainNav()` in `lib/nav.ts` and nothing else. Its
+slug typo ("chiropratic") is SweetPew's own and is correct as written. There is no booking
+logic in this codebase and there shouldn't be — CTAs are links.
 
 ## Reference docs (read before planning work)
 
