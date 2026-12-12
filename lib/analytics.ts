@@ -6,31 +6,27 @@
  * this module is what makes it measurable. Every day without it is baseline that cannot be
  * recovered retrospectively, so it ships ahead of any further content work.
  *
- * IDs come from env vars so the repo carries no account identifiers and previews can run
- * untracked. Every integration is opt-in: with no env var set, nothing renders and no
- * third-party script loads. That keeps `npm run dev` and Vercel previews clean of real
- * analytics traffic, which would otherwise pollute the very baseline we are establishing.
+ * GTM is the only tag on the site. GA4 is configured inside the container, so a tag change
+ * needs no redeploy, and there is no direct gtag.js path: one would double-count pageviews
+ * next to the container's GA4 tag.
  *
- * Set in Vercel (Production scope only — NOT Preview, for the reason above):
- *   NEXT_PUBLIC_GTM_ID          GTM-XXXXXXX   container id
- *   NEXT_PUBLIC_GA4_ID          G-XXXXXXXXXX  only if firing GA4 directly, not via GTM
- *   NEXT_PUBLIC_GSC_VERIFICATION              Search Console meta-tag token
- *
- * Prefer GTM alone: configure GA4 inside the container so tag changes do not need a
- * redeploy. GA4_ID exists as a fallback for the case where the client wants GA4 without
- * granting GTM access.
+ * Only Vercel's production deployment loads it. Previews, `npm run dev` and local builds
+ * ship no tag, so real analytics traffic stays clean of test clicks; that traffic is the
+ * baseline KPI 2 is measured against.
  */
+
+import { isProductionDeployment } from './deployment.ts'
 
 /**
- * The clinic's live container, hard-coded as the production default so the tag works
- * without anyone setting a Vercel env var. A GTM container id is public — it ships in the
- * page source of every site that uses one — so there is nothing here to keep out of git.
- * The env var still wins if it is set, and `npm run dev` stays untracked.
+ * The clinic's live container. A GTM container id is public (it ships in the page source of
+ * every site that uses one), so it is hard-coded rather than left to a Vercel env var that
+ * someone has to remember. `NEXT_PUBLIC_GTM_ID` still overrides it.
  */
-const GTM_ID_DEFAULT = process.env.NODE_ENV === 'production' ? 'GTM-5SNV5K3J' : undefined
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-5SNV5K3J'
 
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || GTM_ID_DEFAULT
-export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID
+/** The container this build loads: `GTM_ID` on the production deployment, otherwise none. */
+export const TAG_MANAGER_ID = isProductionDeployment ? GTM_ID : null
+
 export const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION
 
 /**
@@ -38,7 +34,6 @@ export const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION
  * breaks the goal configured in the container, so treat them as fixed once live.
  */
 export const CTA_EVENTS = {
-  booking: 'booking_click',
   whatsapp: 'whatsapp_click',
   phone: 'phone_click',
   maps: 'maps_click',

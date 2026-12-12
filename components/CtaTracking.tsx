@@ -3,10 +3,10 @@
 import { useEffect } from 'react'
 import { sendGTMEvent } from '@next/third-parties/google'
 
-import { ctaEventFor, GA4_ID, GTM_ID } from '@/lib/analytics'
+import { ctaEventFor } from '@/lib/analytics'
 
 /**
- * Fires a conversion event when a visitor clicks a booking, WhatsApp, phone or maps link.
+ * Fires a conversion event when a visitor clicks a WhatsApp, phone or maps link.
  * This is what makes KPI 2 ("+10% monthly increment in CTA clicks") reportable.
  *
  * ONE delegated listener on the document, rather than handlers on each CTA. Every button
@@ -19,13 +19,11 @@ import { ctaEventFor, GA4_ID, GTM_ID } from '@/lib/analytics'
  * `closest('a')` handles clicks landing on an icon or span inside the link.
  *
  * Events go to `dataLayer` via `sendGTMEvent` (@next/third-parties), which is safe to call
- * before the container loads — the queue is replayed on init. gtag.js reads the same queue,
- * so a single push works for either the GTM or the direct-GA4 wiring.
+ * before the container loads — the queue is replayed on init. Where no container loads (a
+ * preview, `npm run dev`) the push only fills a local array that nothing reads.
  */
 export function CtaTracking() {
   useEffect(() => {
-    if (!GTM_ID && !GA4_ID) return
-
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null
       const link = target?.closest?.('a')

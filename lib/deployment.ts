@@ -30,3 +30,15 @@ export const isStagingDeployment =
 
 /** True once the build is being served from the clinic's own domain. */
 export const isCanonicalDeployment = CANONICAL_HOSTS.includes(deployHost)
+
+/** Where the production build's `*.vercel.app` aliases redirect (see `next.config.ts`). */
+export const CANONICAL_ORIGIN = 'https://www.persistencechiropractic.com'
+
+/**
+ * True only for Vercel's production deployment. Analytics is gated on it, and it fails
+ * closed: a preview, `npm run dev`, a local `next build` and any other host read false and
+ * ship no tag. `NODE_ENV` can't do this job, because it is "production" on every `next build`,
+ * previews included. Neither can `isCanonicalDeployment`, because Vercel sets
+ * `VERCEL_PROJECT_PRODUCTION_URL` on preview builds too.
+ */
+export const isProductionDeployment = process.env.VERCEL_ENV === 'production'
