@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 import { redirects as redirectRules } from "./redirects";
-import { CANONICAL_ORIGIN, isProductionDeployment } from "./lib/deployment";
 
 const nextConfig: NextConfig = {
   // .mdx so blog posts can live at app/blog/<slug>/page.mdx and get routing for free.
@@ -26,21 +25,7 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
-    // The production build is also served at its `*.vercel.app` aliases, as an indexable
-    // duplicate that loads the live GTM container. The analytics gate is decided at build
-    // time and can't tell the two hosts apart, so the aliases redirect to the real domain
-    // instead. Production only: a preview's own vercel.app URL must keep serving the preview.
-    const aliasToCanonical = isProductionDeployment
-      ? [
-          {
-            source: "/:path*",
-            has: [{ type: "host" as const, value: ".*\\.vercel\\.app" }],
-            destination: `${CANONICAL_ORIGIN}/:path*`,
-            permanent: true,
-          },
-        ]
-      : [];
-    return [...aliasToCanonical, ...redirectRules];
+    return redirectRules;
   },
 };
 
