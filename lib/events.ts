@@ -195,7 +195,7 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
     dateLabel: 'Sunday, 20 December 2026',
     timeLabel: '1pm to 4pm',
     intro:
-      'Community Wellness Day is a Christmas afternoon at our clinic in Sunway Velocity, Cheras, on Sunday 20 December 2026 from 1pm to 4pm. Make a bath bomb or a sea salt bath soak to take home, get a free spinal screening, and collect stamps for a lucky draw. Kids are welcome.',
+      'Community Wellness Day is a Christmas afternoon at our clinic in Sunway Velocity, Cheras, on Sunday 20 December 2026 from 1pm to 4pm. Make a bath bomb or a sea salt bath soak to take home, get a free spinal screening, and collect stamps for a lucky draw. Free goodies are included, and kids are welcome.',
     summary:
       'A Christmas afternoon at the clinic: a bath bomb or bath salt workshop, a free spinal screening and a lucky draw for an RM100 voucher. Kids are welcome.',
     registrationUrl: 'https://forms.gle/fzZRLEMHmT5qphMx6',
@@ -213,6 +213,7 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
     extraFacts: [
       // The workshop times live in `agenda` below (from the client's registration form).
       { label: 'Workshops', value: 'Pick one. Pay twice to join both.' },
+      { label: 'Goodies', value: 'Free goodies are included.' },
       { label: 'Kids', value: 'Welcome. A child who joins a workshop pays the same fee.' },
       {
         label: 'Lucky draw',
@@ -233,27 +234,8 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
     },
     sections: [
       {
-        heading: 'Workshop 1: Make a Christmas bath bomb with essential oils',
+        heading: 'Workshop 1: Mix a sea salt bath soak to bring home for the family',
         time: '1:15pm to 2:15pm',
-        body: 'At the bath bomb workshop you make your own bath bomb, scented with essential oils from our brand partner Young Living. Keep it for your own bath or give it away as a handmade Christmas present.',
-        points: [
-          {
-            title: 'A fragrant soak',
-            body: 'As the bath bomb fizzes and dissolves in warm water, the essential oils release their scent.',
-          },
-          {
-            title: 'A moment to unwind',
-            body: 'The gentle fizz and a scent you enjoy can make an everyday bath feel special, which is welcome in a busy December.',
-          },
-          {
-            title: 'A handmade gift',
-            body: 'Take it home to enjoy, or wrap it up for someone special this Christmas.',
-          },
-        ],
-      },
-      {
-        heading: 'Workshop 2: Mix a sea salt bath soak to bring home for the family',
-        time: '2:50pm to 3:50pm',
         body: 'At the bath salt workshop you blend sea salt with essential oils into a soak the whole family can use over the Christmas holidays, in the bath or as a foot soak.',
         points: [
           {
@@ -267,6 +249,25 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
           {
             title: 'Smoother-feeling skin',
             body: 'Some guests say their skin feels smoother after soaking.',
+          },
+        ],
+      },
+      {
+        heading: 'Workshop 2: Make a Christmas bath bomb with essential oils',
+        time: '2:50pm to 3:50pm',
+        body: 'At the bath bomb workshop you make your own bath bomb, scented with essential oils from our brand partner Young Living. Keep it for your own bath or give it away as a handmade Christmas present.',
+        points: [
+          {
+            title: 'A fragrant soak',
+            body: 'As the bath bomb fizzes and dissolves in warm water, the essential oils release their scent.',
+          },
+          {
+            title: 'A moment to unwind',
+            body: 'The gentle fizz and a scent you enjoy can make an everyday bath feel special, which is welcome in a busy December.',
+          },
+          {
+            title: 'A handmade gift',
+            body: 'Take it home to enjoy, or wrap it up for someone special this Christmas.',
           },
         ],
       },
@@ -299,14 +300,14 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
     steps: [
       'Fill in the registration form so we know you are coming.',
       'Come to the clinic at Signature 2, Sunway Velocity on Sunday 20 December. The event runs from 1pm to 4pm.',
-      'Pick Workshop 1 (bath bomb, 1:15pm to 2:15pm) or Workshop 2 (sea salt bath soak, 2:50pm to 3:50pm). Each workshop is RM10 for existing patients (T&Cs apply) and RM30 for everyone else, kids included. Pay twice to join both.',
+      'Pick Workshop 1 (sea salt bath soak, 1:15pm to 2:15pm) or Workshop 2 (bath bomb, 2:50pm to 3:50pm). Each workshop is RM10 for existing patients (T&Cs apply) and RM30 for everyone else, kids included. Pay twice to join both.',
     ],
     // Client, 2026-12-09: the free spinal screening runs the whole afternoon; the workshop
     // slots are from the registration form.
     agenda: [
       { time: '1pm to 4pm', title: 'Free spinal screening', note: 'Available all afternoon.' },
-      { time: '1:15pm to 2:15pm', title: 'Workshop 1: Bath bomb' },
-      { time: '2:50pm to 3:50pm', title: 'Workshop 2: Sea salt bath soak' },
+      { time: '1:15pm to 2:15pm', title: 'Workshop 1: Sea salt bath soak' },
+      { time: '2:50pm to 3:50pm', title: 'Workshop 2: Bath bomb' },
     ],
   },
 ]

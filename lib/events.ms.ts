@@ -23,7 +23,7 @@ export const scheduledEventsMs: readonly ScheduledEvent[] = [
     dateLabel: 'Ahad, 20 Disember 2026',
     timeLabel: '1 petang hingga 4 petang',
     intro:
-      'Hari Kesejahteraan Komuniti ialah petang Krismas di klinik kami di Sunway Velocity, Cheras, pada Ahad 20 Disember 2026 dari 1 petang hingga 4 petang. Buat bom mandian atau rendaman garam laut untuk dibawa pulang, dapatkan saringan tulang belakang percuma dan kumpul setem untuk cabutan bertuah. Kanak-kanak dialu-alukan.',
+      'Hari Kesejahteraan Komuniti ialah petang Krismas di klinik kami di Sunway Velocity, Cheras, pada Ahad 20 Disember 2026 dari 1 petang hingga 4 petang. Buat bom mandian atau rendaman garam laut untuk dibawa pulang, dapatkan saringan tulang belakang percuma dan kumpul setem untuk cabutan bertuah. Cenderamata percuma disediakan, dan kanak-kanak dialu-alukan.',
     summary:
       'Petang Krismas di klinik: bengkel bom mandian atau garam mandian, saringan tulang belakang percuma dan cabutan bertuah untuk baucar RM100. Kanak-kanak dialu-alukan.',
     registrationUrl: 'https://forms.gle/fzZRLEMHmT5qphMx6',
@@ -33,6 +33,7 @@ export const scheduledEventsMs: readonly ScheduledEvent[] = [
     ],
     extraFacts: [
       { label: 'Bengkel', value: 'Pilih satu. Bayar dua kali untuk menyertai kedua-duanya.' },
+      { label: 'Cenderamata', value: 'Termasuk cenderamata percuma.' },
       { label: 'Kanak-kanak', value: 'Dialu-alukan. Kanak-kanak yang menyertai bengkel membayar yuran yang sama.' },
       {
         label: 'Cabutan bertuah',
@@ -53,27 +54,8 @@ export const scheduledEventsMs: readonly ScheduledEvent[] = [
     },
     sections: [
       {
-        heading: 'Bengkel 1: Buat bom mandian Krismas dengan minyak pati',
+        heading: 'Bengkel 1: Campurkan rendaman garam laut untuk dibawa pulang kepada keluarga',
         time: '1:15 hingga 2:15 petang',
-        body: 'Di bengkel bom mandian, anda membuat bom mandian sendiri yang diharumkan dengan minyak pati daripada rakan jenama kami, Young Living. Simpan untuk mandian anda sendiri atau berikan sebagai hadiah Krismas buatan tangan.',
-        points: [
-          {
-            title: 'Rendaman yang harum',
-            body: 'Apabila bom mandian berbuih dan larut dalam air suam, haruman minyak pati akan terbebas.',
-          },
-          {
-            title: 'Masa untuk berehat',
-            body: 'Buih yang lembut dan bau yang anda suka boleh menjadikan mandian biasa terasa istimewa, sesuatu yang dihargai dalam bulan Disember yang sibuk.',
-          },
-          {
-            title: 'Hadiah buatan tangan',
-            body: 'Bawa pulang untuk dinikmati sendiri, atau balut sebagai hadiah untuk orang tersayang pada Krismas ini.',
-          },
-        ],
-      },
-      {
-        heading: 'Bengkel 2: Campurkan rendaman garam laut untuk dibawa pulang kepada keluarga',
-        time: '2:50 hingga 3:50 petang',
         body: 'Di bengkel garam mandian, anda mencampurkan garam laut dengan minyak pati menjadi rendaman yang boleh digunakan seisi keluarga sepanjang cuti Krismas, di dalam tab mandi atau untuk merendam kaki.',
         points: [
           {
@@ -87,6 +69,25 @@ export const scheduledEventsMs: readonly ScheduledEvent[] = [
           {
             title: 'Kulit terasa lebih lembut',
             body: 'Sesetengah tetamu berkata kulit mereka terasa lebih lembut selepas berendam.',
+          },
+        ],
+      },
+      {
+        heading: 'Bengkel 2: Buat bom mandian Krismas dengan minyak pati',
+        time: '2:50 hingga 3:50 petang',
+        body: 'Di bengkel bom mandian, anda membuat bom mandian sendiri yang diharumkan dengan minyak pati daripada rakan jenama kami, Young Living. Simpan untuk mandian anda sendiri atau berikan sebagai hadiah Krismas buatan tangan.',
+        points: [
+          {
+            title: 'Rendaman yang harum',
+            body: 'Apabila bom mandian berbuih dan larut dalam air suam, haruman minyak pati akan terbebas.',
+          },
+          {
+            title: 'Masa untuk berehat',
+            body: 'Buih yang lembut dan bau yang anda suka boleh menjadikan mandian biasa terasa istimewa, sesuatu yang dihargai dalam bulan Disember yang sibuk.',
+          },
+          {
+            title: 'Hadiah buatan tangan',
+            body: 'Bawa pulang untuk dinikmati sendiri, atau balut sebagai hadiah untuk orang tersayang pada Krismas ini.',
           },
         ],
       },
@@ -119,7 +120,7 @@ export const scheduledEventsMs: readonly ScheduledEvent[] = [
     steps: [
       'Isi borang pendaftaran supaya kami tahu anda akan datang.',
       'Datang ke klinik di Signature 2, Sunway Velocity pada Ahad 20 Disember. Acara berlangsung dari 1 petang hingga 4 petang.',
-      'Pilih Bengkel 1 (bom mandian, 1:15 hingga 2:15 petang) atau Bengkel 2 (rendaman garam laut, 2:50 hingga 3:50 petang). Setiap bengkel berharga RM10 untuk pesakit sedia ada (tertakluk kepada terma dan syarat) dan RM30 untuk peserta lain, termasuk kanak-kanak. Bayar dua kali untuk menyertai kedua-duanya.',
+      'Pilih Bengkel 1 (rendaman garam laut, 1:15 hingga 2:15 petang) atau Bengkel 2 (bom mandian, 2:50 hingga 3:50 petang). Setiap bengkel berharga RM10 untuk pesakit sedia ada (tertakluk kepada terma dan syarat) dan RM30 untuk peserta lain, termasuk kanak-kanak. Bayar dua kali untuk menyertai kedua-duanya.',
     ],
     agenda: [
       {
@@ -127,8 +128,8 @@ export const scheduledEventsMs: readonly ScheduledEvent[] = [
         title: 'Saringan tulang belakang percuma',
         note: 'Boleh dibuat bila-bila masa sepanjang petang.',
       },
-      { time: '1:15 hingga 2:15 petang', title: 'Bengkel 1: Bom mandian' },
-      { time: '2:50 hingga 3:50 petang', title: 'Bengkel 2: Rendaman garam laut' },
+      { time: '1:15 hingga 2:15 petang', title: 'Bengkel 1: Rendaman garam laut' },
+      { time: '2:50 hingga 3:50 petang', title: 'Bengkel 2: Bom mandian' },
     ],
   },
 ]
