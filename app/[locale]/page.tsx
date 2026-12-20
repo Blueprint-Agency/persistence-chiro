@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { clinic, googleReviews, hoursDisplayFor } from '@/lib/clinic'
-import { LOCALES, isLocale, pathFor, shortTitle, type Locale } from '@/lib/i18n'
+import { LOCALES, isLocale, pathFor, shortTitle } from '@/lib/i18n'
 import { pathExistsIn } from '@/lib/locale-availability'
 import { publishedConditionsFor } from '@/lib/conditions'
 import { publishedServicesFor } from '@/lib/services'
@@ -27,8 +27,6 @@ import { MeetDoctors } from '@/components/MeetDoctors'
 import { Preloader } from '@/components/Preloader'
 import { HeroGallery } from '@/components/HeroGallery'
 import { FirstTimeDealPopup } from '@/components/FirstTimeDealPopup'
-import { EventPopup } from '@/components/EventPopup'
-import { scheduledEventBySlugFor } from '@/lib/events'
 import { waMessage } from '@/lib/whatsapp'
 import { getDictionary } from '@/lib/dictionaries'
 import type { Dictionary } from '@/dictionaries/types'
@@ -119,56 +117,6 @@ function heroSlidesFor(dict: Dictionary) {
  * owns it says to treat it as "at least this many".
  */
 type Props = { params: Promise<{ locale: string }> }
-
-/**
- * TEMPORARY, with the EventPopup below: the Community Wellness Day invite's own copy. The
- * name, date, time and poster alt come from the event record (lib/events*.ts); these are the
- * pop-up's extra lines. zh/ms are an unreviewed first draft (2026-12-10).
- */
-const eventPopupCopy: Record<
-  Locale,
-  {
-    where: (street: string) => string
-    rest: { badge: string; body: string; admission: string; later: string; close: string; newTab: string }
-  }
-> = {
-  en: {
-    where: (street) => `At the clinic: ${street}`,
-    rest: {
-      badge: 'Sunday 20 Dec',
-      body: 'Spend Sunday afternoon with us. Make your own bath bomb or bath salts, get a free spinal screening, and collect stamps for a lucky draw. Kids are welcome.',
-      admission:
-        'Each workshop is RM10 for existing patients (T&Cs apply) and RM30 for everyone else. Pick one, or pay twice to join both. Please register so we know you are coming.',
-      later: 'Maybe later',
-      close: 'Close',
-      newTab: 'opens in a new tab',
-    },
-  },
-  zh: {
-    where: (street) => `地点:诊所,${street}`,
-    rest: {
-      badge: '12月20日(星期日)',
-      body: '星期日下午来和我们一起过!亲手制作沐浴球或浴盐,接受免费脊椎筛检,并收集印章参加幸运抽奖。欢迎小朋友参加。',
-      admission:
-        '每个工作坊现有患者 RM10(须遵守条款),其他参与者 RM30。任选其一,两个都参加需付两次费用。请先报名,让我们知道您会来。',
-      later: '稍后再说',
-      close: '关闭',
-      newTab: '在新分页开启',
-    },
-  },
-  ms: {
-    where: (street) => `Di klinik: ${street}`,
-    rest: {
-      badge: 'Ahad 20 Dis',
-      body: 'Luangkan petang Ahad bersama kami. Buat bom mandian atau garam mandian sendiri, dapatkan saringan tulang belakang percuma dan kumpul setem untuk cabutan bertuah. Kanak-kanak dialu-alukan.',
-      admission:
-        'Setiap bengkel berharga RM10 untuk pesakit sedia ada (tertakluk kepada terma dan syarat) dan RM30 untuk peserta lain. Pilih satu, atau bayar dua kali untuk menyertai kedua-duanya. Sila daftar supaya kami tahu anda akan datang.',
-      later: 'Mungkin nanti',
-      close: 'Tutup',
-      newTab: 'dibuka dalam tab baharu',
-    },
-  },
-}
 
 /**
  * Neither "Cheras"/"Maluri"/"Kuala Lumpur" nor "chiropractor"/"physiotherapy" translated
@@ -270,7 +218,6 @@ export default async function Home({ params }: Props) {
   const locale = rawLocale
 
   const dict = await getDictionary(locale)
-  const wellnessDay = scheduledEventBySlugFor(locale, 'community-wellness-day-2026')
   const heroSlides = heroSlidesFor(dict)
   const homeIntro = homeIntroFor(locale)
   const offers = offersFor(locale)
@@ -286,42 +233,22 @@ export default async function Home({ params }: Props) {
           despite living inside <main>. Plays once per session, then unmounts. */}
       <Preloader homePath={pathFor(locale, '/')} />
 
-      {/* TEMPORARY: Community Wellness Day invite (client request, 2026-12-09). It takes the
-          pop-up slot until the event ends at 4pm on 20 Dec 2026, then renders its children,
-          which is the usual "First time deal!" pop-up, with no redeploy needed. Once it has
-          expired, unwrap FirstTimeDealPopup, delete components/EventPopup.tsx, `eventPopupCopy`
-          and the import above. In all three locales since 2026-12-10 (zh/ms copy unreviewed).
-          A locale without the event gets an already-past `endsAt` and its own deal pop-up. */}
-      <EventPopup
-        endsAt={wellnessDay ? wellnessDay.endDate : '1970-01-01T00:00:00Z'}
-        href="https://forms.gle/fzZRLEMHmT5qphMx6"
-        image={{ src: '/img/community-wellness-day-2026.webp', width: 800, height: 1000 }}
+      {/* "First time deal!" pop-up, homepage only (client request, 2026-09-10). No price, no
+          bundle in the box: it is a call to action that sends the visitor to /offers. Opens
+          a few seconds after the preloader, once per session; renders nothing until then. */}
+      <FirstTimeDealPopup
+        href={pathFor(locale, '/offers')}
         copy={{
-          heading: wellnessDay?.name ?? '',
-          when: wellnessDay ? `${wellnessDay.dateLabel}, ${wellnessDay.timeLabel}` : '',
-          where: eventPopupCopy[locale].where(clinic.address.street),
-          cta: dict.events.registerNow,
-          imageAlt: wellnessDay?.poster.alt ?? '',
-          ...eventPopupCopy[locale].rest,
+          badge: dict.page.offerPopupBadge,
+          heading: dict.page.offerPopupHeading,
+          body: dict.page.offerPopupBody,
+          ask: dict.page.offerPopupAsk,
+          cta: dict.page.offerPopupCta,
+          later: dict.page.offerPopupLater,
+          close: dict.page.offerPopupClose,
+          imageAlt: dict.page.heroSlideSpineModelAlt,
         }}
-      >
-        {/* "First time deal!" pop-up, homepage only (client request, 2026-09-10). No price, no
-            bundle in the box: it is a call to action that sends the visitor to /offers. Opens
-            a few seconds after the preloader, once per session; renders nothing until then. */}
-        <FirstTimeDealPopup
-          href={pathFor(locale, '/offers')}
-          copy={{
-            badge: dict.page.offerPopupBadge,
-            heading: dict.page.offerPopupHeading,
-            body: dict.page.offerPopupBody,
-            ask: dict.page.offerPopupAsk,
-            cta: dict.page.offerPopupCta,
-            later: dict.page.offerPopupLater,
-            close: dict.page.offerPopupClose,
-            imageAlt: dict.page.heroSlideSpineModelAlt,
-          }}
-        />
-      </EventPopup>
+      />
 
       <JsonLd data={faqSchema(homeFaqs)} />
 
