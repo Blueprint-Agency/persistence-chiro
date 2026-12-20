@@ -414,6 +414,8 @@ const zh: Dictionary = {
     howToFindUs: '怎么来',
     admission: (label) => `费用(${label})`,
     timeSlot: (time) => `时间:${time}`,
+    photosEyebrow: '活动照片',
+    photosHeading: (name) => `${name}现场照片`,
     agendaEyebrow: '活动流程',
     agendaHeading: '当天流程',
     tookPlace: (date) => `本活动已于${date}举行。感谢每一位参与的朋友。`,

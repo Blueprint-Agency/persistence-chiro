@@ -434,6 +434,8 @@ const ms: Dictionary = {
     howToFindUs: 'Cara ke klinik',
     admission: (label) => `Yuran, ${label.toLowerCase()}`,
     timeSlot: (time) => `Masa: ${time}`,
+    photosEyebrow: 'Gambar',
+    photosHeading: (name) => `Gambar dari ${name}`,
     agendaEyebrow: 'Atur cara',
     agendaHeading: 'Perjalanan petang itu',
     tookPlace: (date) => `Acara ini telah berlangsung pada ${date}. Terima kasih kepada semua yang hadir.`,

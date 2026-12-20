@@ -172,6 +172,8 @@ export type ScheduledEvent = {
   poster: { src: string; width: number; height: number; alt: string }
   /** 1200x630 JPG for WhatsApp and social previews. */
   ogImage: { src: string; alt: string }
+  /** Photos taken on the day, added after the event. The page shows them right under the hero. */
+  photos?: readonly { src: string; width: number; height: number; alt: string }[]
   sections: readonly EventSection[]
   /** Numbered steps under "How to register". */
   steps: readonly string[]
@@ -232,6 +234,20 @@ export const scheduledEvents: readonly ScheduledEvent[] = [
       src: '/img/og-community-wellness-day-2026.jpg',
       alt: 'Community Wellness Day at Persistence Chiropractic Care, Sunway Velocity, Cheras, Kuala Lumpur',
     },
+    photos: [
+      {
+        src: '/img/events/event-wellness-day-bath-bomb-group.webp',
+        width: 1600,
+        height: 900,
+        alt: 'The group at our Christmas bath bomb workshop holding up the bath bombs they made, at Persistence Chiropractic Care in Sunway Velocity, Cheras',
+      },
+      {
+        src: '/img/events/event-wellness-day-bath-bomb-table.webp',
+        width: 1120,
+        height: 1400,
+        alt: 'Bath bomb workshop guests around the table with their ribbon-tied bath bombs at the Persistence clinic in Cheras, Kuala Lumpur',
+      },
+    ],
     sections: [
       {
         heading: 'Workshop 1: Mix a sea salt bath soak to bring home for the family',

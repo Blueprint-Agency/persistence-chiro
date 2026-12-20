@@ -481,6 +481,8 @@ export type Dictionary = {
     howToFindUs: string
     admission: (label: string) => string
     timeSlot: (time: string) => string
+    photosEyebrow: string
+    photosHeading: (name: string) => string
     agendaEyebrow: string
     agendaHeading: string
     tookPlace: (date: string) => string

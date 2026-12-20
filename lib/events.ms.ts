@@ -52,6 +52,20 @@ export const scheduledEventsMs: readonly ScheduledEvent[] = [
       src: '/img/og-community-wellness-day-2026.jpg',
       alt: 'Hari Kesejahteraan Komuniti di Persistence Chiropractic Care, Sunway Velocity, Cheras, Kuala Lumpur',
     },
+    photos: [
+      {
+        src: '/img/events/event-wellness-day-bath-bomb-group.webp',
+        width: 1600,
+        height: 900,
+        alt: 'Peserta bengkel bom mandian Krismas menunjukkan bom mandian buatan sendiri di Persistence Chiropractic Care, Sunway Velocity, Cheras',
+      },
+      {
+        src: '/img/events/event-wellness-day-bath-bomb-table.webp',
+        width: 1120,
+        height: 1400,
+        alt: 'Peserta bengkel di sekeliling meja dengan bom mandian berikat reben di klinik Persistence di Cheras, Kuala Lumpur',
+      },
+    ],
     sections: [
       {
         heading: 'Bengkel 1: Campurkan rendaman garam laut untuk dibawa pulang kepada keluarga',

@@ -53,6 +53,20 @@ export const scheduledEventsZh: readonly ScheduledEvent[] = [
       src: '/img/og-community-wellness-day-2026.jpg',
       alt: 'Persistence Chiropractic Care 在 Sunway Velocity, Cheras, Kuala Lumpur 举办的社区健康日',
     },
+    photos: [
+      {
+        src: '/img/events/event-wellness-day-bath-bomb-group.webp',
+        width: 1600,
+        height: 900,
+        alt: '圣诞沐浴球工作坊的参加者举起亲手做的沐浴球合照 Persistence Chiropractic Care, Sunway Velocity, Cheras',
+      },
+      {
+        src: '/img/events/event-wellness-day-bath-bomb-table.webp',
+        width: 1120,
+        height: 1400,
+        alt: '沐浴球工作坊的参加者围坐桌边展示系上丝带的沐浴球 Persistence 诊所 Cheras, Kuala Lumpur',
+      },
+    ],
     sections: [
       {
         heading: '工作坊 1:调制海盐浴盐,带回家与家人共享',

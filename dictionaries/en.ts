@@ -428,6 +428,8 @@ const en: Dictionary = {
     howToFindUs: 'How to find us',
     admission: (label) => `Admission, ${label.toLowerCase()}`,
     timeSlot: (time) => `Time: ${time}`,
+    photosEyebrow: 'Photos',
+    photosHeading: (name) => `Photos from ${name}`,
     agendaEyebrow: 'Agenda',
     agendaHeading: 'How the afternoon runs',
     tookPlace: (date) => `This event took place on ${date}. Thank you to everyone who came.`,

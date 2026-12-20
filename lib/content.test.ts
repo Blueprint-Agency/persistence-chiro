@@ -1287,6 +1287,7 @@ test('zh/ms event editions match the English facts and carry no dashes', () => {
           prices: x.admission.map((a) => a.priceRM),
           poster: [x.poster.src, x.poster.width, x.poster.height],
           og: x.ogImage.src,
+          photos: x.photos?.map((p) => [p.src, p.width, p.height]) ?? [],
           sections: x.sections.map((s) => [
             Boolean(s.time),
             s.points?.length ?? 0,

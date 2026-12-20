@@ -129,6 +129,32 @@ export default async function EventPage({ params }: Props) {
         )}
       </PageHero>
 
+      {/* --------------------------------------------------- Photos from the day */}
+      {e.photos && e.photos.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 pt-16 lg:pt-24">
+          <Eyebrow>{t.photosEyebrow}</Eyebrow>
+          <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">
+            {t.photosHeading(e.name)}
+          </h2>
+          {/* Each photo grows by its own aspect ratio, so a landscape and a portrait shot sit
+              side by side at the same height, uncropped. Stacked on mobile. */}
+          <div className="mt-8 flex flex-col gap-5 md:flex-row">
+            {e.photos.map((p) => (
+              <div key={p.src} className="min-w-0 md:basis-0" style={{ flexGrow: p.width / p.height }}>
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  width={p.width}
+                  height={p.height}
+                  sizes="(min-width: 768px) 780px, 100vw"
+                  className="h-auto w-full rounded-3xl shadow-ambient"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ------------------------------------------------------- Facts + poster */}
       <section className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
         <div className="grid gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-start">
