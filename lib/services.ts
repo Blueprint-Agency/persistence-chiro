@@ -2058,7 +2058,8 @@ export const services: Service[] = [
     faqs: [
       {
         q: 'Which yoga class should I start with?',
-        a: 'If you sit all week and want to get stronger, start with Posture Core Yoga. If you are older, new to exercise, pregnant, or getting down to the floor is a problem, start with Chair Yoga. The two alternate on Saturdays, so whichever is on first is a fair place to begin, and a pack of six covers both. If you are still unsure, message us with your age, what you do all day and anything that hurts, and we will say which week to come.',
+        a: 'If you sit all week and want to get stronger, start with Posture Core Yoga. If you are older, new to exercise, pregnant, or getting down to the floor is a problem, start with Chair Yoga. The two alternate on Saturdays, so whichever is on first is a fair place to begin, and a pack of six covers both. If you are still unsure, message us with your age, what you do all day and anything that hurts, and we will say which week to come. If you want to see the poses before you come, read our guide to beginner yoga poses.',
+        links: [{ phrase: 'guide to beginner yoga poses', href: '/blog/beginner-yoga-poses' }],
       },
       {
         q: 'Do I need to be a patient of the clinic to join a yoga class?',
@@ -2074,12 +2075,26 @@ export const services: Service[] = [
       },
       {
         q: 'Is Chair Yoga suitable for seniors and during pregnancy?',
-        a: 'It is built with both in mind. Everything is done seated or with the chair for support, and the pace is gentle. If you are pregnant, or have a heart, blood pressure or joint condition, check with your doctor first and tell the instructor before the class starts so poses can be adapted for you.',
+        a: 'It is built with both in mind. Everything is done seated or with the chair for support, and the pace is gentle. If you are pregnant, or have a heart, blood pressure or joint condition, check with your doctor first and tell the instructor before the class starts so poses can be adapted for you. Our chair yoga guide covers what a class involves and five seated poses to try at home.',
+        links: [{ phrase: 'chair yoga guide', href: '/blog/chair-yoga' }],
       },
       {
         q: 'Can yoga help my back pain?',
-        a: 'Honestly, only a little. The best review of yoga for long standing low back pain found small improvements in function and pain compared with doing nothing, small enough that the authors called them clinically unimportant, and no clear difference from other exercise. So think of a class as a way to keep moving and get stronger, not as a fix for the pain itself. If your back pain is new, getting worse, or spreading into a leg, we would rather assess it first than put you in a class. Read more about how we approach back pain at the clinic.',
-        links: [{ phrase: 'how we approach back pain', href: '/conditions/back-pain' }],
+        a: 'Honestly, only a little. The best review of yoga for long standing low back pain found small improvements in function and pain compared with doing nothing, small enough that the authors called them clinically unimportant, and no clear difference from other exercise. So think of a class as a way to keep moving and get stronger, not as a fix for the pain itself. Our guide to yoga for back pain covers the gentle poses worth trying and the ones to skip. If your back pain is new, getting worse, or spreading into a leg, we would rather assess it first than put you in a class. Read more about how we approach back pain at the clinic.',
+        links: [
+          { phrase: 'how we approach back pain', href: '/conditions/back-pain' },
+          { phrase: 'guide to yoga for back pain', href: '/blog/yoga-for-back-pain' },
+        ],
+      },
+      {
+        q: 'Does yoga help with stress?',
+        a: 'It can help you wind down. A slow class with steady breathing gives tight shoulders and a short breath a chance to settle, and time away from your phone helps too. If stress has been affecting your sleep, mood or appetite for weeks, talk to your doctor as well. Our guide to yoga for stress management has a 5-minute desk routine and a 10-minute evening wind-down you can do at home.',
+        links: [{ phrase: 'guide to yoga for stress management', href: '/blog/yoga-for-stress' }],
+      },
+      {
+        q: 'Should I do yoga or Pilates?',
+        a: 'For an ordinary aching back, neither has a clear lead. Pilates works core control through small, repeated movements, while yoga holds and flows through poses with more stretch and breathing. Pick the one that fits your body and your week, because the one you keep doing is the one that helps. We run yoga classes here, not Pilates. Our Pilates vs yoga comparison sets out which suits which situation.',
+        links: [{ phrase: 'Pilates vs yoga comparison', href: '/blog/pilates-vs-yoga' }],
       },
       {
         q: 'What should I wear and bring?',
