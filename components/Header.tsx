@@ -72,9 +72,17 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
    * — and falls back to the mobile drawer for Malay between `lg` and `xl` instead of letting
    * the row overflow. Full literal class strings per branch, not a template-built prefix:
    * Tailwind's build-time scanner needs "xl:flex"/"lg:flex" etc. to appear verbatim in source.
+   *
+   * The breakpoint alone was not enough: the header is capped at max-w-6xl, so from `xl` up the
+   * Malay row always had 1,120px for about 1,260px of logo, labels and CTA, and the WhatsApp
+   * button ran off the right edge at every desktop width (measured 2026-12-22). Malay therefore
+   * also gets a max-w-7xl header (both bars, so they stay aligned) and tighter gaps, which fits
+   * with about 50px to spare at 1280px. English and Chinese keep the 6xl width of the page body.
    */
+  const containerWidth = locale === 'ms' ? 'max-w-7xl' : 'max-w-6xl'
+  const navGapClass = locale === 'ms' ? 'gap-4 sm:gap-6' : 'gap-4 sm:gap-8'
   const desktopNavListClass =
-    locale === 'ms' ? 'ml-auto hidden items-center gap-6 xl:flex' : 'ml-auto hidden items-center gap-6 lg:flex'
+    locale === 'ms' ? 'ml-auto hidden items-center gap-4 xl:flex' : 'ml-auto hidden items-center gap-6 lg:flex'
   const ctaGroupClass =
     locale === 'ms' ? 'ml-auto flex shrink-0 items-center gap-2 sm:gap-3 xl:ml-0' : 'ml-auto flex shrink-0 items-center gap-2 sm:gap-3 lg:ml-0'
   const mobileMenuClass = locale === 'ms' ? 'xl:hidden' : 'lg:hidden'
@@ -83,7 +91,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <header className="sticky top-0 z-50">
       {/* Utility bar. Hidden on small screens, where it would push the nav off the fold. */}
       <div className="hidden bg-brand-slate-deep text-white md:block">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-2 text-xs">
+        <div className={`mx-auto flex ${containerWidth} items-center gap-6 px-4 py-2 text-xs`}>
           <a href={clinic.mapsUrl} target="_blank" rel="noopener" className="hover:underline">
             Sunway Velocity, Cheras &middot; Kuala Lumpur
           </a>
@@ -118,7 +126,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       </div>
 
       <div className="border-b border-line bg-background/95 backdrop-blur">
-        <nav aria-label={dict.page.mainNavAriaLabel} className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:gap-8">
+        <nav aria-label={dict.page.mainNavAriaLabel} className={`mx-auto flex ${containerWidth} items-center ${navGapClass} px-4 py-3`}>
           <Link href={pathFor(locale, '/')} className="flex-none">
             <Image
               src="/img/logo-persistence.png"
