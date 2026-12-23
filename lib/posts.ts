@@ -96,7 +96,7 @@ export const posts: Post[] = [
     // here). Five illustrations (pillow-neck-pain-*.webp), one character, made with Higgsfield
     // Nano Banana 2 on 2026-12-09: the hero as master, styled on slipped-disc-relief-side, then
     // the other four from the master. AI art, so no alt carries the Cheras modifier. No research
-    // narration, per the user. Not yet reviewed by Valerie; no lastReviewed.
+    // narration, per the user. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'best-pillow-for-neck-pain',
     title: 'Best Pillow for Neck Pain: Height, Firmness and Fit',
     description:
@@ -194,6 +194,8 @@ export const posts: Post[] = [
         url: 'https://doi.org/10.1016/S0091-6749(99)70298-8',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -215,7 +217,7 @@ export const posts: Post[] = [
     // restating them. Neck cracking is one line pointing at stiff-neck, and makes no stroke
     // claim. Images are real clinic photos except the knee rolls figure, reused from
     // lower-back-pain-exercises (AI art, so its alt has no Cheras modifier). No research
-    // narration, per AGENTS.md. Not yet reviewed by Valerie, so no lastReviewed.
+    // narration, per AGENTS.md. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'is-cracking-your-back-bad',
     title: 'Is Cracking Your Back Bad? Why It Cracks and When to Stop',
     description:
@@ -313,12 +315,15 @@ export const posts: Post[] = [
         url: 'https://www.nhs.uk/conditions/back-pain/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
-    // Schedule pc061, built via the persistence-content-builder skill (2026-12-09). DRAFT until
-    // Dr. Valerie Na confirms the clinic's own X-ray practice (see holdReason; every line she
-    // must confirm carries a VALERIE comment in content/blog/chiropractic-x-ray.mdx).
+    // Schedule pc061, built via the persistence-content-builder skill (2026-12-09), held as a
+    // draft and published 2026-12-23. The clinic does not take X-rays: the patient has one done
+    // at a hospital (client, via the user, 2026-12-23). Lines Dr. Valerie Na had not confirmed
+    // were cut or made general the same day, and timing, booking and cost go to WhatsApp.
     // Ubersuggest MY (locId 2458, en), measured 2026-12-09: "chiropractic xray" 20/mo (SD 34,
     // steady 10 to 30 a month), "do chiropractors take x rays" 10, "x ray for back pain" 20,
     // "chiropractor x ray", "chiropractor xray", "chiropractic x-ray", "chiropractic x ray" and
@@ -334,12 +339,12 @@ export const posts: Post[] = [
     // lib/directions.ts). Goes deeper than /blog/gonstead-technique (one FAQ line on X-ray)
     // and /what-to-expect (one timeline step) and links both. No price figure: standalone
     // prices are never published, so it links /offers. Real clinic photos only. No research
-    // narration. No lastReviewed: Valerie has not read it.
+    // narration. No lastReviewed: Valerie has not read this post.
     slug: 'chiropractic-x-ray',
-    title: 'Chiropractic X-Ray: Why a Gonstead Chiropractor Takes One',
+    title: 'Chiropractic X-Ray: Why a Gonstead Chiropractor Asks for One',
     description:
-      'When a chiropractic X-ray helps and when it doesn’t, what it shows, how much radiation it involves, pregnancy, and how it works at our Cheras clinic.',
-    datePublished: '2026-12-09',
+      'When a chiropractic X-ray helps and when it doesn’t, what it shows, how much radiation it involves, pregnancy, and where to get one near our Cheras clinic.',
+    datePublished: '2026-12-23',
     author: 'Persistence Chiropractic Care',
     linksTo: 'chiropractic-care',
     heroImage: {
@@ -348,7 +353,7 @@ export const posts: Post[] = [
     },
     keyTakeaways: [
       {
-        q: 'Why does a chiropractor take an X-ray?',
+        q: 'Why does a chiropractor ask for an X-ray?',
         a: 'To check for anything that would make an adjustment unsuitable, such as a fracture or bone disease, and to see how the joints, disc spaces and alignment of your spine look before deciding what to adjust.',
       },
       {
@@ -356,7 +361,6 @@ export const posts: Post[] = [
         a: 'No. A chiropractic X-ray is taken when your history and examination suggest it would change the plan. For recent, ordinary back pain with no warning signs, an X-ray usually adds little.',
       },
       {
-        // VALERIE: general guidance, confirm against the clinic's own indications.
         q: 'When is an X-ray before chiropractic a good idea?',
         a: 'After a fall or accident, when your bones may be thin, with warning signs such as fever, unexplained weight loss or night pain, with a curve or slip in the spine, or when pain is not settling as expected.',
       },
@@ -365,8 +369,8 @@ export const posts: Post[] = [
         a: 'A lower back X-ray is roughly the same as six months of the natural background radiation everyone receives, and a chest X-ray about ten days’ worth. Small, but doses add up, so an X-ray is only taken when it is needed.',
       },
       {
-        q: 'Where are X-rays taken for our clinic?',
-        a: 'At the radiology department of Sunway Medical Centre Velocity, a short walk from our door in Sunway Velocity, Cheras. You bring the images back and your chiropractor goes through them with you.',
+        q: 'Where do I get the X-ray done?',
+        a: 'At a hospital, because we do not take X-rays at the clinic. The nearest is the radiology department of Sunway Medical Centre Velocity, a short walk from our door in Sunway Velocity, Cheras. You bring the images back and your chiropractor goes through them with you.',
       },
     ],
     faqs: [
@@ -375,7 +379,6 @@ export const posts: Post[] = [
         a: 'Yes. Reading plain X-rays of the spine is part of chiropractic training, and your chiropractor goes through your images with you. If a film shows something outside chiropractic, such as a suspected fracture or a problem with an organ, you are referred to a doctor.',
       },
       {
-        // VALERIE: confirm how recent an existing film or scan must be.
         q: 'Can I use an X-ray or MRI I already have?',
         a: 'Often, yes. Bring the images and the report to your first visit. If they are recent and show what your chiropractor needs, you may not need a new X-ray.',
       },
@@ -384,12 +387,6 @@ export const posts: Post[] = [
         a: 'They do different jobs. An X-ray shows bone and alignment; an MRI shows discs, nerves and other soft tissue, without radiation. Most people do not need an MRI to begin with. If your chiropractor thinks one would change the plan, they will say so and arrange the referral.',
       },
       {
-        // VALERIE: confirm the clinic does not take routine follow-up films.
-        q: 'Will I need repeat X-rays during chiropractic care?',
-        a: 'Usually not. A repeat X-ray only makes sense if new symptoms appear or something has changed that would alter the plan. Taking films just to check progress adds radiation without changing much.',
-      },
-      {
-        // VALERIE: confirm what happens when a patient declines a recommended X-ray.
         q: 'Can I say no to a chiropractic X-ray?',
         a: 'Yes. Your chiropractor will explain why they suggested it and what it would change. If it was meant to rule out something that would make an adjustment unsafe, they may hold off adjusting until that has been checked another way. Nothing is done without your agreement.',
       },
@@ -424,9 +421,7 @@ export const posts: Post[] = [
         url: 'https://doi.org/10.3174/ajnr.A4173',
       },
     ],
-    draft: true,
-    holdReason:
-      'Built complete on 2026-12-09 but held until Dr. Valerie Na confirms the clinic’s own X-ray practice: when the clinic does and does not X-ray (the "when it makes sense" list is general guidance), whether films are taken standing and full spine, that care in pregnancy proceeds on history and examination alone, how recent an existing X-ray or MRI may be, whether follow-up films are ever taken, what happens when a patient declines, same-day timing and booking at Sunway Medical Centre Velocity radiology, and who pays radiology outside the new patient bundle. Each open line carries a VALERIE comment in the MDX or here. Once confirmed: resolve the comments, set draft to false and remove this holdReason.',
+    draft: false,
   },
   {
     // Schedule pc075, built via the persistence-content-builder skill (2026-12-02). Targets
@@ -440,7 +435,7 @@ export const posts: Post[] = [
     // yoga-for-stress: four of its figures are reused and four new ones (beginner-yoga-*.webp) were
     // made with Higgsfield Nano Banana 2 from that post's master on 2026-12-02 (warrior 2 took a
     // second batch: a third arm, then both knees bent). Hero is a real class photo. Uses
-    // EditorialIndex and TapTiles. No research narration. No lastReviewed yet.
+    // EditorialIndex and TapTiles. No research narration. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'beginner-yoga-poses',
     title: 'Beginner Yoga Positions: 8 Poses and How a First Class Runs',
     description:
@@ -512,6 +507,8 @@ export const posts: Post[] = [
         url: 'https://doi.org/10.1136/bjsports-2020-102955',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -526,7 +523,7 @@ export const posts: Post[] = [
     // the in-body link and the InlineQualifier now point at /conditions/knee-pain. Seven new illustrations
     // (knee-ex-*.webp), one character, Higgsfield Nano Banana 2 from a single master (the hero)
     // styled on chair-yoga-side-stretch, 2026-12-01. AI art, so no alt carries the Cheras
-    // modifier. No research narration, per AGENTS.md. No lastReviewed yet.
+    // modifier. No research narration, per AGENTS.md. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'knee-pain-exercises',
     title: 'Knee Pain Exercises: What to Do for Where It Hurts',
     description:
@@ -602,6 +599,8 @@ export const posts: Post[] = [
         url: 'https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/exercises-for-knee-problems/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -615,7 +614,7 @@ export const posts: Post[] = [
     // Kept clear of /blog/chiropractor-vs-doctor (registration detail) and /what-to-expect (the
     // first-visit timeline) by linking both instead of repeating them; back cracking stays one
     // paragraph because pc058 owns it. All images are real clinic photos. No research narration,
-    // per AGENTS.md. No lastReviewed yet.
+    // per AGENTS.md. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'what-is-chiropractic',
     title: 'What Is Chiropractic? What a Chiropractor Actually Does',
     description:
@@ -691,6 +690,8 @@ export const posts: Post[] = [
         url: 'https://www.thoopartners.com/registration-of-traditional-and-complementary-medicine-practitioners/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -705,7 +706,7 @@ export const posts: Post[] = [
     // illustrations (posture-corrector-*.webp), one character, made with Higgsfield Nano Banana 2
     // on 2026-12-01 from a single master (the hero) styled on chair-yoga-side-stretch; the brace
     // image was redone for shoes and the doorway stretch took two tries. AI art, so no alt carries
-    // the Cheras modifier. No research H2, per the user. No lastReviewed yet.
+    // the Cheras modifier. No research H2, per the user. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'do-posture-correctors-work',
     title: 'Do Posture Correctors Work? What a Brace Can and Can’t Do',
     description:
@@ -781,6 +782,8 @@ export const posts: Post[] = [
         url: 'https://doi.org/10.1016/j.jbiomech.2019.08.006',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -799,7 +802,7 @@ export const posts: Post[] = [
     // chair-yoga-side-stretch as the style reference, then every pose with the master as the
     // character reference. Squeeze, twist and legs up the wall each took a second try (arrows
     // pointing out, no twist, legs on two walls). AI art, so no alt carries the Cheras modifier. Hero is a real class
-    // photo, so its alt keeps the Cheras modifier. No lastReviewed yet.
+    // photo, so its alt keeps the Cheras modifier. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'yoga-for-stress',
     title: 'Yoga for Stress Management: A Calmer Body After a Long Week',
     description:
@@ -869,6 +872,8 @@ export const posts: Post[] = [
         url: 'https://doi.org/10.3389/fnhum.2018.00353',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -884,7 +889,7 @@ export const posts: Post[] = [
     // chiropractor, per Wikipedia's history of the product; stated, not cited. Craighead 2017 has
     // a declared conflict (one author advises Performance Health); cited only for the modest skin
     // blood flow finding, which the post says does not mean faster healing. linksTo physiotherapy,
-    // the first post to do so. Hero is the real clinic taping photo. No lastReviewed yet.
+    // the first post to do so. Hero is the real clinic taping photo. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'kinesiology-tape',
     title: 'Kinesiology Tape: What It Does and When It Helps',
     description:
@@ -960,6 +965,8 @@ export const posts: Post[] = [
         url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8439387/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -1933,7 +1940,7 @@ export const posts: Post[] = [
     // shows hands, so the steps say "hands or forearms"); the hero, the posture/fixed pair,
     // the wall check and wall angels are new AI illustrations (Nano Banana 2 Lite, same style).
     // The wall check had a gold haze and wall angels a stray arrow, both removed with PIL.
-    // Not clinic photos, so no alt text carries the Cheras modifier. No lastReviewed yet.
+    // Not clinic photos, so no alt text carries the Cheras modifier. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'neck-hump',
     title: 'Neck Hump: What Causes It and What Helps',
     description:
@@ -2009,6 +2016,8 @@ export const posts: Post[] = [
         url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5873977/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -3299,6 +3308,8 @@ export const posts: Post[] = [
         url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5795289/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -3575,7 +3586,7 @@ export const posts: Post[] = [
     // back-sleeper figure, the sciatica section pc042's slipped-disc side-lying figure and the
     // habit section pc065's bolster figure. AI art, so no alt carries the Cheras modifier. No
     // GSC data for the old URL in the last 90 days. No research narration (checked by hand; the
-    // December guard keys on datePublished). Not yet reviewed by Valerie; no lastReviewed.
+    // December guard keys on datePublished). Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     slug: 'sleeping-position',
     title: 'Good Sleeping Position for Back Pain, Neck and Sciatica',
     description:
@@ -3658,6 +3669,8 @@ export const posts: Post[] = [
         url: 'https://www.nhs.uk/conditions/back-pain/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -3799,6 +3812,8 @@ export const posts: Post[] = [
         url: 'https://www.nhs.uk/conditions/back-pain/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -3818,7 +3833,7 @@ export const posts: Post[] = [
     // the answer. No brand named, the clinic's lucky draw chair included. linksTo moved from
     // neck-pain to posture-correction, whose qualifier covers workstation setup. Two Higgsfield
     // illustrations (ergonomic-chair-*.webp, gpt_image_2_6, 2026-12-10), so no Cheras modifier
-    // in the alt. No research narration. Not yet reviewed by Valerie, so no lastReviewed.
+    // in the alt. No research narration. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     //
     // Same day, after the user's review: moved from the legacy Wix slug
     // health-benefits-of-ergonomic-chairs to the head-term slug `ergonomic-chair`
@@ -3916,6 +3931,8 @@ export const posts: Post[] = [
         url: 'https://www.met.gov.my/en/pendidikan/iklim-malaysia/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {

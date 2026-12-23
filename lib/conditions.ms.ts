@@ -2621,6 +2621,8 @@ export const conditionsMs: Condition[] = [
     },
     // Same standing as every other ms record: adapted from the English page, not yet read by a
     // Malay-speaking reviewer.
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
 ]

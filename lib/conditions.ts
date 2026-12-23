@@ -1332,7 +1332,8 @@ export const conditions: Condition[] = [
       ],
       note: 'Plenty of people have more than one kind, and the patterns overlap. A diagnosis of migraine belongs with your doctor. What a consultation here can do is check whether your neck is part of the picture.',
     },
-    lastReviewed: '2026-10-03',
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -3529,6 +3530,8 @@ export const conditions: Condition[] = [
       ],
       note: 'They overlap, and an older knee can have arthritis and a worn meniscus at the same time. The table tells you where to start reading. The assessment is what tells them apart.',
     },
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
 ]

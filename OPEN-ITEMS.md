@@ -421,7 +421,7 @@ Outstanding:
 5. Physiotherapist naming follows item 1; this page sets `practitionersWithheld` like the
    physiotherapy page and should be un-gated with it.
 
-## 11. Yoga classes page — BUILT 2026-09-12, instructor and two prices outstanding
+## 11. Yoga classes page — BUILT 2026-09-12, class details left to WhatsApp (2026-12-23)
 
 **Update 2026-09-22:** the three class prices are now also cards on `/offers` (drop in RM55,
 pack of 3 RM138, pack of 6 RM248), at the client's request, one card per price at their
@@ -454,20 +454,14 @@ zh `瑜伽` 880/mo SD 36 is the only measured Chinese term, every class phrasing
 is studios, ClassPass, Yelp and Facebook groups, no clinic, and none of the three pages read in
 full publishes a price or a timetable.
 
-Needs the client:
+**Settled 2026-12-23 (client, via the user): the instructor, the private yoga price, which class
+runs which Saturday and the class length stay off the page.** Customers ask on WhatsApp, which is
+what the page already tells them to do ("Who teaches", "How much does a yoga class cost?" and
+"Which class is on this Saturday?" FAQs; private yoga "quoted on request"). Do not chase these
+again. `practitionersWithheld` stays, since no instructor is named.
 
-1. **Who teaches the classes, and their training.** The flyers name nobody. All three records
-   set `practitionersWithheld` because it is not even known whether a chiropractor teaches them,
-   and the "Who teaches" FAQ says the profile is not published yet. Two of the three ranking
-   competitors name their instructor with credentials; this is the one gap on the page that
-   only the client can close. When the name arrives, decide whether it is a `practitioners`
-   entry (it is not a chiropractor role) or a new instructor block on the service template.
-2. **Private one to one yoga price.** The price list covers the two group classes only. The page
-   says "quoted on request" in all three locales; replace with the figure once given.
-3. **Which class runs which Saturday.** "Alternating weekly" has no anchor date, so the page
-   tells visitors to message and check. A start date, or a rule ("first Saturday of the month is
-   Chair Yoga"), would let the page say it. Also confirm the class length; the page never states
-   one.
+Still open, all minor:
+
 4. **What the "Scan QR to Book" code on the flyer points at.** The page routes bookings to
    WhatsApp like every other service. If the QR is a separate booking form, decide whether the
    page should link it instead.

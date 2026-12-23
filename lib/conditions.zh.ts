@@ -2535,7 +2535,8 @@ export const conditionsZh: Condition[] = [
       ],
       note: '它们会重叠,年纪较大的膝盖可能同时有退化性关节炎和磨损的半月板。这个表格告诉您从哪里开始读,真正分辨它们的是评估。',
     },
-    // Not yet read by a Chinese-speaking reviewer.
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
 ]

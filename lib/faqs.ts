@@ -237,7 +237,8 @@ export const firstVisitTimeline = [
   },
   {
     heading: 'X-ray, where it is indicated',
-    body: 'Many patients have a spinal X-ray to rule out anything that would change the plan and to show the joints themselves. It is not done for everyone, and it is avoided in pregnancy and for children unless there is a clear reason.',
+    body: 'Many patients have a spinal X-ray to rule out anything that would change the plan and to show the joints themselves. It is not done for everyone, and it is avoided in pregnancy and for children unless there is a clear reason. We do not take X-rays at the clinic: you have one done at a nearby hospital, and our guide to chiropractic X-rays explains when one helps and where to go.',
+    links: [{ phrase: 'guide to chiropractic X-rays', href: '/blog/chiropractic-x-ray' }],
   },
   {
     heading: 'Findings and a plan',

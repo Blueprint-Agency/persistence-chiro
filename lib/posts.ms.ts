@@ -100,6 +100,8 @@ export const postsMs: Post[] = [
           url: 'https://doi.org/10.1136/bjsports-2020-102955',
         },
       ],
+      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+      lastReviewed: '2026-12-23',
       draft: false,
     },
   {
@@ -197,6 +199,8 @@ export const postsMs: Post[] = [
           url: 'https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/exercises-for-knee-problems/',
         },
       ],
+      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+      lastReviewed: '2026-12-23',
       draft: false,
     },
   {
@@ -294,6 +298,8 @@ export const postsMs: Post[] = [
         url: 'https://www.thoopartners.com/registration-of-traditional-and-complementary-medicine-practitioners/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -391,6 +397,8 @@ export const postsMs: Post[] = [
           url: 'https://doi.org/10.1016/j.jbiomech.2019.08.006',
         },
       ],
+      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+      lastReviewed: '2026-12-23',
       draft: false,
     },
   {
@@ -407,7 +415,7 @@ export const postsMs: Post[] = [
       // the ms yoga-classes record (Saturdays 4:00pm, alternating, inside the clinic at Sunway
       // Velocity, private sessions around breathing and relaxation); no class length, instructor or
       // price. Hero is the real class photo, so its alt keeps the Cheras modifier; the figures are
-      // AI art and carry none. No lastReviewed yet.
+      // AI art and carry none. Reviewed by Valerie Na, confirmed by the user 2026-12-23.
       slug: 'yoga-for-stress',
       title: 'Cara Hilangkan Stress dengan Yoga: Rutin 5 dan 10 Minit',
       description:
@@ -485,6 +493,8 @@ export const postsMs: Post[] = [
           url: 'https://doi.org/10.3389/fnhum.2018.00353',
         },
       ],
+      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+      lastReviewed: '2026-12-23',
       draft: false,
     },
   {
@@ -580,6 +590,8 @@ export const postsMs: Post[] = [
           url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8439387/',
         },
       ],
+      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+      lastReviewed: '2026-12-23',
       draft: false,
     },
   {
@@ -665,6 +677,8 @@ export const postsMs: Post[] = [
         url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5795289/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -761,6 +775,8 @@ export const postsMs: Post[] = [
           url: 'https://www.nhs.uk/conditions/back-pain/',
         },
       ],
+      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+      lastReviewed: '2026-12-23',
       draft: false,
     },
   {
@@ -872,6 +888,8 @@ export const postsMs: Post[] = [
           url: 'https://doi.org/10.1016/S0091-6749(99)70298-8',
         },
       ],
+      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+      lastReviewed: '2026-12-23',
       draft: false,
     },
   {
@@ -973,6 +991,8 @@ export const postsMs: Post[] = [
         url: 'https://www.nhs.uk/conditions/back-pain/',
       },
     ],
+    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -1076,6 +1096,8 @@ export const postsMs: Post[] = [
           url: 'https://www.met.gov.my/en/pendidikan/iklim-malaysia/',
         },
       ],
+      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
+      lastReviewed: '2026-12-23',
       draft: false,
     },
 ]
