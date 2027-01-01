@@ -98,6 +98,7 @@ const en: Dictionary = {
     goodFitIf: 'This is likely a good fit if…',
     notRightFitIf: 'It is likely not the right fit if…',
     choosingBetweenThem: 'Choosing between them',
+    comparedItem: 'What is being compared',
     tellingThemApart: 'Telling them apart',
     whereToGoNext: 'Where to go next',
     relatedConditionsAndServices: 'Related conditions and services',
@@ -324,7 +325,7 @@ const en: Dictionary = {
     homeHeroEyebrow: 'Gonstead chiropractic & physiotherapy · Cheras, Maluri',
     homeH1: 'Chiropractor and Physiotherapist in Cheras',
     homeHeroLead:
-      'Drug-free, hands-on Chiropractic and Physiotherapy in Cheras. Personalised care built around what your assessment actually shows.',
+      'Looking for a chiropractor in Cheras? We are beside Sunway Velocity Mall in Maluri, with drug-free, hands-on Chiropractic and Physiotherapy built around what your assessment actually shows.',
     homeAssessmentNote:
       'Your first visit starts with an assessment. Nothing is adjusted until we have examined you.',
     homeFactOpenSevenDays: 'Open 7 days a week',
@@ -353,7 +354,7 @@ const en: Dictionary = {
     stillUnsureSuffix:
       " and tell us your main concern. We'll advise whether to start with chiropractic or physiotherapy.",
     fromTheClinicEyebrow: 'From the clinic',
-    spineNotesHeading: 'Spine notes, written by our chiropractors.',
+    spineNotesHeading: 'Spine notes from our clinic.',
     allArticlesLinkText: 'All articles',
     rightNextToSunwayVelocity: 'Right next to Sunway Velocity, Cheras.',
     directionsAndContact: 'Directions & contact',
@@ -384,7 +385,7 @@ const en: Dictionary = {
       'Articles on back pain, posture, sports injury and spinal health from registered chiropractors in Cheras, Kuala Lumpur.',
     heroEyebrow: 'From the clinic',
     heroTitle: 'Spine notes',
-    heroIntro: 'Articles on spinal health, posture and recovery, written by our own chiropractors in Cheras.',
+    heroIntro: 'Articles on spinal health, posture and recovery, from our clinic in Cheras.',
     empty: 'Posts are being migrated.',
     latest: 'Latest',
     moreReading: 'More reading',

@@ -3,12 +3,12 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { clinic, googleReviews, hoursDisplayFor } from '@/lib/clinic'
+import { clinic, hoursDisplayFor } from '@/lib/clinic'
 import { LOCALES, isLocale, pathFor, shortTitle } from '@/lib/i18n'
 import { pathExistsIn } from '@/lib/locale-availability'
 import { publishedConditionsFor } from '@/lib/conditions'
 import { publishedServicesFor } from '@/lib/services'
-import { publishedPosts } from '@/lib/posts'
+import { publishedPostsFor } from '@/lib/posts'
 import { homeFaqsFor } from '@/lib/faqs'
 import { homeIntroFor, offersFor, accreditations } from '@/lib/home'
 import { faqSchema } from '@/lib/schema'
@@ -99,23 +99,6 @@ function heroSlidesFor(dict: Dictionary) {
  * would be doing it". Do not move it next to the accreditation strip or "visit us" without
  * changing its ground.
  */
-/**
- * Social proof for the snippet, not for the page.
- *
- * Search Console (21 Jul – 19 Aug 2026) shows the homepage holding position 3.8 on "chiro
- * cheras", 6.0 on "best chiropractic malaysia" and 7.7 on "best chiropractor in malaysia" —
- * and taking ZERO clicks from any of them across ~300 impressions. We are being seen and not
- * chosen, so the snippet is the thing to fix, not the ranking.
- *
- * The rating already renders on the page via <GoogleReviews>. It was missing from the one
- * place that decides whether the visit happens at all. The nearest competitor puts "700+
- * five-star reviews" in their description; ours said "Open seven days".
- *
- * Gated on `verified` for the same reason the component is: no data means no claim, and a
- * meta description is the worst place to ship an unbacked number because Google may render
- * it verbatim. `count` is a drifting snapshot, so it is written as "230+" — the file that
- * owns it says to treat it as "at least this many".
- */
 type Props = { params: Promise<{ locale: string }> }
 
 /**
@@ -131,33 +114,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: rawLocale } = await params
   if (!isLocale(rawLocale)) return {}
   const locale = rawLocale
-  const dict = await getDictionary(locale)
 
   /**
-   * Social proof for the snippet, not for the page.
-   *
-   * Search Console (21 Jul – 19 Aug 2026) shows the homepage holding position 3.8 on "chiro
-   * cheras", 6.0 on "best chiropractic malaysia" and 7.7 on "best chiropractor in malaysia" —
-   * and taking ZERO clicks from any of them across ~300 impressions. We are being seen and not
-   * chosen, so the snippet is the thing to fix, not the ranking.
-   *
-   * The rating already renders on the page via <GoogleReviews>. It was missing from the one
-   * place that decides whether the visit happens at all. The nearest competitor puts "700+
-   * five-star reviews" in their description; ours said "Open seven days".
-   *
-   * Gated on `verified` for the same reason the component is: no data means no claim, and a
-   * meta description is the worst place to ship an unbacked number because Google may render
-   * it verbatim. `count` is a drifting snapshot, so it is written as "230+" — the file that
-   * owns it says to treat it as "at least this many".
+   * pc093 refresh, 2027-01-01. No star rating or review count here: the description answers
+   * "chiropractor cheras" and says where the clinic is. Review pending.
    */
-  const socialProof = googleReviews.verified
-    ? locale === 'zh'
-      ? ` ${googleReviews.rating.toFixed(1)} 分,来自 ${googleReviews.count}+ 则 Google ${dict.page.googleReviewsSuffix}。`
-      : locale === 'ms'
-        ? ` Dinilai ${googleReviews.rating.toFixed(1)} daripada ${googleReviews.count}+ ${dict.page.googleReviewsSuffix} Google.`
-        : ` Rated ${googleReviews.rating.toFixed(1)} from ${googleReviews.count}+ Google reviews.`
-    : ''
-
   const copy = {
     /**
      * Three locality terms, one character budget. All three survive; the abbreviation pays.
@@ -186,20 +147,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     en: {
       title: 'Chiropractor in Cheras, Maluri, KL',
       description:
-        `Gonstead chiropractic and physiotherapy in Cheras, Maluri.${socialProof}` +
-        ' Back pain, slipped disc, sciatica. Open seven days.',
+        'Chiropractor in Cheras, beside Sunway Velocity Mall, Maluri. Gonstead chiropractic and physiotherapy for back, neck and nerve pain. Assessed first. Open 7 days.',
     },
     zh: {
       title: 'Cheras, Maluri, KL 脊椎矫正诊所',
       description:
-        `Cheras, Maluri 的 Gonstead 脊椎矫正与物理治疗。${socialProof}` +
-        '背痛、椎间盘突出、坐骨神经痛。每周七天营业。',
+        'Cheras 的脊椎矫正诊所,就在 Maluri 的 Sunway Velocity Mall 旁。Gonstead 脊椎矫正与物理治疗,先评估再调整,适合背痛、颈痛和坐骨神经痛,每天营业。',
     },
     ms: {
       title: 'Kiropraktor di Cheras, Maluri, KL',
       description:
-        `Kiropraktik Gonstead dan fisioterapi di Cheras, Maluri.${socialProof}` +
-        ' Sakit belakang, slip disc, sciatica. Buka tujuh hari.',
+        'Kiropraktor di Cheras, bersebelahan Sunway Velocity Mall, Maluri. Kiropraktik Gonstead dan fisioterapi untuk sakit pinggang, leher dan saraf. Buka 7 hari.',
     },
   }[locale]
 
@@ -224,7 +182,7 @@ export default async function Home({ params }: Props) {
   const homeFaqs = homeFaqsFor(locale)
   const conditions = publishedConditionsFor(locale)
   const modalities = publishedServicesFor(locale)
-  const posts = publishedPosts().filter((p) => p.heroImage).slice(0, 3)
+  const posts = publishedPostsFor(locale).filter((p) => p.heroImage).slice(0, 3)
   const hoursDisplay = hoursDisplayFor(locale)
 
   return (
@@ -315,7 +273,7 @@ export default async function Home({ params }: Props) {
               {dict.page.homeH1}
             </h1>
 
-            {/* Client's wording, 2026-08-01. "For backs that have waited long enough" was
+            {/* First version 2026-08-01, refreshed 2027-01-01 (pc093). "For backs that have waited long enough" was
                 cut with it — it was the only line in this viewport addressed to a person in
                 pain rather than describing the clinic, so if the hero ever needs more warmth,
                 that is the line to bring back.
@@ -656,11 +614,8 @@ export default async function Home({ params }: Props) {
           chiropractic, not someone deciding tonight, so it must not be the last thing the
           page says.
 
-          Links stay unprefixed (`/blog`, not `pathFor(locale, '/blog')`): the blog route
-          itself is English-only sitewide (`if (locale !== 'en') notFound()`), so a
-          locale-prefixed link would 404 on zh/ms. Only the surrounding chrome (eyebrow,
-          heading, "All articles") is localized — post titles/dates/excerpts stay English,
-          same as the blog content model itself. */}
+          Each language shows its own editions (zh/ms blog editions exist since 2026-12-05), so
+          the links keep the locale prefix. */}
       {posts.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-16 lg:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -671,7 +626,7 @@ export default async function Home({ params }: Props) {
               </h2>
             </div>
             <Link
-              href="/blog"
+              href={pathFor(locale, '/blog')}
               className="text-sm font-semibold text-brand-slate underline underline-offset-4"
             >
               {dict.page.allArticlesLinkText}
@@ -681,7 +636,7 @@ export default async function Home({ params }: Props) {
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {posts.map((post) => (
               <article key={post.slug}>
-                <Link href={`/blog/${post.slug}`} className="group block">
+                <Link href={pathFor(locale, `/blog/${post.slug}`)} className="group block">
                   <Image
                     src={post.heroImage!.src}
                     /* Decorative: the <h3> directly below carries the same words, so alt
@@ -693,7 +648,7 @@ export default async function Home({ params }: Props) {
                     className="aspect-[4/3] w-full rounded-2xl object-cover"
                   />
                   <p className="mt-5 label text-brand-slate">
-                    {new Date(post.datePublished).toLocaleDateString('en-GB', {
+                    {new Date(post.datePublished).toLocaleDateString({ en: 'en-GB', zh: 'zh-MY', ms: 'ms-MY' }[locale], {
                       day: 'numeric',
                       month: 'short',
                       year: 'numeric',

@@ -152,6 +152,7 @@ export type Dictionary = {
     goodFitIf: string
     notRightFitIf: string
     choosingBetweenThem: string
+    comparedItem: string
     tellingThemApart: string
     whereToGoNext: string
     relatedConditionsAndServices: string

@@ -104,6 +104,7 @@ const ms: Dictionary = {
     goodFitIf: 'Ini mungkin sesuai untuk anda jika…',
     notRightFitIf: 'Ini mungkin tidak sesuai untuk anda jika…',
     choosingBetweenThem: 'Memilih antara kedua-duanya',
+    comparedItem: 'Perkara yang dibandingkan',
     tellingThemApart: 'Cara membezakannya',
     whereToGoNext: 'Ke mana seterusnya',
     relatedConditionsAndServices: 'Simptom dan perkhidmatan berkaitan',
@@ -330,7 +331,7 @@ const ms: Dictionary = {
     homeHeroEyebrow: 'Kiropraktik & fisioterapi Gonstead · Cheras, Maluri',
     homeH1: 'Kiropraktor dan Ahli Fisioterapi di Cheras',
     homeHeroLead:
-      'Kiropraktik dan Fisioterapi bebas dadah, secara tangan, di Cheras. Jagaan diperibadikan berdasarkan apa yang penilaian anda sebenarnya tunjukkan.',
+      'Mencari kiropraktor di Cheras? Klinik kami bersebelahan Sunway Velocity Mall di Maluri. Kiropraktik dan Fisioterapi kami dibuat dengan tangan, tanpa ubat, dan mengikut hasil penilaian anda.',
     homeAssessmentNote:
       'Lawatan pertama anda bermula dengan penilaian. Tiada apa dilaras sehingga kami telah memeriksa anda.',
     homeFactOpenSevenDays: 'Buka 7 hari seminggu',
@@ -359,7 +360,7 @@ const ms: Dictionary = {
     stillUnsureSuffix:
       ' dan beritahu kami kebimbangan utama anda. Kami akan menasihatkan sama ada hendak mula dengan kiropraktik atau fisioterapi.',
     fromTheClinicEyebrow: 'Daripada klinik',
-    spineNotesHeading: 'Nota tulang belakang, ditulis oleh kiropraktor kami.',
+    spineNotesHeading: 'Nota tulang belakang daripada klinik kami.',
     allArticlesLinkText: 'Semua artikel',
     rightNextToSunwayVelocity: 'Bersebelahan Sunway Velocity, Cheras.',
     directionsAndContact: 'Arah tuju & hubungi kami',

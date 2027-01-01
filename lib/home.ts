@@ -21,10 +21,12 @@
  * than as a brand convention. Extend it there only if the client asks a second time.
  */
 export const homeIntro = {
-  heading: 'Chiropractic and Physiotherapy, built around your spine.',
+  // Published 1 January 2027; review pending.
+  heading: 'Your Chiropractor in Cheras: assessed first, adjusted after',
   body: [
-    'Persistence Chiropractic Care is a trusted Chiropractic & Physiotherapy centre in Cheras, Kuala Lumpur that specialises in spinal adjustments and personalised hands-on care.',
-    'We assess properly and explain what we find in plain terms, including the parts of your case that care is unlikely to change.',
+    'Persistence Chiropractic Care is a Chiropractic and Physiotherapy clinic on the ground floor of Signature 2, Sunway Velocity, a 3-minute walk from Sunway Medical Centre Velocity. We look after people with back pain, neck pain, headaches, sciatica and sports injuries.',
+    'Your first visit is mostly assessment. Our chiropractors use the Gonstead method, which checks your spine one segment at a time. If strength is what you need, our physiotherapists work on that with you. We explain what we find in plain terms, including the parts of your case that care is unlikely to change.',
+    'We are open seven days a week, until 8pm from Monday to Thursday and on Saturday, so you can come after work.',
   ],
 }
 
@@ -72,7 +74,7 @@ export const offers = [
      * part of every visit would be selling unnecessary radiation, and the differentiator the
      * client wants is the *analysis*, which is true without that claim.
      */
-    body: 'X-Rays are read as part of the Gonstead assessment: they help rule out pathology, show the intervertebral discs and spinal joints, and tell your chiropractor where the problem sits and how it is best approached. We image when your case calls for it, and refer you on if another healthcare provider is better placed to help.',
+    body: 'X-Rays are read as part of the Gonstead assessment: they help rule out pathology, show the intervertebral discs and spinal joints, and tell your chiropractor where the problem sits and how it is best approached. When your case calls for an X-ray, we send you to a hospital for it, and we refer you on if another healthcare provider is better placed to help.',
   },
 ]
 

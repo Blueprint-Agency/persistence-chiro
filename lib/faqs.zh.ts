@@ -4,6 +4,7 @@
  * as `lib/faqs.ts` (no promissory medical claims — this is emitted as FAQPage schema, so
  * Google may surface it verbatim).
  */
+import { addressOneLine } from './clinic.ts'
 import type { Faq } from './faqs'
 
 export const clinicFaqsZh: Faq[] = [
@@ -58,8 +59,12 @@ export const aftercareIntroZh =
 
 export const homeFaqsZh: Faq[] = [
   {
-    q: 'Persistence Chiropractic Care 位于哪里?',
-    a: '我们的脊椎矫正中心位于 Cheras, Kuala Lumpur,紧邻 Sunway Medical Center Velocity 与 Sunway Velocity。',
+    q: '你们的脊椎矫正诊所在 Cheras 哪里?',
+    a: `我们在 ${addressOneLine} 的底楼,属于 Cheras 靠近 Maluri 的一带,旁边就是 Sunway Velocity Mall,步行 3 分钟到 Sunway Medical Centre Velocity。`,
+  },
+  {
+    q: '从 Maluri 站怎么走?开车要停在哪里?',
+    a: '从 Maluri 的 LRT 或 MRT 站出来,跟着指示牌走 Maluri Link Bridge 天桥,走一小段路就到 Sunway Velocity Mall。到了商场,再照「位置与路线」页面的照片路线走。开车的话,从 Entry E 或 Entry F 进 Signature 2 停车场,搭电梯到 G 楼。',
   },
   {
     q: '第一次会诊会经历什么?',

@@ -18,6 +18,7 @@
  * phrasing creeping back in.
  */
 
+import { addressOneLine } from './clinic.ts'
 import { bundles, ringgit } from './pricing.ts'
 
 export type Faq = { q: string; a: string }
@@ -156,8 +157,12 @@ export const femaleChiropractorFaqs: Faq[] = [
  */
 export const homeFaqs: Faq[] = [
   {
-    q: 'Where is Persistence Chiropractic Care located?',
-    a: 'Our chiropractic center is based in Cheras, Kuala Lumpur. Located right next to Sunway Medical Center Velocity and Sunway Velocity.',
+    q: 'Where is your chiropractic clinic in Cheras?',
+    a: `We are at ${addressOneLine}, on the ground floor. That is the Maluri end of Cheras, next to Sunway Velocity Mall and a 3-minute walk from Sunway Medical Centre Velocity.`,
+  },
+  {
+    q: 'How do I get there from Maluri station, and where do I park?',
+    a: 'From Maluri LRT or MRT station, follow the signs over the Maluri Link Bridge to Sunway Velocity Mall, a short walk. From the mall, follow the photo route on our Locate Us page. If you are driving, park at Signature 2 through Entry E or Entry F and take the lift up to G.',
   },
   {
     q: 'What should I expect during my first visit?',

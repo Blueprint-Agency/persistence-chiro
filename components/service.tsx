@@ -767,7 +767,7 @@ export function ComparisonTable({
             <thead>
               <tr className="border-b-2 border-brand-slate/20">
                 <th scope="col" className="w-[22%] py-4 pr-6">
-                  <span className="sr-only">What is being compared</span>
+                  <span className="sr-only">{dict.page.comparedItem}</span>
                 </th>
                 {columns.map((c) => (
                   <th

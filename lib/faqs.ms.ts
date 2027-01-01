@@ -3,6 +3,7 @@
  * /what-to-expect, plus `homeFaqs` for the homepage. Same content, same claim discipline as
  * `lib/faqs.ts`.
  */
+import { addressOneLine } from './clinic.ts'
 import type { Faq } from './faqs'
 
 export const clinicFaqsMs: Faq[] = [
@@ -54,8 +55,12 @@ export const clinicFaqsMs: Faq[] = [
 
 export const homeFaqsMs: Faq[] = [
   {
-    q: 'Di manakah lokasi Persistence Chiropractic Care?',
-    a: 'Pusat kiropraktik kami terletak di Cheras, Kuala Lumpur. Bersebelahan dengan Sunway Medical Center Velocity dan Sunway Velocity.',
+    q: 'Di mana klinik kiropraktik anda di Cheras?',
+    a: `Kami di ${addressOneLine}, di tingkat bawah. Ini kawasan Cheras berdekatan Maluri, bersebelahan Sunway Velocity Mall dan 3 minit berjalan kaki dari Sunway Medical Centre Velocity.`,
+  },
+  {
+    q: 'Bagaimana hendak ke sana dari stesen Maluri, dan di mana tempat letak kereta?',
+    a: 'Dari stesen LRT atau MRT Maluri, ikut papan tanda melalui Maluri Link Bridge ke Sunway Velocity Mall. Jaraknya dekat sahaja. Dari mall, ikut laluan bergambar di halaman Lokasi Kami. Jika memandu, masuk ke tempat letak kereta Signature 2 melalui Entry E atau Entry F dan naik lif ke tingkat G.',
   },
   {
     q: 'Apa yang perlu saya jangkakan semasa lawatan pertama saya?',

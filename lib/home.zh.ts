@@ -11,10 +11,11 @@
  */
 
 export const homeIntroZh = {
-  heading: '脊椎矫正与物理治疗,以您的脊椎为核心。',
+  heading: 'Cheras 的脊椎矫正诊所:先评估,再调整',
   body: [
-    'Persistence Chiropractic Care 是 Cheras, Kuala Lumpur 值得信赖的脊椎矫正与物理治疗中心,专注于脊椎调整与个人化的徒手护理。',
-    '我们先妥善评估,再以简单易懂的方式说明发现,包括护理不太可能改变的部分。',
+    'Persistence Chiropractic Care 是一家脊椎矫正与物理治疗诊所,位于 Sunway Velocity 的 Signature 2 底楼,步行 3 分钟就到 Sunway Medical Centre Velocity。我们护理的问题包括腰酸背痛、颈痛、头痛、坐骨神经痛和运动伤害。',
+    '第一次来,大部分时间是评估。脊椎矫正师用 Gonstead 方法一节一节检查脊椎;如果您需要的是练力量,就由物理治疗师来带。我们会用简单的话说明发现了什么,包括护理不太可能改变的部分。',
+    '每天营业,星期一至四和星期六开到晚上 8 点,下班后也来得及。',
   ],
 }
 
@@ -29,6 +30,6 @@ export const offersZh = [
     title: 'X-ray 分析',
     image: '/img/xray-assessment.webp',
     alt: '在 Cheras, Kuala Lumpur 的 Persistence Chiropractic Care,脊椎矫正师在灯箱上标示全脊椎 X-ray',
-    body: 'X-ray 是 Gonstead 评估的一部分:它有助于排除病变、显示椎间盘与脊椎关节的状况,并让脊椎矫正师判断问题所在及最佳的处理方式。我们会在病情需要时才进行影像检查,若其他医疗人员更适合协助,也会转介。',
+    body: 'X-ray 是 Gonstead 评估的一部分:它有助于排除病变、显示椎间盘与脊椎关节的状况,并让脊椎矫正师判断问题所在及最佳的处理方式。病情需要时,我们会请您到医院照 X-ray;若其他医疗人员更适合协助,也会转介。',
   },
 ]
