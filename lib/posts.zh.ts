@@ -9,6 +9,843 @@ import type { Post } from './posts.ts'
 
 export const postsZh: Post[] = [
   {
+    // Published 1 January 2027; review pending.
+    slug: 'back-pain-during-pregnancy',
+    title: '怀孕腰痛怎么办?各阶段原因、缓解方法与警号',
+    description:
+      '怀孕腰痛的原因、在家缓解的方法、侧睡时枕头怎么放、哪些运动适合孕妇,以及出现什么情况要马上联系医生或去医院。从怀孕初期到产后,每个阶段分开说明。',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'back-pain',
+    heroImage: {
+      src: '/img/pregnancy-side-sleep.webp',
+      alt: '插图:一名孕妇侧躺睡觉,两膝之间夹着枕头,肚子下方也垫着枕头',
+    },
+    keyTakeaways: [
+      {
+        q: '怀孕腰痛正常吗?',
+        a: '很常见,大部分孕妇都经历过。多半来自姿势改变、韧带变松和肌肉疲劳,不是宝宝有问题。',
+      },
+      {
+        q: '怀孕腰痛什么时候要担心?',
+        a: '37 周前一阵一阵地痛、出血、流羊水、胎动减少或剧烈头痛,立刻联系产科。腿、臀部或胯下麻木,直接去急诊。发烧、小便痛,或怀孕中后期才开始的腰痛,当天看医生。',
+      },
+      {
+        q: '孕妇腰痛怎么缓解?',
+        a: '保持活动、侧睡夹枕头、翻身时膝盖并拢、少提重物。温水冲澡对很多孕妇也有帮助。',
+      },
+      {
+        q: '怀孕腰痛怎么睡?',
+        a: '侧睡,枕头放在两膝之间和肚子下面。怀孕 28 周起,入睡时不要仰躺。',
+      },
+      {
+        q: '怀孕可以看脊椎矫正师吗?',
+        a: '怀孕顺利而且医生同意就可以。会避免照 X-ray,姿势也会调整,不压到肚子。',
+      },
+    ],
+    faqs: [
+      {
+        q: '腰痛是怀孕初期的征兆吗?',
+        a: '可能是其中一个变化,但腰痛的原因很多,不能用来判断有没有怀孕。月经没来就验孕。如果可能怀孕,又出血或下腹一边痛,要马上求医。突然剧痛、肩膀尖端痛或快要晕倒,直接去医院急诊。',
+      },
+      {
+        q: '怎么分辨腰痛和阵痛?',
+        a: '一般腰痛换姿势或休息会有变化。阵痛有规律,越来越密,腰和肚子常一起痛。未满 37 周或不确定,就打给产科。',
+      },
+      {
+        q: '怀孕可以擦药油或贴药膏吗?',
+        a: '先问医生或药剂师。有些药油和贴布的成分不建议在怀孕时使用,光看名字看不出来。',
+      },
+      {
+        q: '托腹带对怀孕腰痛有用吗?',
+        a: '有些孕妇走路或站着时戴,会觉得轻松一些。活动时才戴,不用整天戴,松紧可以请物理治疗师或助产士帮忙看。',
+      },
+      {
+        q: '脊椎矫正师可以把胎位转正吗?',
+        a: '我们不会声称可以做到。胎位不正,请和您的妇产科医生讨论有哪些选择和风险。',
+      },
+      {
+        q: '产后腰痛多久会好?',
+        a: '很多人几个星期到几个月会慢慢缓和。先从散步和盆底肌运动开始,徒手护理等产后检查过后再说;剖腹产要等更久,医生同意后再开始。有些人会拖得更久,没有好转就去检查。越来越痛、发烧或腿没力、麻木,先看医生。',
+      },
+    ],
+    citations: [
+      {
+        claim: '怀孕期间腰痛非常普遍。腰痛同时发烧、出血或小便痛,或发生在怀孕中后期而可能是早产,应尽快联系医生或助产士。',
+        source: 'NHS, Back pain in pregnancy',
+        url: 'https://www.nhs.uk/pregnancy/common-symptoms/back-pain/',
+      },
+      {
+        claim: '骨盆带疼痛不会伤害宝宝。走路、上下楼梯、单脚站立和翻身时较痛;膝盖并拢、坐着穿衣会有帮助。',
+        source: 'NHS, Pelvic pain in pregnancy',
+        url: 'https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/',
+      },
+      {
+        claim: '怀孕未满 37 周而有规律的发紧、流羊水或不寻常的背痛,应联系产科。',
+        source: 'NHS, Premature labour and birth',
+        url: 'https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/',
+      },
+      {
+        claim: '剧烈头痛、视力问题、肋骨下方疼痛和突然浮肿,可能是子痫前症,需要立即检查。',
+        source: 'NHS, Pre-eclampsia',
+        url: 'https://www.nhs.uk/conditions/pre-eclampsia/',
+      },
+      {
+        claim: '怀孕 28 周后,仰躺入睡与死产风险较高有关,应侧躺入睡。',
+        source: 'NHS, Tiredness and sleep problems in pregnancy',
+        url: 'https://www.nhs.uk/pregnancy/common-symptoms/tiredness/',
+      },
+      {
+        claim: '在 Kuala Lumpur 一家产前诊所的 358 名孕妇中,84.6% 在怀孕期间有背痛。',
+        source: 'Ng et al. (2017), Hormone Molecular Biology and Clinical Investigation',
+        url: 'https://doi.org/10.1515/hmbci-2017-0037',
+      },
+      {
+        claim: '运动可能减轻怀孕期间的腰痛和活动受限,但依据的质量偏低;徒手护理也可能有帮助,但只来自个别的小组比较。',
+        source: 'Liddle and Pennick (2015), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD001139.pub4',
+      },
+      {
+        claim:
+          '怀疑宫外孕要马上求医。肚子突然剧痛并头晕或晕倒,需要急诊。',
+        source: 'NHS, Ectopic pregnancy',
+        url: 'https://www.nhs.uk/conditions/ectopic-pregnancy/',
+      },
+      {
+        claim:
+          '避免需要平躺超过几分钟的运动,尤其是怀孕后期,也要避免有跌倒风险的活动。',
+        source: 'NHS, Exercise in pregnancy',
+        url: 'https://www.nhs.uk/pregnancy/keeping-well/exercise/',
+      },
+      {
+        claim:
+          '怀孕期间最好不要使用布洛芬,除非医生或药剂师建议。',
+        source: 'NHS, Ibuprofen for adults',
+        url: 'https://www.nhs.uk/medicines/ibuprofen-for-adults/',
+      },
+      {
+        claim:
+          '一边小腿或大腿抽痛、肿胀,皮肤发红或变深,可能是深静脉血栓;同时呼吸困难或胸痛,就是急症。',
+        source: 'NHS, DVT (deep vein thrombosis)',
+        url: 'https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/',
+      },
+      {
+        claim:
+          '怀孕期间腰痛的脊椎矫正护理,评级为尚无定论但倾向有利。',
+        source: 'Weis et al. (2020), Journal of Manipulative and Physiological Therapeutics',
+        url: 'https://doi.org/10.1016/j.jmpt.2020.05.005',
+      },
+      {
+        claim:
+          '怀孕和产后因脊椎手法受伤的公开个案很少,但通报有限。',
+        source: 'Stuber, Wynd and Weis (2012), Chiropractic & Manual Therapies',
+        url: 'https://doi.org/10.1186/2045-709X-20-8',
+      },
+      {
+        claim:
+          '怀孕初期最好不要蒸桑拿或泡热水池,因为会让体内温度升高。',
+        source: 'American College of Obstetricians and Gynecologists, Can I use a sauna or hot tub early in pregnancy?',
+        url: 'https://www.acog.org/womens-health/experts-and-stories/ask-acog/can-i-use-a-sauna-or-hot-tub-early-in-pregnancy',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'lower-back-pain-exercises',
+    title: '腰痛运动:刚痛时的拉伸与反复痛的力量训练',
+    description:
+      '腰痛做什么运动好?刚痛时做温和拉伸,反复痛就要练力量。10 个动作附步骤和次数,还有上班族五分钟护腰动作,以及什么时候该停、该看医生。',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'back-pain',
+    heroImage: {
+      src: '/img/blog-lower-back-hero.webp',
+      alt: '插图:一名上班族从椅子上站起来,双手扶着下背,痛的位置有金色光晕',
+    },
+    keyTakeaways: [
+      {
+        q: '腰痛可以运动吗?',
+        a: '大部分可以。刚痛时保持活动最重要;痛了三个月以上的人,规律运动往往能让疼痛减轻到自己感觉得到的程度。',
+      },
+      {
+        q: '腰痛做哪些拉伸比较好?',
+        a: '左右摆膝、猫骆驼式、婴儿式和抱膝贴胸。轻轻做一两分钟,一天两三次,痛到腿上就停。',
+      },
+      {
+        q: '腰痛总是复发,要练什么?',
+        a: '练腹部、侧腰和臀部的耐力,例如死虫式、跪姿侧棒和髋部铰链,每周至少两天,慢慢加。',
+      },
+      {
+        q: '腰刚痛的头几天该怎么做?',
+        a: '在舒服的范围内轻轻动:短距离散步、左右摆膝、骨盆后倾和猫骆驼式。不要长时间躺着。',
+      },
+      {
+        q: '久坐腰痛怎么办?',
+        a: '不要一直坐。每 30 到 45 分钟站起来走一走,轻轻后仰几次,做几下髋部铰链,坐回去时让腰有靠。',
+      },
+      {
+        q: '什么时候要停止腰痛运动?',
+        a: '出现尖锐的痛、痛到腿上,或隔天早上更痛,就停掉那个动作。有一点酸、几个小时内退掉,通常没问题。',
+      },
+    ],
+    faqs: [
+      {
+        q: '腰痛应该休息还是运动?',
+        a: '大部分情况下,轻轻动比躺着好。不要长时间躺在床上。避开明显会痛的动作,其他照常。',
+      },
+      {
+        q: '腰痛可以做仰卧起坐吗?',
+        a: '不是最好的选择。仰卧起坐让腰一直重复弯曲受力。死虫式和侧棒练到同样的肌肉,腰却比较稳。',
+      },
+      {
+        q: '腰痛可以每天拉伸吗?',
+        a: '可以,只要动作温和,做完后腰没有更痛,或更舒服。一天两三次、每次几分钟就够了。',
+      },
+      {
+        q: '腰痛运动多久才有效?',
+        a: '刚痛起来的,多半几个星期内会缓和。反复发作的,力量训练通常要持续几个星期才看得出差别。',
+      },
+      {
+        q: '运动后腰酸正常吗?',
+        a: '刚恢复活动时有一点酸,几个小时内退掉,很常见。如果是尖锐的痛、痛到腿上,或隔天早上更痛,就减轻或停掉那个动作。',
+      },
+      {
+        q: '腰痛连到腿上怎么办?',
+        a: '痛到腿上,尤其是过了膝盖,或带着发麻、麻木,可能和神经有关,这里有些动作不一定适合。请先看我们的坐骨神经痛运动,并找人评估。',
+      },
+      {
+        q: '哪些动作腰痛时要小心?',
+        a: '膝盖打直弯腰摸脚、大幅度扭腰、用力往后仰。腰正在痛的时候,这些动作的负担最大。',
+      },
+    ],
+    citations: [
+      {
+        claim: '对持续三个月以上的腰痛,运动减轻疼痛的幅度,大到患者感觉得到。',
+        source: 'Hayden et al. (2021), Cochrane Database of Systematic Reviews',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8477273/',
+      },
+      {
+        claim: '对刚发生的腰痛,特定运动与保持活动等做法相比,差别不大。',
+        source: 'Karlsson et al. (2020), Systematic Reviews',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7427286/',
+      },
+      {
+        claim: '英国指引建议腰痛患者保持活动,并在发作时考虑参加小组运动计划。',
+        source: 'National Institute for Health and Care Excellence (NICE), guideline NG59',
+        url: 'https://www.nice.org.uk/guidance/ng59/chapter/Recommendations',
+      },
+      {
+        claim:
+          '保持活动,避免长时间躺床。腰背痛同时胸痛、小便困难、生殖器周围麻木或两腿都有症状,需要紧急就医。',
+        source: 'NHS, Back pain',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+      {
+        claim:
+          '成年人每周应至少两天做锻炼主要肌肉群的力量运动。',
+        source: 'NHS, Physical activity guidelines for adults aged 19 to 64',
+        url: 'https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'sciatica-exercises',
+    title: '坐骨神经痛运动:7 个在家做的动作,先看什么姿势最痛',
+    description:
+      '坐骨神经痛做什么运动好?先看坐着痛还是站着痛,再选适合的拉伸。7 个动作附步骤、上班拉伸、床上 5 分钟练习,以及什么感觉代表要马上停。',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'sciatica',
+    heroImage: {
+      src: '/img/blog-sciatica-hero.webp',
+      alt: '插图:一名上班族从椅子上站起来,手扶着下背,一条金色的线沿着一条腿往下,显示坐骨神经痛的路线',
+    },
+    keyTakeaways: [
+      {
+        q: '坐骨神经痛可以运动吗?',
+        a: '大部分人可以,而且轻柔地动比一直躺着好。坐骨神经痛通常几个星期到几个月会好转,不是做一次就见效。',
+      },
+      {
+        q: '坐骨神经痛做哪个拉伸最好?',
+        a: '没有一个适合所有人。坐着最痛的,多半适合趴着撑起上身;站着最痛的,多半适合抱膝贴胸;臀部深处酸的,适合 4 字拉伸。',
+      },
+      {
+        q: '坐骨神经痛先从哪些运动开始?',
+        a: '少量多次地散步,再加两三个温和的动作,例如 4 字拉伸、臀桥或坐姿神经滑动。知道腿的反应之后,再慢慢增加。',
+      },
+      {
+        q: '怎么知道运动让坐骨神经痛变严重了?',
+        a: '痛或麻往腿的下方跑,或隔天早上更痛,就停掉那个动作。痛缩回臀部或腰,通常是好现象。',
+      },
+      {
+        q: '什么情况不应该自己运动?',
+        a: '小便困难、大小便失控、胯下麻木,两腿同时痛、没力或麻木,或腿越来越没力,马上去急诊部。发烧或体重下降,当天就看医生。',
+      },
+    ],
+    faqs: [
+      {
+        q: '坐骨神经痛时可以忍痛拉伸吗?',
+        a: '不可以。只拉到轻微的拉紧感,不要拉到刺痛,或让痛往下跑。忍着痛硬拉,通常只会让神经更受刺激。',
+      },
+      {
+        q: '坐骨神经痛可以躺在床上做运动吗?',
+        a: '可以。滑脚跟、轻轻摆膝和臀桥,在比较硬的床垫上都能做。站着、走路最痛的人,才加上抱膝贴胸。早上很僵,或不方便下到地上的长辈,都适合这样做。',
+      },
+      {
+        q: '坐骨神经痛走路好还是躺着好?',
+        a: '走路比较好。短短几次平地散步,让身体动起来又不会一直刺激神经。如果一走就腿痛,坐下就好,可能是椎管狭窄,改成走一段、坐一下。',
+      },
+      {
+        q: '坐骨神经痛运动一天做几次?',
+        a: '每天两次是不错的开始,中间穿插短距离散步。少量多次,通常比一次做很久适合受刺激的神经。',
+      },
+      {
+        q: '坐骨神经痛可以拉大腿后侧吗?',
+        a: '要小心。腿后面紧紧的感觉,可能来自神经而不是肌肉,用力拉可能更痛。先做神经滑动,等腿痛缓和后再拉。',
+      },
+      {
+        q: '坐骨神经痛不能做哪些动作?',
+        a: '看原因。椎间盘引起的,先避开弯腰摸脚和久坐;椎管狭窄的,先避开往后仰。任何让痛往脚下跑的动作,都先停。',
+      },
+      {
+        q: '坐骨神经痛运动多久有效?',
+        a: '很多人在几个星期内感觉得到不同,但要看原因和痛了多久。几个星期都没有进展,去评估比继续做同样的动作更有用。',
+      },
+    ],
+    citations: [
+      {
+        claim: '英国指引建议腰痛患者(无论有没有坐骨神经痛)保持活动,发作时可考虑参加团体运动课程。',
+        source: 'National Institute for Health and Care Excellence (NICE), guideline NG59',
+        url: 'https://www.nice.org.uk/guidance/ng59/chapter/Recommendations',
+      },
+      {
+        claim: '坐骨神经痛通常在几周到几个月内好转,应尽早开始轻柔运动,避免长时间坐着或躺着。两腿同时痛、生殖器或肛门周围麻木,或大小便突然难以控制,需要紧急就医。',
+        source: 'NHS, Sciatica',
+        url: 'https://www.nhs.uk/conditions/sciatica/',
+      },
+      {
+        claim: '重复动作时疼痛往脊椎方向收回,约四成患者会出现,并与较好的恢复有关。',
+        source: 'May, Runge & Aina (2018), Musculoskeletal Science and Practice',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/30273918/',
+      },
+      {
+        claim:
+          '椎管狭窄时,站立或走路症状常会加重,坐下或往前倾时缓和。',
+        source: 'MedlinePlus, Spinal stenosis',
+        url: 'https://medlineplus.gov/ency/article/000441.htm',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'yoga-for-posture',
+    title: '圆肩怎么改善?5 个按体态来选的瑜伽动作',
+    description:
+      '圆肩、上背僵硬或站着时重心偏一边,适合的瑜伽动作不一样。先做简单的体态自测,再学五个动作和十分钟练习,也说明瑜伽能改变什么、不能改变什么,何时要检查。',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'yoga-classes',
+    heroImage: {
+      src: '/img/beginner-yoga-mountain.webp',
+      alt: '插图:一名女性以山式站在瑜伽垫上,身体挺直,肩膀放松',
+    },
+    keyTakeaways: [
+      {
+        q: '瑜伽可以改善圆肩吗?',
+        a: '可以有帮助。瑜伽能练出撑直身体的力量和耐力,也能松开僵硬的上背。变化是慢慢来的,通常要几个月,幅度不大。',
+      },
+      {
+        q: '圆肩适合做哪些瑜伽动作?',
+        a: '夹肩胛骨和小蝗虫式最直接,再加上猫牛式松开上背,山式和战士二式练整体的稳定。',
+      },
+      {
+        q: '改善体态的瑜伽多久做一次?',
+        a: '每周三次,每次大约十分钟,上班时再穿插几次夹肩胛骨。',
+      },
+      {
+        q: '在办公室可以做吗?',
+        a: '可以。夹肩胛骨,以及坐着做的山式,在办公椅上就能做。',
+      },
+    ],
+    faqs: [
+      {
+        q: '做瑜伽多久体态会变好?',
+        a: '练完当下可能就觉得比较挺,但会慢慢回去。要维持得住,通常需要规律练几个月,因为肌肉的耐力要时间累积。',
+      },
+      {
+        q: '圆肩是胸肌太紧,还是背没力?',
+        a: '两样都可能有。拉胸口会比较舒服,但只拉伸可能不够,上背也要练力量。所以这里的动作,用力的比拉伸的多。',
+      },
+      {
+        q: '上班要一直把肩膀往后夹吗?',
+        a: '不用。一直用力夹,颈部和上背会很累。坐得轻松、挺直就好,每半个小时换一次姿势。',
+      },
+      {
+        q: '瑜伽和普拉提,哪个对体态比较好?',
+        a: '都有帮助。普拉提比较着重核心控制,瑜伽练全身和呼吸。您愿意持续去上的那一种,效果就比较好。',
+      },
+      {
+        q: '瑜伽可以矫正脊柱侧弯吗?',
+        a: '不可以,它不会改变侧弯的角度,但可能帮助力量和舒适度。有侧弯的人,先问清楚哪些动作适合自己的弯度。',
+      },
+    ],
+    citations: [
+      {
+        claim: '60 岁及以上、上背弧度较大的成年人,每周上三次、每次一小时的瑜伽课,共 24 周后,其中一种测量显示弧度略为减少,另一种测量没有明显变化。',
+        source: 'Greendale et al. (2009), Journal of the American Geriatrics Society',
+        url: 'https://doi.org/10.1111/j.1532-5415.2009.02391.x',
+      },
+      {
+        claim: '上背弧度较大,与肩膀疼痛没有明确关联。',
+        source: 'Barrett et al. (2016), Manual Therapy',
+        url: 'https://doi.org/10.1016/j.math.2016.07.008',
+      },
+      {
+        claim: '用频繁、短暂的站立和活动打断久坐,对健康有好处,对平时有运动的成年人也一样。',
+        source: 'Garber et al. (2011), American College of Sports Medicine position stand, Medicine & Science in Sports & Exercise',
+        url: 'https://doi.org/10.1249/MSS.0b013e318213fefb',
+      },
+      {
+        claim:
+          '骨质密度低的人,做瑜伽时应避免脊椎过度前弯。',
+        source: 'Lee et al. (2019), Mayo Clinic Proceedings',
+        url: 'https://doi.org/10.1016/j.mayocp.2018.09.024',
+      },
+      {
+        claim:
+          '运动可以减少上背的弧度,练力量可能比拉伸更重要。',
+        source: 'González-Gálvez, Gea-García and Marcos-Pardo (2019), PLoS One',
+        url: 'https://doi.org/10.1371/journal.pone.0216180',
+      },
+      {
+        claim:
+          '力量训练和拉伸运动可能有助于减少圆肩和上背的弧度。',
+        source: 'Sepehri et al. (2024), BMC Musculoskeletal Disorders',
+        url: 'https://doi.org/10.1186/s12891-024-07224-4',
+      },
+      {
+        claim:
+          '背部变形或晚上更痛,应该看医生。两腿都有症状、会阴失去知觉或大小便改变,需要紧急就医。',
+        source: 'NHS, Back pain',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+      {
+        claim:
+          '上背越来越弯,不论大人小孩,都应该看医生。',
+        source: 'NHS, Kyphosis',
+        url: 'https://www.nhs.uk/conditions/kyphosis/',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'lower-back-pain-left-side',
+    title: '左边腰痛是什么原因?先分清楚是腰还是肾',
+    description:
+      '左边腰痛多半是肌肉或关节,但也可能是肾脏。用三个检查分辨该先找谁,了解常见原因、右边腰痛有什么不同、在家怎么缓解,以及什么情况要马上去医院。',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'back-pain',
+    heroImage: {
+      src: '/img/back-pain-left-hero.webp',
+      alt: '插图:一名女性背对镜头,左手按着左侧腰部,那里有金色光晕',
+    },
+    keyTakeaways: [
+      {
+        q: '左边腰痛是什么原因?',
+        a: '最常见是左侧肌肉拉伤、关节受刺激或椎间盘。比较少见的是肾脏、子宫卵巢或其他器官。',
+      },
+      {
+        q: '怎么知道是不是肾的问题?',
+        a: '肾脏痛的位置通常比较高,在肋骨下方,换姿势往往也不会缓和。同时发烧、想吐、小便灼热或有血,更要怀疑肾脏,当天看医生。',
+      },
+      {
+        q: '左边腰痛严重吗?',
+        a: '通常不严重。如果胯下麻木、小便困难、两腿无力、突然剧痛快晕倒,或月经没来又下腹一边痛或出血,就是急症。',
+      },
+      {
+        q: '左边腰痛多久会好?',
+        a: '大部分单纯的腰痛几个星期内会明显好转。两三个星期没有改善,或一直在同一边复发,就该评估。',
+      },
+    ],
+    faqs: [
+      {
+        q: '早上起床左边腰痛,是睡姿的问题吗?',
+        a: '常常是。同一个姿势睡太久,或上面的腿往前扭,都会让腰僵硬。起来活动半小时内应该会松。试试两膝之间夹枕头。如果几个月来每天早上都僵很久,要给医生看看。',
+      },
+      {
+        q: '久坐会只有一边腰痛吗?',
+        a: '会。多数人坐得并不平均:靠着同一边扶手、总是跷同一只脚、钱包垫在一边。常换姿势,每 30 分钟站起来一次。',
+      },
+      {
+        q: '便秘或胀气会引起左边腰痛吗?',
+        a: '可能会让左下方隐隐作痛,因为大肠最后一段就在那里,排便后应该会缓和。大便有血、排便习惯改变几个星期或体重下降,要看医生。',
+      },
+      {
+        q: '女生左边腰痛有什么不同?',
+        a: '常见原因一样,但要多考虑几种可能。痛跟着月经周期来,应该先让医生检查,再处理腰。月经没来又下腹一边痛,要马上去医院。',
+      },
+      {
+        q: '左边腰痛可以找脊椎矫正师吗?',
+        a: '如果检查显示是关节或肌肉,徒手护理加上运动,可能让您活动得舒服一些。如果看起来不是腰的问题,我们会直接告诉您,并转介您看医生。',
+      },
+    ],
+    citations: [
+      {
+        claim: '肾结石的痛通常从腹部侧边或下背开始,可能延伸到鼠蹊部,时痛时停,有时伴有恶心或发烧。',
+        source: 'NHS, Kidney stones',
+        url: 'https://www.nhs.uk/conditions/kidney-stones/',
+      },
+      {
+        claim: '肾脏感染可引起发烧、恶心、下背或侧腰疼痛,以及小便疼痛或灼热。',
+        source: 'NHS, Kidney infection',
+        url: 'https://www.nhs.uk/conditions/kidney-infection/',
+      },
+      {
+        claim: '背痛通常在几周内改善。生殖器周围麻木、大小便改变、双腿症状或严重意外后的疼痛,需要紧急就医。',
+        source: 'NHS, Back pain',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+      {
+        claim: '宫外孕可引起下腹一侧疼痛并停经,通常发生在怀孕第 4 至 12 周。',
+        source: 'NHS, Ectopic pregnancy',
+        url: 'https://www.nhs.uk/conditions/ectopic-pregnancy/',
+      },
+      {
+        claim: '腹部或背部突然剧痛,同时皮肤苍白或失去知觉,可能是腹主动脉瘤破裂。',
+        source: 'NHS, Abdominal aortic aneurysm',
+        url: 'https://www.nhs.uk/conditions/abdominal-aortic-aneurysm/',
+      },
+      {
+        claim:
+          '肌肉或腰背的痛较常随动作改变;肾结石的痛常在肋骨下方,一阵一阵,小便可能有血。',
+        source: 'Grady Health, Kidney Stone or Back Pain: How to Tell the Difference',
+        url: 'https://www.gradyhealth.org/blog/kidney-stone-or-back-pain-how-to-tell-the-difference/',
+      },
+      {
+        claim:
+          '盲肠炎的痛通常从肚子中间开始,再移到右下腹,并越来越痛。',
+        source: 'NHS, Appendicitis',
+        url: 'https://www.nhs.uk/conditions/appendicitis/',
+      },
+      {
+        claim:
+          '上腹突然剧痛并传到背部,可能是急性胰脏炎。',
+        source: 'NHS, Acute pancreatitis',
+        url: 'https://www.nhs.uk/conditions/acute-pancreatitis/',
+      },
+      {
+        claim:
+          '带状疱疹先是身体一边的皮肤刺痛或疼痛,几天后长出皮疹。',
+        source: 'NHS, Shingles',
+        url: 'https://www.nhs.uk/conditions/shingles/',
+      },
+      {
+        claim:
+          '子宫内膜异位可引起严重经痛、下腹和腰痛,或行房时疼痛。',
+        source: 'NHS, Endometriosis',
+        url: 'https://www.nhs.uk/conditions/endometriosis/',
+      },
+      {
+        claim:
+          '胆结石的痛可能在右边肋骨下方,可持续几个小时。',
+        source: 'NHS, Gallstones',
+        url: 'https://www.nhs.uk/conditions/gallstones/',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'ankle-sprain-recovery',
+    title: '脚踝扭伤多久会好?恢复时间表与复健步骤',
+    description:
+      '脚踝扭伤多久会好?轻度 1 到 3 周、中度 3 到 6 周、重度约 3 个月。先学会分辨骨折,再看头三天怎么做、每周复健步骤和何时能跑步。',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'sports-injury-rehabilitation',
+    heroImage: {
+      src: '/img/ankle-sprain-elevate.webp',
+      alt: '插图:一名女性在沙发上休息,包着绷带的脚踝垫高在枕头上,上面放着冰袋',
+    },
+    keyTakeaways: [
+      {
+        q: '脚踝扭伤多久会好?',
+        a: '轻度大约一到三个星期,部分撕裂三到六个星期,完全断裂大约三个月。高位脚踝扭伤会更久。',
+      },
+      {
+        q: '怎么知道不是骨折?',
+        a: '能走四步,按脚踝和脚掌中段的骨头都不痛,骨折的机会不大。做不到的话,当天去照 X-ray。脚踝变形,或脚掌麻木、冰冷,请马上去急诊。',
+      },
+      {
+        q: '扭到脚踝要完全休息吗?',
+        a: '只要短时间。保护两三天,之后在舒服的范围内开始走和活动。早一点动,脚踝通常比较不会僵。',
+      },
+      {
+        q: '脚踝扭伤复健哪个动作最重要?',
+        a: '平衡训练。用痛的那只脚单脚站 30 秒,一天几次,能降低再扭到的机会。',
+      },
+    ],
+    faqs: [
+      {
+        q: '脚踝扭伤可以走路吗?',
+        a: '排除骨折后,只要不是拐得很厉害,就可以。短而正常的步伐,比单脚跳或拖着脚走好。如果当晚明显更肿,就减一点。',
+      },
+      {
+        q: '扭到脚踝可以找人推拿吗?',
+        a: '头几天不要。刚扭到就用力揉,可能更肿更痛;万一是骨折,还可能把骨头推移位。等消肿后,轻轻放松小腿没有问题。',
+      },
+      {
+        q: '脚踝扭伤要冰敷还是热敷?',
+        a: '头两三天冰敷,用布包着,每次最多 20 分钟。等消肿了、只剩下僵硬,再热敷会比较舒服。',
+      },
+      {
+        q: '扭伤一个月了还肿,正常吗?',
+        a: '傍晚有一点肿,持续几个星期很常见。如果没有慢慢消退,或会痛、会软脚,就该检查。可能是力量还不够,也可能要照影像,找出当初没发现的伤。',
+      },
+      {
+        q: '脚踝扭伤需要照 MRI 吗?',
+        a: '通常不用。怀疑高位脚踝扭伤,或认真复健六到八个星期还在痛,才比较需要。',
+      },
+      {
+        q: '为什么总是扭到同一只脚?',
+        a: '扭过之后,脚踝感觉倾斜的反应变慢,肌肉来不及拉住。没有练平衡,这个问题会留很久。就算过了几年,通常还是练得回来。',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          '脚踝扭伤按韧带受损程度分为 1 到 3 度。轻微扭伤约两周,较严重的需要 6 到 12 周,过程包括早期负重,再进行活动、力量和平衡训练。怀疑高位扭伤,或症状超过 6 到 8 周,才考虑 MRI。',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Sprained Ankle',
+        url: 'https://www.orthoinfo.org/en/diseases--conditions/sprained-ankle/',
+      },
+      {
+        claim: '一度扭伤通常需要 1 到 3 周,二度 3 到 6 周,三度可长达几个月。',
+        source: 'Harvard Health Publishing, Recovering from an ankle sprain',
+        url: 'https://www.harvardhealth.org/pain/recovering-from-an-ankle-sprain',
+      },
+      {
+        claim: '最初几天应保护、休息、冰敷、加压和抬高,避免热敷、酒精和按摩;疼痛允许时就要活动关节。',
+        source: 'NHS, Sprains and strains',
+        url: 'https://www.nhs.uk/conditions/sprains-and-strains/',
+      },
+      {
+        claim: '渥太华脚踝准则检查骨头压痛和能否走四步,很少漏掉脚踝和中足的骨折。',
+        source: 'Bachmann et al. (2003), BMJ',
+        url: 'https://doi.org/10.1136/bmj.326.7386.417',
+      },
+      {
+        claim: '韧带受伤后,建议使用护踝或贴扎并配合运动计划,而不是长时间固定。',
+        source: 'Vuurberg et al. (2018), British Journal of Sports Medicine',
+        url: 'https://doi.org/10.1136/bjsports-2017-098106',
+      },
+      {
+        claim:
+          '高位脚踝扭伤大约需要六周到六个月恢复,很多人一开始要短时间减少负重。',
+        source: 'Hospital for Special Surgery, High Ankle Sprain',
+        url: 'https://www.hss.edu/health-library/conditions-and-treatments/high-ankle-sprain',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'quad-stretches',
+    title: '大腿前侧拉伸:4 个动作,按您的情况选',
+    description:
+      '大腿前侧拉伸怎么做才拉得到?站姿、侧躺、毛巾辅助和半跪姿四种做法,各适合什么人、维持几秒、一周几次,三个常犯的错误,以及什么情况要先检查。',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'knee-pain',
+    heroImage: {
+      src: '/img/quad-stretch-standing.webp',
+      alt: '插图:一名女性扶着椅子保持平衡,把一边脚跟拉向臀部,拉伸大腿前侧',
+    },
+    keyTakeaways: [
+      {
+        q: '大腿前侧怎么拉才正确?',
+        a: '扶椅子站直,把一边脚跟往臀部拉,两边膝盖靠拢,骨盆往内收。感觉应该在大腿前侧,不在腰或膝盖。',
+      },
+      {
+        q: '大腿前侧拉伸要维持多久?',
+        a: '每次 30 到 60 秒,每边两到三次,每周四到五天。',
+      },
+      {
+        q: '抓不到脚怎么办?',
+        a: '趴下来,用皮带或毛巾套住脚踝慢慢拉。膝盖只弯到舒服的程度,毛巾越握越短,就是进步。',
+      },
+      {
+        q: '拉大腿前侧对膝盖痛有帮助吗?',
+        a: '大腿太紧的话,可能让膝盖前方舒服一点。最好搭配力量训练,不要只靠拉伸。',
+      },
+    ],
+    faqs: [
+      {
+        q: '为什么一直拉,大腿前侧还是很紧?',
+        a: '常常是骨盆没收好,肌肉没有真正拉长。先把骨盆收进去再拉。如果还是紧,可能是大腿太累,或力量跟不上您的运动量。',
+      },
+      {
+        q: '拉的时候膝盖痛正常吗?',
+        a: '不正常。膝盖骨上方有一点拉扯感没关系,关节里面痛或有压迫感,就是弯太多了。放松一点,或改用毛巾的做法。',
+      },
+      {
+        q: '用泡沫滚筒滚大腿,比拉伸好吗?',
+        a: '滚一滚会让大腿暂时松一点,有些人觉得比较舒服。选您愿意一直做下去的那个就好。',
+      },
+      {
+        q: '大腿拉伤了可以拉伸吗?',
+        a: '头几天不要。先让疼痛缓和,在舒服的范围内走动,等上下楼梯比较轻松后,再从很轻的弯膝盖开始。太早用力拉,可能扯到正在恢复的肌肉。',
+      },
+      {
+        q: '换过膝关节可以做这些拉伸吗?',
+        a: '请按照您的外科医生或物理治疗师的安排。弯膝盖是恢复的一部分,但弯多少、什么时候开始,要看您的手术,不要自己加网上的动作。',
+      },
+    ],
+    citations: [
+      {
+        claim: '站姿股四头肌拉伸每次维持 30 到 60 秒,重复两到三次,每周四到五天,过程中不要拱腰或扭转背部。',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Knee Conditioning Program',
+        url: 'https://www.orthoinfo.org/en/recovery/knee-conditioning-program/',
+      },
+      {
+        claim: '站姿股四头肌拉伸时,两边膝盖靠拢,弯起的膝盖指向地面,不往外偏。这个拉伸也可以侧躺或趴着做。',
+        source: 'MyHealth Alberta, Quadricep Muscle Strain: Rehab Exercises',
+        url: 'https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=bo1537',
+      },
+      {
+        claim: '运动前后拉伸,对之后几天的肌肉酸痛几乎没有影响。',
+        source: 'Herbert, de Noronha and Kamper (2011), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD004577.pub3',
+      },
+      {
+        claim:
+          '一边小腿或大腿抽痛、肿胀,皮肤发红或变深,可能是深静脉血栓;同时呼吸困难或胸痛,就是急症。',
+        source: 'NHS, DVT (deep vein thrombosis)',
+        url: 'https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/',
+      },
+      {
+        claim:
+          '股四头肌腱断裂时,可能听到「啪」一声,膝盖骨上方凹陷,膝盖发软、伸不直。',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Quadriceps Tendon Tear',
+        url: 'https://www.orthoinfo.org/bodypart/kneelower-leg/quadriceps-tendon-tear/',
+      },
+      {
+        claim:
+          '大腿被撞后剧痛并发麻,可能是肌肉内压力过高,属于急症。',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Muscle Contusion (Bruise)',
+        url: 'https://www.orthoinfo.org/diseases--conditions/sports-injuries/muscle-contusion-bruise/',
+      },
+      {
+        claim:
+          '膝盖骨周围疼痛时,建议同时做股四头肌的力量和拉伸运动。',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Patellofemoral Pain Syndrome',
+        url: 'https://www.orthoinfo.org/bodypart/kneelower-leg/patellofemoral-pain-syndrome/',
+      },
+      {
+        claim:
+          '发育中的青少年,股四头肌会拉扯膝盖骨下方的生长区,使它疼痛肿胀。',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Osgood-Schlatter Disease (Knee Pain)',
+        url: 'https://www.orthoinfo.org/bodypart/kneelower-leg/osgood-schlatter-disease-knee-pain/',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'plantar-fasciitis-exercises',
+    title: '足底筋膜炎运动:5 个在家做的拉伸与强化动作',
+    description:
+      '足底筋膜炎做什么运动好?照顺序学脚底拉伸、扶墙拉小腿和提踵,每个动作做多久、多久一次、痛到什么程度还能继续,附一星期运动表,以及要先看医生的情况。',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'plantar-fasciitis',
+    heroImage: {
+      src: '/img/pf-ex-fascia-stretch.webp',
+      alt: '插图:一名女性坐在木椅上,把一只脚的脚趾往回拉来拉伸脚底,脚跟周围有金色光晕',
+    },
+    keyTakeaways: [
+      {
+        q: '足底筋膜炎做什么运动最好?',
+        a: '脚底拉伸、扶墙拉小腿和慢速提踵。拉伸让早上好过一点,提踵让小腿和脚慢慢承受更多重量。',
+      },
+      {
+        q: '足底筋膜炎的运动多久做一次?',
+        a: '拉伸每天做,脚底拉伸要在早上第一步之前。提踵隔天做,让脚跟有一天恢复。',
+      },
+      {
+        q: '怎么知道自己做太多了?',
+        a: '看隔天早上的第一步。一样或更好,份量就对;明显更痛,就先减几天。',
+      },
+      {
+        q: '足底筋膜炎运动多久见效?',
+        a: '早上可能在几个星期内变轻松;完全恢复多半要几个月。能持续做的份量,比一次做很猛更重要。',
+      },
+    ],
+    faqs: [
+      {
+        q: '可以躺在床上做足底筋膜炎的拉伸吗?',
+        a: '可以,而且是好习惯。起床前用手或毛巾套住脚掌,把脚趾往回拉,维持 20 秒,做三次。两分钟就做完,第一步通常没那么刺痛。',
+      },
+      {
+        q: '足底筋膜炎可以走路运动吗?',
+        a: '穿有缓冲的鞋子、走短一点通常没问题。在硬地上走很久可能会退步。隔天早上更痛的话,就把一次长的拆成两次短的。',
+      },
+      {
+        q: '足底筋膜炎可以按摩脚底吗?',
+        a: '可以。一天结束时,用球或冰水瓶在脚底滚几分钟,可能会舒服一些。力道要轻,不要用力压最痛的那一点。',
+      },
+      {
+        q: '足底筋膜炎要避免哪些运动?',
+        a: '暂时避免跳跃、跳绳、冲刺,以及在硬地上光脚运动。如果单脚提踵让您隔天走路一拐一拐,也先停一停。',
+      },
+      {
+        q: '只有一只脚痛,两只脚都要拉吗?',
+        a: '建议两边都做,只多花一分钟,而且小腿紧通常两边都紧。提踵一开始也用双脚做。',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          '拉伸小腿和足底筋膜是缓解这种疼痛的主要方法。足底筋膜拉伸最好在早上站立或走路之前做,夜间护具和有缓冲的脚跟垫也有帮助。超过 90% 的人在开始简单措施后 10 个月内改善。',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Plantar Fasciitis and Bone Spurs',
+        url: 'https://www.orthoinfo.org/en/diseases--conditions/plantar-fasciitis-and-bone-spurs/',
+      },
+      {
+        claim: '居家运动包括坐姿足底筋膜拉伸和扶墙小腿拉伸,各维持 20 秒做三次,脚趾抓毛巾 10 到 15 次,以及两组各 10 次的慢速提踵。',
+        source: 'American Physical Therapy Association, ChoosePT, Six Exercises for Plantar Fasciitis and Heel Pain',
+        url: 'https://www.choosept.com/health-tips/six-exercises-plantar-fasciitis-heel-pain',
+      },
+      {
+        claim: '两组都使用鞋垫时,脚趾下垫毛巾、隔天做的单脚提踵,三个月时的效果优于每天拉伸;一个月、六个月和十二个月时没有差别。',
+        source: 'Rathleff et al. (2015), Scandinavian Journal of Medicine & Science in Sports',
+        url: 'https://doi.org/10.1111/sms.12313',
+      },
+      {
+        claim: '足底筋膜炎患者应避免光脚走在硬地上,也避免人字拖和没有后跟的拖鞋;有糖尿病、脚部刺麻或失去感觉的人应看医生。',
+        source: 'NHS, Plantar fasciitis',
+        url: 'https://www.nhs.uk/conditions/plantar-fasciitis/',
+      },
+      {
+        claim:
+          '受伤后脚跟剧痛、开始痛时听到「啪」一声、脚变形或无法走路,需要马上求医。',
+        source: 'NHS, Heel pain',
+        url: 'https://www.nhs.uk/symptoms/foot-pain/heel-pain/',
+      },
+      {
+        claim:
+          '八个星期后,做足底筋膜拉伸的人,早上第一步的疼痛比做跟腱拉伸的人轻。',
+        source: 'DiGiovanni et al. (2003), The Journal of Bone and Joint Surgery',
+        url: 'https://doi.org/10.2106/00004623-200307000-00013',
+      },
+    ],
+    draft: false,
+  },
+  {
       // Chinese edition of pc075 (2026-12-05). KEYWORD: 瑜伽动作, 320/mo (Ubersuggest, locId 2458),
       // framed for beginners in the title. The zh yoga-classes page targets 瑜伽 and already ranks
       // #6 for 瑜伽动作 初学者 马来西亚, so this post is the pose guide and the class page stays the
@@ -197,8 +1034,6 @@ export const postsZh: Post[] = [
           url: 'https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/exercises-for-knee-problems/',
         },
       ],
-      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
-      lastReviewed: '2026-12-23',
       draft: false,
     },
   {
@@ -683,8 +1518,6 @@ export const postsZh: Post[] = [
           url: 'https://www.nhs.uk/conditions/back-pain/',
         },
       ],
-      // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
-      lastReviewed: '2026-12-23',
       draft: false,
     },
   {

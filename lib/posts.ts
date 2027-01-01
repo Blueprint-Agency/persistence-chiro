@@ -78,6 +78,708 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    // Published 1 January 2027; review pending.
+    slug: 'yoga-for-posture',
+    title: 'Yoga for Posture: 5 Poses Matched to How You Sit',
+    description:
+      'Yoga for posture that builds strength to stay upright: five poses matched to rounded shoulders, a stiff back or a swayed stance, plus a 10-minute routine.',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'yoga-classes',
+    heroImage: {
+      src: '/img/beginner-yoga-mountain.webp',
+      alt: 'Illustration of a woman standing upright in mountain pose on a yoga mat with relaxed shoulders',
+    },
+    keyTakeaways: [
+      {
+        q: 'Can yoga improve your posture?',
+        a: 'It can. Yoga builds the strength and stamina to stay upright and loosens a stiff upper back. Expect gradual, modest change over a few months.',
+      },
+      {
+        q: 'Which yoga poses are best for posture?',
+        a: 'Mountain pose, shoulder blade squeeze, cat-cow, baby locust and warrior 2. Choose by habit: upper back work for rounded shoulders, hip work if you sway or lean.',
+      },
+      {
+        q: 'How often should I do yoga for posture?',
+        a: 'Three times a week for about ten minutes, plus short resets during the working day.',
+      },
+      {
+        q: 'Can I do yoga for posture at my desk?',
+        a: 'Yes. The shoulder blade squeeze and a tall seated version of mountain pose both work on an office chair.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How long does it take for yoga to improve posture?',
+        a: 'You may feel taller straight after a session, but that fades. Lasting change takes a few months of regular practice, because muscles need time to build stamina.',
+      },
+      {
+        q: 'Can yoga straighten rounded shoulders?',
+        a: 'If the rounding comes from habit and weak upper back muscles, yoga can help bring your shoulders back more easily. If they stay rounded even when you lie flat on the floor, have them assessed.',
+      },
+      {
+        q: 'Is yoga or Pilates better for posture?',
+        a: 'Both can help. Pilates focuses more on core control, and yoga more on the whole body and breathing. The one you turn up for will do more for you.',
+      },
+      {
+        q: 'Should I pull my shoulders back all day?',
+        a: 'No. Holding them back hard makes your neck and upper back tired. Aim for easy and upright, and change position every half an hour.',
+      },
+      {
+        q: 'Can yoga correct scoliosis?',
+        a: 'No, it does not correct the curve. It may help with strength and comfort. Anyone with scoliosis should get advice on which poses suit their curve.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'In adults aged 60 and over with a rounded upper back, one-hour yoga classes three days a week for 24 weeks reduced the curve by a small amount on one measure, with no clear change on another.',
+        source: 'Greendale et al. (2009), Journal of the American Geriatrics Society',
+        url: 'https://doi.org/10.1111/j.1532-5415.2009.02391.x',
+      },
+      {
+        claim: 'A more rounded upper back is not clearly linked with shoulder pain.',
+        source: 'Barrett et al. (2016), Manual Therapy',
+        url: 'https://doi.org/10.1016/j.math.2016.07.008',
+      },
+      {
+        claim:
+          'Breaking up long periods of sitting with frequent short bouts of standing and activity has health benefits, even for physically active adults.',
+        source: 'Garber et al. (2011), American College of Sports Medicine position stand, Medicine & Science in Sports & Exercise',
+        url: 'https://doi.org/10.1249/MSS.0b013e318213fefb',
+      },
+      {
+        claim:
+          'People with low bone density should avoid extreme forward bending of the spine in yoga.',
+        source: 'Lee et al. (2019), Mayo Clinic Proceedings',
+        url: 'https://doi.org/10.1016/j.mayocp.2018.09.024',
+      },
+      {
+        claim:
+          'Exercise can reduce upper back rounding, and strengthening may matter more than stretching.',
+        source: 'González-Gálvez, Gea-García and Marcos-Pardo (2019), PLoS One',
+        url: 'https://doi.org/10.1371/journal.pone.0216180',
+      },
+      {
+        claim:
+          'Strengthening and stretching exercises may reduce rounded shoulders and upper back rounding.',
+        source: 'Sepehri et al. (2024), BMC Musculoskeletal Disorders',
+        url: 'https://doi.org/10.1186/s12891-024-07224-4',
+      },
+      {
+        claim:
+          'See a doctor if the back has changed shape or the pain is worse at night. Symptoms in both legs, loss of feeling around the genitals or bladder or bowel changes need emergency care.',
+        source: 'NHS, Back pain',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+      {
+        claim:
+          'A curve in the upper back that is getting more rounded should be seen by a doctor, in adults and in children.',
+        source: 'NHS, Kyphosis',
+        url: 'https://www.nhs.uk/conditions/kyphosis/',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'yoga-for-flexibility',
+    title: 'Yoga for Flexibility: 6 Poses for Your Tight Spots',
+    description:
+      'Yoga for flexibility if you feel stiff: three quick tests to find your tight areas, six poses matched to them, a four-week plan and why progress stalls.',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'yoga-classes',
+    heroImage: {
+      src: '/img/beginner-yoga-seated-forward-bend.webp',
+      alt: 'Illustration of a woman sitting on a yoga mat with her legs stretched out, reaching forward towards her feet with a long back',
+    },
+    keyTakeaways: [
+      {
+        q: 'Does yoga make you more flexible?',
+        a: 'Usually, if you keep it up. With two or three short sessions a week, give it about two to three months.',
+      },
+      {
+        q: 'How long should I hold a yoga pose for flexibility?',
+        a: 'About 30 seconds, twice on each side, so each tight area gets about a minute. Practising on more days adds up faster than one long session.',
+      },
+      {
+        q: 'Which yoga poses are best for stiff beginners?',
+        a: 'Chair forward fold, low lunge, seated figure four, seated side stretch and child’s pose. Each has an easier version.',
+      },
+      {
+        q: 'Can I do yoga if I am not flexible?',
+        a: 'Yes. Being stiff is a reason to start, not a reason to wait. Bend your knees, use a chair and stop at a mild pull.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How often should I do yoga to become more flexible?',
+        a: 'At least two days a week. Start with three, then build towards five short sessions if you want faster progress. Short sessions on separate days work better than one long one at the weekend.',
+      },
+      {
+        q: 'Is it better to stretch in the morning or at night?',
+        a: 'Whichever you will keep doing. Many people feel stiffer in the morning, so go gently then. Many people find the evening more comfortable, once they have been moving all day.',
+      },
+      {
+        q: 'Is it too late to get flexible after 50?',
+        a: 'No. It may take longer, but muscles and joints still respond to regular stretching later in life. Start with chair versions, and add strength and balance work as well.',
+      },
+      {
+        q: 'Should yoga hurt if it is working?',
+        a: 'No. A steady pull is right. Sharp pain, pinching in a joint, or tingling means come out of the pose. Mild soreness the next day is normal when you are new.',
+      },
+      {
+        q: 'Which is better for flexibility, yoga or stretching?',
+        a: 'The stretch itself is much the same. Yoga adds breathing, balance and some strength, and a class gives you a fixed time to do it. Plain stretching is easier to fit in at a desk.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Adults are advised to do flexibility exercises for each major muscle group, for a total of 60 seconds per exercise, on two or more days a week.',
+        source: 'Garber et al. (2011), American College of Sports Medicine position stand, Medicine & Science in Sports & Exercise',
+        url: 'https://doi.org/10.1249/MSS.0b013e318213fefb',
+      },
+      {
+        claim: 'Flexibility and balance improved in male college athletes after ten weeks of yoga sessions twice a week.',
+        source: 'Polsgrove, Eggleston and Lockyer (2016), International Journal of Yoga',
+        url: 'https://doi.org/10.4103/0973-6131.171710',
+      },
+      {
+        claim: 'The total time spent stretching across the week matters more for range of movement than how long one session lasts.',
+        source: 'Thomas et al. (2018), International Journal of Sports Medicine',
+        url: 'https://doi.org/10.1055/s-0044-101146',
+      },
+      {
+        claim:
+          'Pregnant women, older adults and people with health conditions should talk to their health care provider about yoga, and may need to change or avoid some poses.',
+        source: 'National Center for Complementary and Integrative Health, Yoga: Effectiveness and Safety',
+        url: 'https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety',
+      },
+      {
+        claim:
+          'People with low bone density should avoid extreme forward bending of the spine in yoga.',
+        source: 'Lee et al. (2019), Mayo Clinic Proceedings',
+        url: 'https://doi.org/10.1016/j.mayocp.2018.09.024',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending. Illustrations are AI art, so no alt text names Cheras.
+    slug: 'lower-back-pain-left-side',
+    title: 'Lower Back Pain on the Left Side: Causes and What to Do',
+    description:
+      'Lower back pain on the left side is usually a muscle or joint. See three checks to tell it from kidney pain, what the right side means and when to see a doctor.',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'back-pain',
+    heroImage: {
+      src: '/img/back-pain-left-hero.webp',
+      alt: 'Illustration of a woman seen from behind with her left hand pressed to the left side of her lower back, where there is a golden glow',
+    },
+    keyTakeaways: [
+      {
+        q: 'What causes lower back pain on the left side?',
+        a: 'Most often a strained muscle, an irritated joint or a disc on that side. Less often a kidney, the womb or ovaries, or another organ.',
+      },
+      {
+        q: 'How do I know if it is my kidney?',
+        a: 'Kidney pain usually sits higher, under the ribs, and changing position often doesn’t ease it. Fever, feeling sick, or burning or blood when you pee also point to a kidney. See a doctor the same day.',
+      },
+      {
+        q: 'Is left-sided back pain serious?',
+        a: 'Usually not. It is an emergency if you have numbness around the genitals or back passage, trouble passing urine, weakness in both legs, sudden severe pain with faintness, or a missed period with low one-sided tummy pain or bleeding.',
+      },
+      {
+        q: 'How long does it take to go away?',
+        a: 'Most simple back pain is much better within a few weeks. If it has not improved after two or three weeks, or it keeps returning on the same side, have it assessed.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Why does my lower left back hurt when I wake up?',
+        a: 'Usually stiffness from lying in one position, often with the top leg twisted across. It should ease within half an hour of moving. Try a pillow between your knees. Stiffness that lasts longer than that every morning for months is worth showing to a doctor.',
+      },
+      {
+        q: 'Can sitting too long cause pain on only one side?',
+        a: 'Yes. Most of us sit unevenly: leaning on one armrest, legs crossed the same way, or a wallet under one side. Change position often and stand up every 30 minutes.',
+      },
+      {
+        q: 'Can constipation or wind cause lower left back pain?',
+        a: 'It can add an ache low on the left, because the last part of the bowel sits there. It should pass once you have opened your bowels. Blood in the stool, a change in bowel habit that lasts weeks or weight loss needs a doctor.',
+      },
+      {
+        q: 'Is left-side back pain in women different?',
+        a: 'The common causes are the same, but there are more possibilities. Pain that follows your cycle should be checked by a doctor before anyone works on your back. Low one-sided pain with a missed period needs a hospital straight away.',
+      },
+      {
+        q: 'Can a chiropractor help with one-sided back pain?',
+        a: 'If the examination shows that it comes from a joint or muscle, hands-on care and exercise may help you move more comfortably. If it does not look like your back, we will tell you and refer you to a doctor.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Kidney stone pain usually starts in the side of the tummy or lower back, may spread to the groin and can come and go, sometimes with nausea or a high temperature.',
+        source: 'NHS, Kidney stones',
+        url: 'https://www.nhs.uk/conditions/kidney-stones/',
+      },
+      {
+        claim:
+          'A kidney infection can cause fever, sickness, pain in the lower back or side, and pain or burning when passing urine.',
+        source: 'NHS, Kidney infection',
+        url: 'https://www.nhs.uk/conditions/kidney-infection/',
+      },
+      {
+        claim:
+          'Back pain usually improves within a few weeks. Numbness around the genitals, bladder or bowel changes, symptoms in both legs or pain after a serious accident need emergency care.',
+        source: 'NHS, Back pain',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+      {
+        claim:
+          'An ectopic pregnancy can cause pain low down on one side with a missed period, usually between the 4th and 12th week of pregnancy.',
+        source: 'NHS, Ectopic pregnancy',
+        url: 'https://www.nhs.uk/conditions/ectopic-pregnancy/',
+      },
+      {
+        claim:
+          'Sudden, severe pain in the tummy or back with pale or grey skin or loss of consciousness can be a ruptured abdominal aortic aneurysm.',
+        source: 'NHS, Abdominal aortic aneurysm',
+        url: 'https://www.nhs.uk/conditions/abdominal-aortic-aneurysm/',
+      },
+      {
+        claim:
+          'Muscle or back pain is more likely to change with movement. Kidney stone pain often sits below the ribs, comes in waves and may come with blood in the urine.',
+        source: 'Grady Health, Kidney Stone or Back Pain: How to Tell the Difference',
+        url: 'https://www.gradyhealth.org/blog/kidney-stone-or-back-pain-how-to-tell-the-difference/',
+      },
+      {
+        claim:
+          'Appendicitis pain usually starts in the middle of the tummy and moves to the lower right side, getting worse.',
+        source: 'NHS, Appendicitis',
+        url: 'https://www.nhs.uk/conditions/appendicitis/',
+      },
+      {
+        claim:
+          'Sudden, severe pain in the upper tummy that spreads to the back can be acute pancreatitis.',
+        source: 'NHS, Acute pancreatitis',
+        url: 'https://www.nhs.uk/conditions/acute-pancreatitis/',
+      },
+      {
+        claim:
+          'Shingles starts with tingling or pain in an area of skin on one side of the body, followed by a rash a few days later.',
+        source: 'NHS, Shingles',
+        url: 'https://www.nhs.uk/conditions/shingles/',
+      },
+      {
+        claim:
+          'Endometriosis can cause severe period pain, and pain in the lower tummy and back or during sex.',
+        source: 'NHS, Endometriosis',
+        url: 'https://www.nhs.uk/conditions/endometriosis/',
+      },
+      {
+        claim:
+          'Gallstone pain can be felt just under the right ribs and can last for several hours.',
+        source: 'NHS, Gallstones',
+        url: 'https://www.nhs.uk/conditions/gallstones/',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'ankle-sprain-recovery',
+    title: 'Ankle Sprain Recovery: Timeline, Steps and Warning Signs',
+    description:
+      'How long an ankle sprain takes to heal by grade, what to do in the first three days and each week after, and the signs that mean you need an X-ray first.',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'sports-injury-rehabilitation',
+    heroImage: {
+      src: '/img/ankle-sprain-elevate.webp',
+      alt: 'Illustration of a woman resting on a sofa with a bandaged ankle raised on pillows under an ice pack',
+    },
+    keyTakeaways: [
+      {
+        q: 'How long does an ankle sprain take to heal?',
+        a: 'About one to three weeks for a mild sprain, three to six weeks for a partial tear and around three months for a full tear. A high ankle sprain takes longer.',
+      },
+      {
+        q: 'How do I know it is not broken?',
+        a: 'If you can take four steps and the bones around the ankle and midfoot are not sore to press, a fracture is unlikely. If you can’t, have an X-ray the same day. If it looks out of shape or the foot is numb or cold, go to A&E.',
+      },
+      {
+        q: 'Should I rest a sprained ankle completely?',
+        a: 'Only briefly. Protect it for two or three days, then start walking and moving within comfort. Ankles that move early usually stiffen less.',
+      },
+      {
+        q: 'What is the most important exercise after a sprain?',
+        a: 'Balance work. Standing on the sore leg for 30 seconds a few times a day helps lower the chance of spraining it again.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is it OK to walk on a sprained ankle?',
+        a: 'Yes, once a fracture is ruled out and you can do it without a heavy limp. Short, normal steps help more than hopping or dragging the foot. Cut back if the swelling is clearly worse that evening.',
+      },
+      {
+        q: 'Can I go for an urut after spraining my ankle?',
+        a: 'Not in the first few days. Firm rubbing on a fresh sprain can increase the swelling and the pain, and it can move a bone that is broken. Light massage of the calf later on is fine.',
+      },
+      {
+        q: 'Should I use heat or ice on a sprained ankle?',
+        a: 'Ice for the first two or three days, wrapped in a cloth, up to 20 minutes at a time. Warmth can feel good later, when the swelling has settled and the ankle is just stiff.',
+      },
+      {
+        q: 'Why is my ankle still swollen after a month?',
+        a: 'A little swelling at the end of the day is common for weeks. If it is not slowly going down, or the ankle hurts or gives way, have it examined. It may need more strength work, or a scan to look for something that was missed.',
+      },
+      {
+        q: 'Do I need an MRI for an ankle sprain?',
+        a: 'Usually not. An MRI makes sense if a high ankle sprain is suspected, or if the ankle still hurts six to eight weeks later despite good rehab.',
+      },
+      {
+        q: 'Why do I keep spraining the same ankle?',
+        a: 'After a sprain the ankle is slower to sense that it is tipping, and the muscles react late. Without balance training that can stay with you for a long time. It can usually be trained, even years afterwards.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Ankle sprains are graded 1 to 3 by ligament damage. Recovery may take two weeks for minor sprains and up to 6 to 12 weeks for more severe ones, with early weight bearing, then movement, strength and balance training. MRI is considered for a suspected high ankle sprain or symptoms beyond 6 to 8 weeks.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Sprained Ankle',
+        url: 'https://www.orthoinfo.org/en/diseases--conditions/sprained-ankle/',
+      },
+      {
+        claim:
+          'Grade 1 sprains usually take 1 to 3 weeks, grade 2 sprains 3 to 6 weeks, and grade 3 sprains up to several months.',
+        source: 'Harvard Health Publishing, Recovering from an ankle sprain',
+        url: 'https://www.harvardhealth.org/pain/recovering-from-an-ankle-sprain',
+      },
+      {
+        claim:
+          'For the first few days protect, rest, ice, compress and raise the joint, and avoid heat, alcohol and massage. Keep moving it once pain allows.',
+        source: 'NHS, Sprains and strains',
+        url: 'https://www.nhs.uk/conditions/sprains-and-strains/',
+      },
+      {
+        claim:
+          'The Ottawa ankle rules, which check bone tenderness and the ability to take four steps, miss very few fractures of the ankle and midfoot.',
+        source: 'Bachmann et al. (2003), BMJ',
+        url: 'https://doi.org/10.1136/bmj.326.7386.417',
+      },
+      {
+        claim: 'A brace or tape together with an exercise programme is recommended after a ligament injury, in preference to long immobilisation.',
+        source: 'Vuurberg et al. (2018), British Journal of Sports Medicine',
+        url: 'https://doi.org/10.1136/bjsports-2017-098106',
+      },
+      {
+        claim:
+          'High ankle sprains take from about six weeks to six months to recover, and many need a short period of limited weight bearing first.',
+        source: 'Hospital for Special Surgery, High Ankle Sprain',
+        url: 'https://www.hss.edu/health-library/conditions-and-treatments/high-ankle-sprain',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending. Illustrations are AI art, so no alt text names Cheras.
+    slug: 'quad-stretches',
+    title: 'Quad Stretches: 4 Exercises for the Front of Your Thigh',
+    description:
+      'Four quad stretching exercises and who each one suits, from the standing stretch to a strap version for stiff knees, with hold times and common mistakes.',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'knee-pain',
+    heroImage: {
+      src: '/img/quad-stretch-standing.webp',
+      alt: 'Illustration of a woman holding a chair for balance and drawing one heel towards her buttock to stretch the front of her thigh',
+    },
+    keyTakeaways: [
+      {
+        q: 'How do you stretch your quads properly?',
+        a: 'Stand tall holding a chair, draw one heel towards your buttock, keep your knees together and tuck your hips under. You should feel it along the front of the thigh, not in your back or knee.',
+      },
+      {
+        q: 'How long should you hold a quad stretch?',
+        a: 'Hold for 30 to 60 seconds, two or three times on each leg, four or five days a week.',
+      },
+      {
+        q: 'What if I cannot reach my foot?',
+        a: 'Lie on your front and use a belt or towel round your ankle. The knee only bends as far as is comfortable, and you can measure your progress by how short the strap gets.',
+      },
+      {
+        q: 'Do quad stretches help knee pain?',
+        a: 'They may ease the front of the knee when the thigh is tight. Pair them with strength exercises rather than relying on stretches alone.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Why do my quads feel tight even though I stretch?',
+        a: 'Often the hips are the missing part. If your pelvis tips forward while you stretch, the muscle never lengthens fully. Tuck your hips first. Tightness that stays can also come from thighs that are tired or not strong enough for your sport.',
+      },
+      {
+        q: 'Should I feel a quad stretch in my knee?',
+        a: 'No. A light pull above the kneecap is fine, but pain or pressure in the joint means the knee is bent too far. Ease off or change to the strap version.',
+      },
+      {
+        q: 'Is foam rolling better than stretching for quads?',
+        a: 'Rolling can make the thigh feel looser for a while, and some people find it more comfortable. Choose the one you will keep doing.',
+      },
+      {
+        q: 'Can I stretch a pulled quad?',
+        a: 'Not in the first few days. Let the pain settle, keep walking within comfort, and begin with very gentle bends once stairs are easier. A strong stretch too early can pull on the healing muscle.',
+      },
+      {
+        q: 'Are quad stretches safe after a knee replacement?',
+        a: 'Follow the plan from your surgeon or physiotherapist. Bending the knee is part of recovery, but how far and how soon depends on your operation, so check before adding stretches from a website.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'The standing quadriceps stretch is held for 30 to 60 seconds, repeated two to three times, four to five days a week, without arching or twisting the back.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Knee Conditioning Program',
+        url: 'https://www.orthoinfo.org/en/recovery/knee-conditioning-program/',
+      },
+      {
+        claim:
+          'In the standing quad stretch the knees stay next to each other and the bent knee points straight at the ground, not out to the side. The stretch can also be done lying on the side or the stomach.',
+        source: 'MyHealth Alberta, Quadricep Muscle Strain: Rehab Exercises',
+        url: 'https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=bo1537',
+      },
+      {
+        claim: 'Stretching before or after exercise makes little or no difference to muscle soreness over the following days.',
+        source: 'Herbert, de Noronha and Kamper (2011), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD004577.pub3',
+      },
+      {
+        claim:
+          'Throbbing pain and swelling in one calf or thigh, with red or darkened skin, can be a deep vein thrombosis. With breathlessness or chest pain it is an emergency.',
+        source: 'NHS, DVT (deep vein thrombosis)',
+        url: 'https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/',
+      },
+      {
+        claim:
+          'A torn quadriceps tendon can cause a pop, a dent above the kneecap, buckling and being unable to straighten the knee.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Quadriceps Tendon Tear',
+        url: 'https://www.orthoinfo.org/bodypart/kneelower-leg/quadriceps-tendon-tear/',
+      },
+      {
+        claim:
+          'After a blow to the thigh, severe pain and numbness can mean dangerous pressure building up in the muscle, which is a medical emergency.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Muscle Contusion (Bruise)',
+        url: 'https://www.orthoinfo.org/diseases--conditions/sports-injuries/muscle-contusion-bruise/',
+      },
+      {
+        claim:
+          'For pain around the kneecap, exercises that both strengthen and stretch the quadriceps are advised.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Patellofemoral Pain Syndrome',
+        url: 'https://www.orthoinfo.org/bodypart/kneelower-leg/patellofemoral-pain-syndrome/',
+      },
+      {
+        claim:
+          'In growing teenagers the quadriceps pulls on the growth area just below the kneecap, which can become sore and swollen.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Osgood-Schlatter Disease (Knee Pain)',
+        url: 'https://www.orthoinfo.org/bodypart/kneelower-leg/osgood-schlatter-disease-knee-pain/',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending.
+    slug: 'hamstring-stretches',
+    title: 'Hamstring Stretches: 5 Exercises for Tight Legs',
+    description:
+      'Five hamstring stretching exercises, which suit sport, your desk or the evening, how long to hold each, and how to tell a tight muscle from a nerve.',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'sports-injury-rehabilitation',
+    heroImage: {
+      src: '/img/yoga-back-hamstring-strap.webp',
+      alt: 'Illustration of a man lying on his back stretching the back of one raised leg with a strap around his foot',
+    },
+    keyTakeaways: [
+      {
+        q: 'What is the best hamstring stretch?',
+        a: 'For most people, lying on your back with a strap round one foot. Your back is supported, and you can control exactly how far the leg comes up.',
+      },
+      {
+        q: 'How long should I hold a hamstring stretch?',
+        a: 'Hold for 30 to 60 seconds, two or three times on each leg, four or five days a week. Regular short sessions do more than one long one.',
+      },
+      {
+        q: 'Should I stretch my hamstrings before sport?',
+        a: 'Use moving stretches such as leg swings. Save the long holds for after the game or the evening.',
+      },
+      {
+        q: 'Why do my hamstrings always feel tight?',
+        a: 'It isn’t always a short muscle. Tiredness after hard use or a sensitive nerve can feel the same. If a month of regular stretching changes nothing, try strength work or have it checked.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I stretch my hamstrings every day?',
+        a: 'Yes, as long as it is a gentle pull and not pain. Leave out a day if the back of your thigh is sore to touch. With a fresh strain, hold off on stretching until walking is comfortable.',
+      },
+      {
+        q: 'Is touching my toes a good hamstring stretch?',
+        a: 'It is a fair test of how you move, but not the best stretch. Most people round their back to get there, so the back does the bending. A strap or step stretch targets the thigh better.',
+      },
+      {
+        q: 'How long does it take to loosen tight hamstrings?',
+        a: 'Expect to notice a change after a few weeks of stretching most days. Once you are happy with it, keep a few sessions a week going.',
+      },
+      {
+        q: 'Should it hurt behind the knee?',
+        a: 'It shouldn’t hurt. A mild pull behind the knee is normal, but you should feel most of it in the thigh. If the pull is strong, bend the knee slightly and let your foot relax. If it hurts or tingles, stop.',
+      },
+      {
+        q: 'Are hamstring stretches safe with a slipped disc or sciatica?',
+        a: 'Be careful. Bending forward and hard hamstring stretches can set off leg pain when a nerve is irritated. Get the leg pain assessed before you stretch the hamstrings. A small, gentle nerve glide is usually easier on it, but stop if tingling builds or the pain moves further down your leg.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'A lying hamstring stretch is held for 30 to 60 seconds, repeated two to three times, four to five days a week, without pulling at the knee joint.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Knee Conditioning Program',
+        url: 'https://www.orthoinfo.org/en/recovery/knee-conditioning-program/',
+      },
+      {
+        claim:
+          'Static stretches of less than 60 seconds can be used before exercise without reducing maximal muscle performance; the drop in strength is mainly seen with longer holds.',
+        source: 'Kay and Blazevich (2012), Medicine & Science in Sports & Exercise',
+        url: 'https://doi.org/10.1249/MSS.0b013e318225cb27',
+      },
+      {
+        claim: 'Stretching before or after exercise makes little or no difference to muscle soreness over the following days.',
+        source: 'Herbert, de Noronha and Kamper (2011), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD004577.pub3',
+      },
+      {
+        claim: 'Sports programmes that include the Nordic hamstring exercise have about half the rate of hamstring injuries.',
+        source: 'van Dyk, Behan and Whiteley (2019), British Journal of Sports Medicine',
+        url: 'https://doi.org/10.1136/bjsports-2018-100045',
+      },
+      {
+        claim:
+          'Sciatica on both sides, numbness around the genitals or bottom, or changes in bladder or bowel control need emergency care.',
+        source: 'NHS, Sciatica',
+        url: 'https://www.nhs.uk/conditions/sciatica/',
+      },
+      {
+        claim:
+          'Throbbing pain and swelling in one calf or thigh, with red or darkened skin, can be a deep vein thrombosis. With breathlessness or chest pain it is an emergency.',
+        source: 'NHS, DVT (deep vein thrombosis)',
+        url: 'https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/',
+      },
+      {
+        claim:
+          'After a hamstring injury, rest the leg for the first two to three days, then start moving it again once the pain allows.',
+        source: 'NHS, Hamstring injury',
+        url: 'https://www.nhs.uk/conditions/hamstring-injury/',
+      },
+    ],
+    draft: false,
+  },
+  {
+    // Published 1 January 2027; review pending. Illustrations are AI art, so no alt text names Cheras.
+    slug: 'plantar-fasciitis-exercises',
+    title: 'Plantar Fasciitis Exercises: 5 to Do at Home',
+    description:
+      'Plantar fasciitis exercises in the order to start them: sole stretch, calf stretch and heel raises, how often to do each, and how much heel pain is fine.',
+    datePublished: '2027-01-01',
+    author: 'Persistence Chiropractic Care',
+    linksTo: 'plantar-fasciitis',
+    heroImage: {
+      src: '/img/pf-ex-fascia-stretch.webp',
+      alt: 'Illustration of a woman sitting on a wooden chair pulling the toes of one foot back to stretch the sole, with a golden glow around the heel',
+    },
+    keyTakeaways: [
+      {
+        q: 'What are the best exercises for plantar fasciitis?',
+        a: 'A sole stretch with the toes pulled back, a wall calf stretch and slow heel raises. The stretches calm the mornings, and the heel raises help the calf and foot take more load.',
+      },
+      {
+        q: 'How often should I do them?',
+        a: 'Stretches every day, with the sole stretch before your first steps. Heel raises every second day, so the heel has a day to recover.',
+      },
+      {
+        q: 'How do I know if I am doing too much?',
+        a: 'Check your first steps the next morning. If they are the same or better, the amount is right. If they are clearly worse, do less for a few days.',
+      },
+      {
+        q: 'How long do plantar fasciitis exercises take to work?',
+        a: 'Mornings may get easier within a few weeks. Full recovery usually takes months, so a routine you can keep up matters more than a hard one.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I do plantar fasciitis exercises in bed?',
+        a: 'Yes, and it is a good habit. Before you get up, pull your toes back with your hand or a towel looped round the foot, hold for 20 seconds and repeat three times. It takes two minutes and often makes the first steps less sharp.',
+      },
+      {
+        q: 'Is walking good for plantar fasciitis?',
+        a: 'Short, regular walks in cushioned shoes are usually fine. Long walks on hard ground can set the heel back. If the next morning is worse, split the walk into two shorter ones.',
+      },
+      {
+        q: 'Should I massage the sole of my foot?',
+        a: 'You can. Rolling the sole over a ball or a cold bottle for a few minutes may feel good at the end of the day. Keep the pressure gentle, and do not press hard on the sore spot itself.',
+      },
+      {
+        q: 'Which exercises should I avoid with plantar fasciitis?',
+        a: 'For now, avoid jumping, skipping, sprints and barefoot exercise on hard floors. Hold off on single-leg heel raises too if they leave you limping the next day.',
+      },
+      {
+        q: 'Should I stretch both feet if only one hurts?',
+        a: 'It is a good idea. It only takes another minute, and tight calves are usually tight on both sides. Do the heel raises with both feet at first as well.',
+      },
+    ],
+    citations: [
+      {
+        claim:
+          'Stretching the calf and the plantar fascia is the main way to ease this pain. The plantar fascia stretch is best done in the morning before standing or walking, and night splints and cushioned heel pads can help. More than 90% of people improve within 10 months of starting simple measures.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Plantar Fasciitis and Bone Spurs',
+        url: 'https://www.orthoinfo.org/en/diseases--conditions/plantar-fasciitis-and-bone-spurs/',
+      },
+      {
+        claim:
+          'A home programme includes a seated plantar fascia stretch and a wall calf stretch held for 20 seconds three times, towel scrunches of 10 to 15, and two sets of 10 slow heel raises.',
+        source: 'American Physical Therapy Association, ChoosePT, Six Exercises for Plantar Fasciitis and Heel Pain',
+        url: 'https://www.choosept.com/health-tips/six-exercises-plantar-fasciitis-heel-pain',
+      },
+      {
+        claim:
+          'Single-leg heel raises with a towel under the toes, done every second day, gave better results at three months than daily stretching, with shoe inserts in both groups. At one, six and twelve months there was no difference.',
+        source: 'Rathleff et al. (2015), Scandinavian Journal of Medicine & Science in Sports',
+        url: 'https://doi.org/10.1111/sms.12313',
+      },
+      {
+        claim:
+          'People with plantar fasciitis are advised not to walk barefoot on hard surfaces or wear flip-flops and backless slippers, and to see a doctor if they have diabetes or any tingling or loss of feeling.',
+        source: 'NHS, Plantar fasciitis',
+        url: 'https://www.nhs.uk/conditions/plantar-fasciitis/',
+      },
+      {
+        claim:
+          'Urgent help is needed if the heel is severely painful after an injury, the pain started with a pop or snap, the foot has changed shape, or walking is not possible.',
+        source: 'NHS, Heel pain',
+        url: 'https://www.nhs.uk/symptoms/foot-pain/heel-pain/',
+      },
+      {
+        claim:
+          'After eight weeks, people doing the plantar fascia stretch had less pain with their first steps than people doing an Achilles tendon stretch.',
+        source: 'DiGiovanni et al. (2003), The Journal of Bone and Joint Surgery',
+        url: 'https://doi.org/10.2106/00004623-200307000-00013',
+      },
+    ],
+    draft: false,
+  },
+  {
     // Schedule pc065, built via the persistence-content-builder skill (2026-12-09). Targets
     // "best pillow for neck pain" (210/mo, SD 32, informational) with "best neck pillow for pain"
     // (210), "pillow for neck pain" (480, transactional), "cervical pillow" (320), "orthopedic
@@ -599,8 +1301,6 @@ export const posts: Post[] = [
         url: 'https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/exercises-for-knee-problems/',
       },
     ],
-    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
-    lastReviewed: '2026-12-23',
     draft: false,
   },
   {
@@ -1257,20 +1957,22 @@ export const posts: Post[] = [
     // "stiff neck" (880/mo, SD 52, informational, Ubersuggest MY), retargeted from "stiff neck
     // relief" (110). Global page one is US hospital and health publisher pages; the Malaysian
     // results are all clinic money pages, and none is a self-help guide or uses the local
-    // "salah bantal" framing. This post's angle is the first 48 hours as a table, a sourced
+    // "salah bantal" framing. This post's angle is the first 48 hours, a sourced
     // recovery course (HUNT 2013) and a sourced heat vs cold answer (Garra 2010: similar, pick
-    // either). The movements are range of motion only, so nothing repeats the strength
+    // either). Nothing repeats the strength
     // exercises in tech-neck or neck-hump; screen setup stays with tech-neck, arm symptoms with
     // /conditions/pinched-nerve, trauma with /conditions/whiplash. /conditions/neck-pain keeps
     // the clinic searches. The cracking line says "do not force it yourself or let someone
     // untrained do it" and deliberately does NOT claim neck manipulation causes stroke.
     // Images are AI illustrations (Higgsfield Z Image, 2026-11-08), not clinic photos, so no
-    // Cheras modifier in the alt text. No lastReviewed until Valerie reads it.
+    // Cheras modifier in the alt text.
     slug: 'stiff-neck',
     title: 'Stiff Neck: Causes and How to Ease It at Home',
     description:
-      'Woke up with a stiff neck? Common causes, a plan for the first 48 hours, heat or cold, gentle movements, how long it lasts and when to get it checked.',
+      'How to ease a stiff neck at home: what to do in the first 48 hours, five gentle exercises, why it is often one side, how long it lasts and when to worry.',
     datePublished: '2026-11-08',
+    // Published 1 January 2027; review pending.
+    dateModified: '2027-01-01',
     author: 'Persistence Chiropractic Care',
     linksTo: 'neck-pain',
     heroImage: {
@@ -1284,11 +1986,11 @@ export const posts: Post[] = [
       },
       {
         q: 'How long does a stiff neck last?',
-        a: 'Many ease within two or three days, and most settle within a few weeks. A large population study found neck pain dropped sharply within the first month after it started.',
+        a: 'Many ease within two or three days, and most settle within a few weeks. If yours has not started to ease after about a week, have it checked.',
       },
       {
         q: 'Is heat or cold better for a stiff neck?',
-        a: 'Either can ease pain for a while. A trial found heat and cold packs gave a similar mild benefit, so use whichever you prefer for 15 to 20 minutes, wrapped in a towel.',
+        a: 'Either can ease it for a while, so use whichever you prefer, wrapped in a towel. Many people like warmth for stiffness, 15 to 20 minutes at a time.',
       },
       {
         q: 'Should I rest a stiff neck?',
@@ -1301,12 +2003,20 @@ export const posts: Post[] = [
     ],
     faqs: [
       {
+        q: 'How do I get rid of a stiff neck fast?',
+        a: 'There is no instant way. Keep the neck moving with slow turns and tilts every hour or two, and use warmth or a cold pack two or three times a day if it makes moving easier. Ask a pharmacist or doctor about pain relief if it stops you moving. Many stiff necks start to improve within a day or two.',
+      },
+      {
+        q: 'Can I drive with a stiff neck?',
+        a: 'Not until you can turn your head far enough to check your mirrors and blind spot. Driving with a neck that will not turn is unsafe for you and for other people, even on a short trip.',
+      },
+      {
         q: 'Why do I keep waking up with a stiff neck?',
         a: 'Most often it is the way you sleep. Sleeping on your front with your head turned, a pillow that is too high or too flat for your position, or falling asleep on the sofa can all leave the neck twisted for hours. Changing sleep position and pillow height is usually the first thing to try.',
       },
       {
         q: 'Can I crack my own neck to loosen it?',
-        a: 'It is better not to while it is sore. Forcing a stiff neck, or letting someone untrained pull or twist it, can make the guarding worse. Gentle movement within comfort does the same job more safely. If you want hands on help, see someone trained who will assess the neck first.',
+        a: 'It is better not to while it is sore. Forcing a stiff neck, or letting someone untrained pull or twist it, can make the guarding worse. Gentle movement within comfort does the same job more safely. If you want hands-on help, see someone trained who will assess the neck first.',
       },
       {
         q: 'Can stress cause a stiff neck?',
@@ -1314,7 +2024,7 @@ export const posts: Post[] = [
       },
       {
         q: 'Is a stiff neck a sign of meningitis?',
-        a: 'Rarely. Meningitis causes a stiff neck together with fever, a severe headache, sensitivity to light, vomiting or confusion, and the person usually feels very unwell. A stiff neck after a bad night, with no fever, is almost always muscular. If those other signs are present, go to an emergency department straight away.',
+        a: 'Rarely. Meningitis usually brings a stiff neck along with fever, a severe headache, sensitivity to light, vomiting, confusion or a rash, and the person usually feels very unwell. A stiff neck after a bad night, with no fever, is almost always muscular. Not every sign appears at once, so if any of them comes with a stiff neck, go to an emergency department straight away.',
       },
       {
         q: 'Should I see a chiropractor or a physiotherapist for a stiff neck?',
@@ -1322,6 +2032,12 @@ export const posts: Post[] = [
       },
     ],
     citations: [
+      {
+        claim:
+          'Most neck pain lasts only a few weeks. Keep the neck moving, do not wear a collar unless a doctor advises it, and do not drive if you cannot move your neck. Use a heat pack for 20 minutes or a cold pack for 5 minutes.',
+        source: 'NHS, Neck pain',
+        url: 'https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/',
+      },
       {
         claim:
           'In a large Norwegian population study of people with a new episode of neck or low back pain, pain declined rapidly within one month, with little change thereafter. Pain was more likely to persist in people reporting four or more pain sites.',
@@ -1345,6 +2061,12 @@ export const posts: Post[] = [
           'Common symptoms of meningitis are fever, neck stiffness, confusion or altered mental status, headache, sensitivity to light, nausea and vomiting.',
         source: 'World Health Organization, Meningitis fact sheet',
         url: 'https://www.who.int/news-room/fact-sheets/detail/meningitis',
+      },
+      {
+        claim:
+          'A wry neck often improves within 24 to 48 hours, but can take up to a week to go completely. Avoid driving until you can move your neck freely.',
+        source: 'Patient.info, Torticollis',
+        url: 'https://patient.info/bones-joints-muscles/neck-pain/torticollis-twisted-neck',
       },
     ],
     draft: false,
@@ -2311,17 +3033,17 @@ export const posts: Post[] = [
     // Targets "lower back pain exercises". Volume unmeasured (Ubersuggest MY returned no data;
     // disconnected when built). Page one is international publishers with one flat list each;
     // this post's angle is the split the evidence makes between a fresh flare (exercise adds
-    // little over staying active) and recurring/chronic pain (exercise helps). None of its
-    // seven exercises repeat /blog/sciatica-exercises, so the two posts do not compete; leg
-    // symptoms are handed off there. Links up to /conditions/back-pain.
+    // little over staying active) and recurring/chronic pain (exercise helps). Leg
+    // symptoms are handed off to /blog/sciatica-exercises. Links up to /conditions/back-pain.
     // Images: AI-generated flat illustrations (Higgsfield Nano Banana 2, 2026-10-12), the
     // same woman and style as /blog/sciatica-exercises, generated with that post's press-up
     // frame as a style-only reference. Not clinic photos, so no Cheras modifier in alt text.
     slug: 'lower-back-pain-exercises',
-    title: 'Lower Back Pain Exercises: For Flare-Ups and Desk Days',
+    title: 'Lower Back Pain Exercises and Stretches to Do at Home',
     description:
-      'Lower back pain exercises for a fresh flare-up and for a back that keeps coming back, what the research says about each, and when to stop. From Cheras.',
+      'The best stretches for lower back pain in a flare, and the strength exercises for a back that keeps coming back, with steps, pictures and when to stop.',
     datePublished: '2026-10-12',
+    // Published 1 January 2027; review pending.
     dateModified: '2027-01-01',
     author: 'Persistence Chiropractic Care',
     linksTo: 'back-pain',
@@ -2332,11 +3054,15 @@ export const posts: Post[] = [
     keyTakeaways: [
       {
         q: 'Do lower back pain exercises help?',
-        a: 'It depends on the stage. For a fresh flare, research finds structured exercise adds little over simply staying active. For back pain lasting more than about three months, a Cochrane review found exercise reduces pain by an amount people notice.',
+        a: 'Yes, though it depends on the stage. In a fresh flare, simply staying active does most of the work. Once back pain has lasted more than about three months, regular exercise often eases it by an amount people notice.',
+      },
+      {
+        q: 'What are the best stretches for lower back pain?',
+        a: 'Knee rolls, cat-camel, child’s pose and knee to chest. Hold or repeat them gently for a minute or two, two or three times a day, and stop any that sends pain into your leg.',
       },
       {
         q: 'What should I do in the first days of a lower back pain flare?',
-        a: 'Keep moving gently: short walks, knee rolls, pelvic tilts and cat-camel, in whatever range is comfortable. Bed rest tends to leave the back stiffer.',
+        a: 'Keep moving gently: short walks, knee rolls, pelvic tilts and cat-camel, in whatever range is comfortable. Avoid staying in bed for long periods.',
       },
       {
         q: 'Which exercises help a back that keeps coming back?',
@@ -2353,8 +3079,16 @@ export const posts: Post[] = [
     ],
     faqs: [
       {
+        q: 'Is it good to stretch lower back pain every day?',
+        a: 'Yes, if the stretches are gentle and your back feels the same or better afterwards. Two or three short sessions a day suit most people. If you need to stretch every hour just to get by, have it assessed.',
+      },
+      {
+        q: 'Which stretches are bad for lower back pain?',
+        a: 'None is bad for everyone, but be careful with straight-leg toe touches, deep twists and hard back bends while your back is sore. They put the most strain on a back that is already irritated.',
+      },
+      {
         q: 'Should I rest or exercise with lower back pain?',
-        a: 'For most lower back pain, staying gently active is better than bed rest, which tends to leave the back stiffer. Rest from whatever clearly makes it worse, but keep moving in the ways that feel comfortable.',
+        a: 'For most lower back pain, staying gently active is better than long periods in bed. Rest from whatever clearly makes it worse, but keep moving in the ways that feel comfortable.',
       },
       {
         q: 'How long until lower back pain exercises help?',
@@ -2388,15 +3122,21 @@ export const posts: Post[] = [
       },
       {
         claim:
-          'UK guidance advises keeping active for low back pain and recommends considering a structured exercise programme for a specific episode or flare-up.',
+          'UK guidance advises keeping active for low back pain and says a group exercise programme can be considered for a specific episode or flare-up.',
         source: 'National Institute for Health and Care Excellence (NICE), guideline NG59',
         url: 'https://www.nice.org.uk/guidance/ng59/chapter/Recommendations',
       },
       {
         claim:
-          'Trouble passing urine, numbness around the genitals or symptoms in both legs need emergency care.',
+          'Stay active and avoid long periods in bed. Chest pain with back pain, trouble passing urine, numbness around the genitals or symptoms in both legs need emergency care.',
         source: 'NHS, Back pain',
         url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
+      {
+        claim:
+          'Adults should do strengthening activities for the main muscle groups on at least two days a week.',
+        source: 'NHS, Physical activity guidelines for adults aged 19 to 64',
+        url: 'https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/',
       },
     ],
     draft: false,
@@ -2505,14 +3245,14 @@ export const posts: Post[] = [
     // style as /blog/tech-neck: slate-blue arrows, a GOLD pain glow (DESIGN.md keeps red for
     // animated diagrams). They replaced an earlier photorealistic set. Not clinic photos, so
     // no alt text carries the Cheras modifier. The bird dog arrows were mirrored by hand (the
-    // render pointed them inwards). The figure-4 section reuses the knee to chest
-    // illustration by user decision (2026-10-03): no correct figure-4 render exists yet. Its
-    // alt text describes what it shows, not the figure-4. See OPEN-ITEMS 14.
+    // render pointed them inwards). The lying figure-4
+    // section has no illustration yet.
     slug: 'sciatica-exercises',
     title: 'Sciatica Exercises: 7 Stretches to Try at Home',
     description:
-      'Seven sciatica exercises and stretches, which ones suit which cause, and the one sign that tells you to stop. From a chiropractic and physio clinic in Cheras.',
+      'Seven sciatica exercises and stretches to do at home, matched to what sets your leg pain off, with a 5-minute bed routine and the sign that means stop.',
     datePublished: '2026-10-03',
+    // Published 1 January 2027; review pending.
     dateModified: '2027-01-01',
     author: 'Persistence Chiropractic Care',
     linksTo: 'sciatica',
@@ -2523,11 +3263,11 @@ export const posts: Post[] = [
     keyTakeaways: [
       {
         q: 'Do sciatica exercises help?',
-        a: 'For most people, gentle exercise and staying active help more than bed rest, though over weeks rather than in a single session. The NHS says sciatica usually gets better in a few weeks to a few months.',
+        a: 'For most people, gentle exercise and staying active help more than bed rest, though over weeks rather than in a single session. Sciatica usually gets better in a few weeks to a few months.',
       },
       {
-        q: 'Is there one best sciatica stretch?',
-        a: 'No. Sciatica can come from a disc, a tight buttock muscle or a narrowed spinal canal, and a stretch that eases one cause can aggravate another. Prone press-ups and knee to chest stretches, for example, pull in opposite directions.',
+        q: 'What is the best stretch for sciatica?',
+        a: 'There isn’t a single one. Sciatica can come from a disc, a tight buttock muscle or a narrowed spinal canal, and a stretch that eases one cause can aggravate another. Prone press-ups and knee to chest stretches, for example, pull in opposite directions.',
       },
       {
         q: 'Which sciatica exercises are worth starting with?',
@@ -2539,7 +3279,7 @@ export const posts: Post[] = [
       },
       {
         q: 'When should I see a doctor instead of exercising?',
-        a: 'Go to the emergency department straight away if you have trouble peeing, lose bladder or bowel control, feel numb around the groin or bottom, have pain, weakness or numbness in both legs, or have leg weakness that is getting worse. See a doctor the same day for fever or weight loss alongside new sciatica. Otherwise, get assessed if things have not improved after a few weeks.',
+        a: 'Go to the emergency department straight away if you cannot pee, lose bladder or bowel control, feel numb around the groin or bottom, or have sciatica in both legs. See a doctor the same day for worsening leg weakness, or fever or weight loss alongside new sciatica. Otherwise, get assessed if things have not improved after a few weeks.',
       },
     ],
     faqs: [
@@ -2557,7 +3297,15 @@ export const posts: Post[] = [
       },
       {
         q: 'Which exercises should I avoid with sciatica?',
-        a: 'It depends on the cause. Forward bends and long sitting often aggravate disc related sciatica, while back bends often aggravate a narrowed spinal canal. Any exercise that sends symptoms further down your leg is one to drop, whatever the cause.',
+        a: 'It depends on the cause. Forward bends and long sitting often aggravate disc-related sciatica, while back bends often aggravate a narrowed spinal canal. Any exercise that sends symptoms further down your leg is one to drop, whatever the cause.',
+      },
+      {
+        q: 'Can I do sciatica exercises in bed?',
+        a: 'Yes. Heel slides, gentle knee rolls and a glute bridge all work on a firm mattress. Add knee to chest only if standing and walking are what hurt. They are a good choice on stiff mornings, and for older adults who find it hard to get down to the floor.',
+      },
+      {
+        q: 'Should I stretch my hamstrings if I have sciatica?',
+        a: 'Be careful with it. The tight feeling behind the leg can come from the nerve rather than the muscle, and a strong hamstring stretch can stir it up. Use the nerve glide first, and leave longer hamstring stretches until the leg pain has settled.',
       },
       {
         q: 'How long before sciatica exercises start to help?',
@@ -2567,7 +3315,7 @@ export const posts: Post[] = [
     citations: [
       {
         claim:
-          'UK guidance advises keeping active for low back pain with or without sciatica, and recommends considering a structured exercise programme for a specific episode or flare-up.',
+          'UK guidance advises keeping active for low back pain with or without sciatica, and says a group exercise programme can be considered for a specific episode or flare-up.',
         source: 'National Institute for Health and Care Excellence (NICE), guideline NG59',
         url: 'https://www.nice.org.uk/guidance/ng59/chapter/Recommendations',
       },
@@ -2582,6 +3330,12 @@ export const posts: Post[] = [
           'A systematic review found centralisation, where spinal pain retreats towards the spine with repeated movement, in about 40 percent of patients, and confirmed it as a positive prognostic factor in low back pain.',
         source: 'May, Runge & Aina (2018), Musculoskeletal Science and Practice',
         url: 'https://pubmed.ncbi.nlm.nih.gov/30273918/',
+      },
+      {
+        claim:
+          'With a narrowed spinal canal, symptoms often get worse when you stand or walk and ease when you sit down or lean forward.',
+        source: 'MedlinePlus, Spinal stenosis',
+        url: 'https://medlineplus.gov/ency/article/000441.htm',
       },
     ],
     draft: false,
@@ -3317,99 +4071,149 @@ export const posts: Post[] = [
     draft: false,
   },
   {
-    // Rewritten 2026-11-09 (schedule pc055) as a pregnancy-led post, user's choice over a
-    // separate new post. The Wix version made unhedged claims ("helps regulate their cycle",
-    // "supports hormonal balance", "lasting relief is possible"); those and the in-body byline
-    // for Pristencia Chow are gone, since the words are no longer hers. Benchmarked against
-    // Healthline, the American Pregnancy Association and a KL clinic's pregnancy page. The
-    // breech, shorter labour and nausea claims they repeat are deliberately absent (practitioner
-    // surveys, not trials). Webster is explained, not offered: we have no record the clinic
-    // practises it. Targets "chiropractic during pregnancy" / "pregnancy back pain" (210/mo MY).
-    // Slug is a legacy Wix URL, keep it byte-identical. No lastReviewed until Valerie reads it.
-    slug: 'chiropractic-care-through-the-stages-of-a-woman-s-life',
-    title: 'Chiropractic During Pregnancy: Back Pain, Safety, After Birth',
+    // Published 1 January 2027; review pending.
+    slug: 'back-pain-during-pregnancy',
+    title: 'Back Pain During Pregnancy: What Helps and When to Call',
     description:
-      'Chiropractic during pregnancy: why back and pelvic pain happen, when it is safe and when it is not, what the research says, and help after birth.',
+      'Back pain during pregnancy: why it happens in each trimester, what helps at home, safe exercises, and the warning signs that mean you call your doctor.',
     datePublished: '2025-09-01',
-    dateModified: '2026-11-09',
+    dateModified: '2027-01-01',
     author: 'Persistence Chiropractic Care',
     linksTo: 'back-pain',
+    heroImage: {
+      src: '/img/pregnancy-side-sleep.webp',
+      alt: 'Illustration of a pregnant woman asleep on her side with one pillow between her knees and another supporting her bump',
+    },
     keyTakeaways: [
       {
-        q: 'Is chiropractic safe during pregnancy?',
-        a: 'For most women with an uncomplicated pregnancy, care from a trained, registered chiropractor is generally considered safe. Check with your doctor first, and avoid it with bleeding, placenta problems, an ectopic pregnancy or pre-eclampsia.',
+        q: 'Is back pain normal during pregnancy?',
+        a: 'Yes. Most pregnant women have it at some point. It usually comes from a changing posture, softer ligaments and tired muscles, and not from a problem with the baby.',
       },
       {
-        q: 'How common is back pain in pregnancy?',
-        a: 'Very. Around 45 percent of pregnant women have pelvic girdle pain, low back pain or both, and about a quarter still have it after giving birth.',
+        q: 'When should I worry about back pain in pregnancy?',
+        a: 'Call your maternity unit straight away if it comes in waves before 37 weeks, or with bleeding, leaking fluid, a baby moving less or a severe headache. Go to the emergency department for numbness in a leg, your bottom or your groin. See a doctor the same day for fever, pain when you pass urine, or new back pain in the second or third trimester.',
       },
       {
-        q: 'Does chiropractic help pregnancy back pain?',
-        a: 'It may help some women, but the evidence is limited. Exercise has the strongest support, which is why chiropractic in pregnancy works best alongside it.',
+        q: 'What relieves back pain during pregnancy?',
+        a: 'Staying active, sleeping on your side with a pillow between your knees, moving your knees together, and sharing the lifting. A warm shower helps many women.',
       },
       {
-        q: 'What changes at a chiropractor when you are pregnant?',
-        a: 'No X-rays, positioning on your side or seated with pillows as the bump grows, nothing pressing on the abdomen, and gentler techniques adapted to softer ligaments.',
+        q: 'How should I sleep with pregnancy back pain?',
+        a: 'On your side, with pillows between your knees and under your bump. From 28 weeks, always go to sleep on your side rather than your back.',
       },
       {
-        q: 'What helps pregnancy back pain at home?',
-        a: 'Staying active, sleeping on your side with a pillow between your knees, keeping your knees together when you turn over, taking smaller steps and not carrying loads on one hip.',
+        q: 'Can I see a chiropractor while pregnant?',
+        a: 'If your pregnancy is uncomplicated and your doctor agrees, yes. X-rays are avoided and your position is adapted so nothing presses on your bump.',
       },
     ],
     faqs: [
       {
-        q: 'Which trimester is best to see a chiropractor?',
-        a: 'There is no single best trimester. Many women come in during the second or third trimester, when the bump and the load on the back and pelvis increase. If pain starts earlier, it is fine to be assessed earlier, with your doctor’s agreement.',
+        q: 'Is lower back pain a sign of early pregnancy?',
+        a: 'It can be one of several early changes, but back pain has many causes, so it does not confirm a pregnancy. Only a pregnancy test can. If you could be pregnant and have bleeding or pain low on one side, get medical help straight away. Go to the emergency department if the pain is sudden or severe, or you have shoulder-tip pain or feel faint.',
+      },
+      {
+        q: 'How do I tell back pain from contractions?',
+        a: 'Ordinary back pain changes when you move or rest. Labour pain comes and goes in a pattern, gets closer together, and is often felt in the back and tummy together. If you are under 37 weeks or unsure, call your maternity unit.',
+      },
+      {
+        q: 'Can I use medicated oil or pain patches while pregnant?',
+        a: 'Ask your doctor or pharmacist first. Some balms and patches contain ingredients that are not recommended in pregnancy, and the product name does not always make it clear.',
+      },
+      {
+        q: 'Does a pregnancy support belt help back pain?',
+        a: 'Some women find that one takes the weight off while walking or standing. Wear it for activity and not all day, and ask a physiotherapist or midwife to check the fit.',
       },
       {
         q: 'Can a chiropractor turn a breech baby?',
-        a: 'We do not claim that. The idea comes mainly from practitioner surveys rather than controlled trials. If your baby is breech, talk to your obstetrician, who can explain the options that have been properly studied.',
+        a: 'We do not claim that. If your baby is breech, your obstetrician can explain the options and their risks.',
       },
       {
-        q: 'Will chiropractic make labour easier or shorter?',
-        a: 'There is no good evidence that it does, and we do not promise it. The aim of care in pregnancy is to help you feel more comfortable and move more easily while you are pregnant.',
-      },
-      {
-        q: 'Can I lie on my front for an adjustment while pregnant?',
-        a: 'Not once the bump is growing. You are positioned on your side or seated, with pillows and supports, so nothing presses on your abdomen. Early in pregnancy, some positions can be used as usual.',
-      },
-      {
-        q: 'When can I see a chiropractor after giving birth?',
-        a: 'It is sensible to wait until your postnatal check with your doctor, and longer after a caesarean. Gentle movement and pelvic floor exercises usually come first. Pain that is getting worse, fever, or leg weakness or numbness after birth needs your doctor before anyone else.',
+        q: 'When does back pain go away after giving birth?',
+        a: 'For many women it eases over the first weeks and months. Start with gentle walking and pelvic floor exercises, and wait for your postnatal check before hands-on care. After a caesarean, wait until your doctor agrees. Some women have pain for longer, so get it checked if it is not improving. Worsening pain, fever, or a weak or numb leg needs a doctor first.',
       },
     ],
     citations: [
       {
         claim:
-          'About 45 percent of all pregnant women and 25 percent of all women postpartum have pregnancy related pelvic girdle pain and/or low back pain, and these figures drop by about 20 percent if mild complaints are excluded.',
-        source: 'Wu et al. (2004), European Spine Journal',
-        url: 'https://doi.org/10.1007/s00586-003-0615-y',
+          'Back pain in pregnancy is very common. Contact your doctor or midwife urgently for back pain with fever, bleeding or pain when you pee, or in the second or third trimester, when it could be early labour.',
+        source: 'NHS, Back pain in pregnancy',
+        url: 'https://www.nhs.uk/pregnancy/common-symptoms/back-pain/',
       },
       {
         claim:
-          'A systematic review of chiropractic care for pregnancy related low back, pelvic girdle or combination pain found a lack of conclusive evidence, rating chiropractic care for low back pain as inconclusive but favourable.',
+          'Pelvic girdle pain is not harmful to the baby. It is worse with walking, stairs, standing on one leg and turning in bed, and it helps to keep the knees together and sit down to dress.',
+        source: 'NHS, Pelvic pain in pregnancy',
+        url: 'https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/',
+      },
+      {
+        claim:
+          'Call your maternity unit if you are less than 37 weeks pregnant and have regular tightenings, leaking fluid or backache that is not usual for you.',
+        source: 'NHS, Premature labour and birth',
+        url: 'https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/',
+      },
+      {
+        claim: 'A severe headache, vision problems, pain below the ribs and sudden swelling can be signs of pre-eclampsia and need checking immediately.',
+        source: 'NHS, Pre-eclampsia',
+        url: 'https://www.nhs.uk/conditions/pre-eclampsia/',
+      },
+      {
+        claim: 'After 28 weeks, falling asleep on your back is linked with a higher risk of stillbirth, so go to sleep on your side.',
+        source: 'NHS, Tiredness and sleep problems in pregnancy',
+        url: 'https://www.nhs.uk/pregnancy/common-symptoms/tiredness/',
+      },
+      {
+        claim: 'Among 358 women at an antenatal clinic in Kuala Lumpur, 84.6% had back pain during pregnancy.',
+        source: 'Ng et al. (2017), Hormone Molecular Biology and Clinical Investigation',
+        url: 'https://doi.org/10.1515/hmbci-2017-0037',
+      },
+      {
+        claim: 'Exercise may reduce low back pain and disability in pregnancy, though the evidence is low quality. Hands-on care may also help, based on single studies.',
+        source: 'Liddle and Pennick (2015), Cochrane Database of Systematic Reviews',
+        url: 'https://doi.org/10.1002/14651858.CD001139.pub4',
+      },
+      {
+        claim:
+          'Get medical advice right away for a possible ectopic pregnancy. Sudden intense tummy pain with dizziness or fainting needs emergency care.',
+        source: 'NHS, Ectopic pregnancy',
+        url: 'https://www.nhs.uk/conditions/ectopic-pregnancy/',
+      },
+      {
+        claim:
+          'Avoid exercise that has you lying flat on your back for more than a few minutes, especially later in pregnancy, and activities with a risk of falling.',
+        source: 'NHS, Exercise in pregnancy',
+        url: 'https://www.nhs.uk/pregnancy/keeping-well/exercise/',
+      },
+      {
+        claim:
+          'Ibuprofen is best avoided in pregnancy unless a doctor or pharmacist advises it.',
+        source: 'NHS, Ibuprofen for adults',
+        url: 'https://www.nhs.uk/medicines/ibuprofen-for-adults/',
+      },
+      {
+        claim:
+          'Throbbing pain and swelling in one calf or thigh, with red or darkened skin, can be a deep vein thrombosis. With breathlessness or chest pain it is an emergency.',
+        source: 'NHS, DVT (deep vein thrombosis)',
+        url: 'https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/',
+      },
+      {
+        claim:
+          'Chiropractic care for low back pain in pregnancy is rated as inconclusive but favourable.',
         source: 'Weis et al. (2020), Journal of Manipulative and Physiological Therapeutics',
         url: 'https://doi.org/10.1016/j.jmpt.2020.05.005',
       },
       {
         claim:
-          'Across 34 randomised trials in 5,121 women, evidence quality ranged from moderate to low. Land based exercise reduced pain and disability, and manual therapy or a combined programme of manual therapy, exercise and education may also be of benefit.',
-        source: 'Liddle & Pennick (2015), Cochrane review of interventions for low back and pelvic pain in pregnancy',
-        url: 'https://doi.org/10.1002/14651858.CD001139.pub4',
+          'Only a few cases of harm from spinal manipulation in pregnancy and after birth have been published, although reporting is limited.',
+        source: 'Stuber, Wynd and Weis (2012), Chiropractic & Manual Therapies',
+        url: 'https://doi.org/10.1186/2045-709X-20-8',
       },
       {
         claim:
-          'A critical review found only a few published cases of adverse events from spinal manipulation in pregnancy and after birth, suggesting such injuries are relatively rare, while noting that reporting is limited.',
-        source: 'Stuber, Wynd & Weis (2012), Chiropractic & Manual Therapies',
-        url: 'https://doi.org/10.1186/2045-709X-20-8',
+          'It is best not to use saunas and hot tubs in early pregnancy, because they raise your core body temperature.',
+        source: 'American College of Obstetricians and Gynecologists, Can I use a sauna or hot tub early in pregnancy?',
+        url: 'https://www.acog.org/womens-health/experts-and-stories/ask-acog/can-i-use-a-sauna-or-hot-tub-early-in-pregnancy',
       },
     ],
-    // Licensed stock carried over from the original Wix post cover: a flat teal silhouette
-    // illustration, not clinic photography or a real patient, so no local modifier in the alt.
-    heroImage: {
-      src: '/img/post-womans-life.webp',
-      alt: 'Illustration of a woman silhouette through the stages of life, from infant to grandmother, including pregnancy',
-    },
     draft: false,
   },
   {
@@ -3673,8 +4477,6 @@ export const posts: Post[] = [
         url: 'https://www.nhs.uk/conditions/back-pain/',
       },
     ],
-    // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
-    lastReviewed: '2026-12-23',
     draft: false,
   },
   {

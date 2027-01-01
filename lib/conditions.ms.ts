@@ -1219,10 +1219,11 @@ export const conditionsMs: Condition[] = [
   },
   {
     slug: 'tension-headache',
-    title: 'Sakit Kepala Belakang & Tegang di Cheras, Kuala Lumpur',
-    metaTitle: 'Jagaan Sakit Kepala Belakang di Cheras, KL',
+    title: 'Sakit Kepala Bahagian Belakang di Cheras, Kuala Lumpur',
+    metaTitle: 'Sakit Kepala Bahagian Belakang',
     metaDescription:
-      'Sakit kepala belakang dan sakit kepala tegang dinilai di Cheras, Maluri. Tekanan seperti diikat, bezanya dengan migrain, dan apa yang pemeriksaan leher boleh beritahu anda.',
+      'Kenapa sakit kepala bahagian belakang? Ketahui punca biasa dari otot leher hingga migrain, cara melegakannya, dan tanda bahaya yang perlu ke hospital.',
+    // Published 1 January 2027; review pending.
     // sakit kepala belakang 1,000/mo, SD 19 (Ubersuggest, locId 2458, 2026-09-12): the headache
     // this page describes, starting at the base of the skull. "sakit kepala" (8,100/mo) is every
     // headache there is, and the migraine page already owns the biggest slice of that intent
@@ -1231,44 +1232,48 @@ export const conditionsMs: Condition[] = [
     // belakang bawah dekat leher" 320 confirm the back-of-head, near-the-neck angle is the one
     // people actually type. "sakit tengkuk" (880/mo, SD 8) is a NECK term and belongs to the
     // neck-pain record if anyone revisits that target; it is not used here.
-    targetKeyword: 'sakit kepala belakang',
+    targetKeyword: 'sakit kepala bahagian belakang',
     related: ['neck-pain', 'migraine'],
     helpedBy: ['dry-needling', 'physiotherapy'],
 
     intro:
-      'Sakit kepala belakang yang tegang, seperti diikat, ialah sakit kepala yang paling lazim: rasa tertekan dan ketat di kedua-dua belah kepala, sering digambarkan seperti memakai topi yang terlalu ketat, tanpa denyutan dan loya yang menandakan migrain. Ia sakit kepala yang paling ramai alami, dan sebab itulah ia sering dipandang ringan. Kebanyakan orang mengambil ubat tahan sakit dan meneruskan hari, dan untuk sakit kepala sekali-sekala itu perkara yang munasabah. Ia patut diperiksa lebih dekat apabila sakit kepala datang hampir setiap minggu, apabila ia mengikut hari bekerja anda, atau apabila ubat tahan sakit telah diam-diam menjadi tabiat harian. Apa yang kami boleh nilai ialah sama ada otot dan sendi leher serta belakang atas adalah sebahagian daripada apa yang terus mencetuskannya.',
+      'Punca biasa sakit kepala bahagian belakang ialah sakit kepala tegang: otot di pangkal tengkorak, leher dan bahu yang terlalu lama menegang, selalunya kerana skrin, tekanan atau tidur yang kurang lena. Rasanya seperti kepala diikat atau ditekan, bukan berdenyut kuat. Leher yang kaku, migrain dan saraf di belakang kepala juga boleh menyebabkannya. Kebanyakannya tidak berbahaya, tetapi sakit belakang kepala yang datang mengejut dan sangat kuat, atau bersama demam, leher kaku, atau kebas atau lemah pada muka, tangan atau kaki, perlu ke hospital segera. Jika ia datang hampir setiap minggu, mengikut hari bekerja anda, atau anda mengambil ubat tahan sakit 10 hari atau lebih sebulan, eloklah ia diperiksa.',
     symptoms: [
-      'Sakit menekan atau mengetatkan di kedua-dua belah kepala, bukan satu sisi',
-      'Rasa ketat seperti diikat di sekeliling dahi, pelipis atau belakang kepala',
+      'Sakit atau rasa berat di belakang kepala, selalunya bermula di pangkal tengkorak',
+      'Rasa ketat seperti diikat di dahi, pelipis atau belakang kepala, di kedua-dua belah dan bukan sebelah sahaja',
       'Sakit ringan hingga sederhana yang tumpul, bukan berdenyut',
       'Sakit yang tidak bertambah teruk apabila anda menaiki tangga atau bergerak',
       'Tiada loya atau muntah bersamanya',
       'Rasa sakit apabila ditekan pada otot di pangkal tengkorak, leher dan bahu',
-      'Sakit kepala yang terbina sepanjang hari bekerja dan reda pada hujung minggu',
+      'Sakit kepala yang semakin terasa sepanjang hari bekerja dan reda pada hujung minggu',
       'Sukar menumpukan perhatian, dan rasa tertekan dan bukan sakit yang tajam',
     ],
     causes: [
       {
-        heading: 'Bebanan berterusan pada otot leher dan bahu',
+        heading: 'Ubat tahan sakit yang diambil terlalu kerap',
+        body: 'Yang ini mengejutkan ramai orang. Jika ubat sakit kepala diambil terlalu kerap selama lebih tiga bulan, sakit kepala boleh menjadi lebih kerap, bukan berkurang. Terlalu kerap bermaksud 10 hari atau lebih sebulan bagi sesetengah ubat, dan 15 hari atau lebih bagi yang lain. Keadaan ini dipanggil sakit kepala akibat penggunaan ubat berlebihan. Kami tidak melaraskan ubat anda, jadi bincangkan perkara ini dengan doktor atau ahli farmasi.',
+      },
+      {
+        heading: 'Otot leher dan bahu yang terlalu lama menegang',
         body: 'Otot yang ditahan pada tahap pengecutan rendah selama berjam-jam menjadi sakit dan memindahkan sakit ke kepala. Skrin yang terlalu rendah, laptop tanpa penyangga, tempoh panjang di telefon dan memandu dalam kesesakan semuanya meminta otot di pangkal tengkorak bekerja berterusan tanpa pernah benar-benar melepaskan.',
       },
       {
-        heading: 'Pergerakan terhad di bahagian atas leher',
+        heading: 'Leher yang kaku: sakit belakang kepala dari leher',
         body: 'Apabila satu segmen di bahagian atas leher berhenti bergerak dengan baik, otot di sekelilingnya bekerja lebih keras untuk mengimbangi dan kekal terbeban. Ini penemuan yang kerap pada orang yang sakit kepalanya bermula di belakang tengkorak, walaupun ia bukan keseluruhan cerita dengan sendirinya.',
+      },
+      {
+        heading: 'Migrain dan saraf di belakang kepala',
+        body: 'Migrain juga boleh bermula di belakang kepala, biasanya sebelah dan berdenyut, dengan loya atau silau. Yang lebih jarang ialah neuralgia oksipital, iaitu saraf di belakang kepala yang terganggu. Rasanya seperti renjatan elektrik atau terbakar dari leher naik ke kulit kepala. Kedua-duanya perlu dinilai doktor.',
       },
       {
         heading: 'Tekanan, tidur dan mengetap gigi',
         body: 'Tidur yang tidak lena, bantal yang tidak menyokong dan tabiat mengetap gigi secara ringan mengekalkan otot di sekeliling tengkorak dan rahang dalam ketegangan sepanjang malam, jadi kawasan itu tidak pernah mendapat tempoh rehat yang sebenar. Ini jarang menjelaskan sakit kepala sepenuhnya, tetapi sangat kerap wujud bersama apa sahaja yang lain berlaku.',
       },
-      {
-        heading: 'Ubat tahan sakit yang diambil terlalu kerap',
-        body: 'Yang ini mengejutkan ramai orang. Mengambil ubat sakit kepala pada lebih banyak hari daripada tidak boleh, dalam tempoh berbulan-bulan, menjadikan sakit kepala lebih kerap dan bukan kurang. Ia corak yang diiktiraf dengan namanya sendiri, sakit kepala akibat penggunaan ubat berlebihan. Kami bukan orang yang tepat untuk melaraskan ubat anda, tetapi jika coraknya sepadan, ia patut dibangkitkan dengan doktor atau ahli farmasi anda dan bukan dibiarkan tanpa diperiksa.',
-      },
     ],
     approach: [
       {
         heading: 'Menentukan sakit kepala jenis apa sebenarnya ini',
-        body: 'Lawatan pertama anda sebahagian besarnya ialah pengambilan sejarah: di mana sakitnya, bagaimana rasanya, apa yang mencetuskannya, apa yang datang bersamanya, dan apa yang anda telah cuba. Sakit kepala tegang, migrain dan sakit kepala yang datang dari leher boleh bertindih, dan ramai orang mempunyai lebih daripada satu pada satu masa. Menetapkan diagnosis sakit kepala ialah tugas doktor anda. Apa yang kami tentukan ialah sama ada ada sumbangan mekanikal yang berbaloi ditangani.',
+        body: 'Lawatan pertama anda kebanyakannya sesi soal jawab tentang sakit kepala anda: di mana sakitnya, bagaimana rasanya, apa yang mencetuskannya, apa yang datang bersamanya, dan apa yang anda telah cuba. Sakit kepala tegang, migrain dan sakit kepala yang datang dari leher boleh bertindih, dan ramai orang mempunyai lebih daripada satu pada satu masa. Menetapkan diagnosis sakit kepala ialah tugas doktor anda. Apa yang kami tentukan ialah sama ada ada sumbangan mekanikal yang berbaloi ditangani.',
       },
       {
         heading: 'Memeriksa leher dan belakang atas',
@@ -1276,7 +1281,7 @@ export const conditionsMs: Condition[] = [
       },
       {
         heading: 'Apa yang jagaan libatkan apabila leher menyumbang',
-        body: 'Apabila penilaian menunjukkan segmen yang tersekat, pelarasan dibuat khusus padanya dan dengan tangan, dan kiropraktor anda akan menerangkan apa yang dijumpai dahulu. Apabila otot di sekeliling adalah sebahagian besar daripadanya, bahagian fisioterapi kami mungkin menambah terapi manual atau dry needling untuk titik sakit di pangkal tengkorak dan merentasi bahu, bersama program membina daya tahan otot leher dalam. Kami menyasarkan pergerakan yang lebih baik dan kurang bebanan berterusan pada tisu itu. Apa yang ia ubah tentang sakit kepala itu sendiri berbeza dari seorang ke seorang.',
+        body: 'Apabila penilaian menunjukkan segmen yang tersekat, pelarasan dibuat khusus padanya dan dengan tangan, dan kiropraktor anda akan menerangkan apa yang dijumpai dahulu. Apabila otot di sekeliling adalah sebahagian besar daripadanya, pelan anda mungkin termasuk terapi manual atau dry needling untuk titik sakit di pangkal tengkorak dan merentasi bahu, bersama program membina daya tahan otot leher dalam. Kami menyasarkan pergerakan yang lebih baik dan kurang bebanan berterusan pada tisu itu. Apa yang ia ubah tentang sakit kepala itu sendiri berbeza dari seorang ke seorang.',
       },
       {
         heading: 'Bahagian yang berlaku di luar klinik',
@@ -1284,16 +1289,65 @@ export const conditionsMs: Condition[] = [
       },
     ],
     redFlags: [
-      'Sakit kepala yang tiba-tiba dan teruk yang mencapai kemuncak dalam beberapa saat atau minit',
-      'Sakit kepala paling teruk dalam hidup anda, atau yang jelas berbeza daripada mana-mana yang pernah anda alami',
-      'Sakit kepala dengan demam, leher kaku, atau ruam',
-      'Sakit kepala dengan kelemahan, kebas, keliru, kesukaran bercakap, atau kehilangan penglihatan',
-      'Sebarang sakit kepala selepas hentaman pada kepala, terjatuh, atau kemalangan jalan raya',
+      'Sakit kepala yang tiba-tiba dan teruk yang mencapai kemuncak dalam beberapa saat atau minit. Hubungi 999',
+      'Sakit kepala paling teruk dalam hidup anda, atau yang jelas berbeza daripada mana-mana yang pernah anda alami. Pergi ke jabatan kecemasan',
+      'Sakit kepala dengan demam, leher kaku, atau ruam. Pergi ke jabatan kecemasan',
+      'Sakit kepala dengan kelemahan atau kebas pada muka atau badan, keliru, mengantuk luar biasa, sawan, hilang imbangan, kesukaran bercakap, atau kehilangan penglihatan. Hubungi 999',
+      'Sakit kepala atau sakit tengkuk yang baharu dan kuat bersama pening, penglihatan berganda, sukar menelan, atau hilang imbangan semasa berjalan. Hubungi 999',
+      'Sakit kepala bersama kulit kepala atau pelipis yang sakit apabila disentuh, atau rahang yang sakit ketika mengunyah. Jumpa doktor pada hari yang sama',
+      'Sakit kepala teruk semasa hamil atau dalam beberapa minggu selepas bersalin. Hubungi hospital bersalin anda atau pergi ke jabatan kecemasan segera',
+      'Sebarang sakit kepala selepas hentaman pada kepala, terjatuh, atau kemalangan jalan raya. Pergi ke jabatan kecemasan',
       'Sakit kepala baharu yang bermula selepas usia 50 tahun, atau yang semakin teruk dalam tempoh beberapa hari dan minggu',
       'Sakit kepala yang lebih teruk ketika berbaring, batuk atau meneran, atau yang mengejutkan anda daripada tidur',
       'Sakit kepala bersama sejarah kanser, sistem imun yang lemah, atau penurunan berat badan tanpa sebab',
     ],
+    comparison: {
+      heading: 'Jenis sakit kepala belakang: tegang, dari leher atau migrain?',
+      intro:
+        'Tempat sakit sahaja tidak cukup untuk membezakannya. Perhatikan rasanya dan apa yang datang bersamanya. Ini panduan kasar sahaja.',
+      columns: [
+        'Sakit kepala tegang',
+        { label: 'Dari leher', href: '/conditions/neck-pain' },
+        { label: 'Migrain', href: '/conditions/migraine' },
+        'Saraf oksipital',
+      ],
+      rows: [
+        {
+          label: 'Rasanya',
+          cells: ['Ditekan atau diikat', 'Sengal, naik dari leher', 'Berdenyut', 'Seperti renjatan atau terbakar'],
+        },
+        {
+          label: 'Di mana',
+          cells: ['Kedua-dua belah', 'Biasanya sebelah, dari tengkuk', 'Selalunya sebelah', 'Dari tengkuk ke kulit kepala'],
+        },
+        {
+          label: 'Apa mencetuskannya',
+          cells: ['Tekanan, skrin, kurang tidur', 'Memusing atau lama menunduk leher', 'Pelbagai pencetus, termasuk kurang tidur', 'Menekan kawasan di pangkal tengkorak'],
+        },
+        {
+          label: 'Siapa patut dijumpai',
+          cells: ['Ahli farmasi dahulu; doktor jika beberapa kali seminggu', 'Penilaian leher', 'Doktor', 'Doktor'],
+        },
+      ],
+      note: 'Ramai orang ada lebih daripada satu jenis. Diagnosis sakit kepala dibuat oleh doktor. Yang kami nilai ialah sama ada leher dan belakang atas turut menyumbang.',
+    },
     faqs: [
+      {
+        q: 'Kenapa kerap sakit kepala bahagian belakang?',
+        a: 'Jika ia datang hampir setiap minggu, selalunya ada sesuatu yang berulang: berjam-jam menunduk pada skrin, kurang tidur, tekanan, atau ubat tahan sakit yang diambil terlalu kerap. Catat bila ia datang dan apa yang dibuat sebelumnya selama dua minggu. Jika lebih daripada beberapa kali seminggu, jumpa doktor.',
+      },
+      {
+        q: 'Bagaimana cara hilangkan sakit belakang kepala di rumah?',
+        a: 'Rehat daripada skrin, tuam suam di tengkuk 15 hingga 20 minit, gerakkan leher dan bahu perlahan-lahan tanpa memaksa, minum air dan berehat. Berhenti jika sakit bertambah, pening atau kebas. Ahli farmasi boleh mencadangkan ubat tahan sakit yang sesuai untuk anda. Jika sakit sama berulang esok dan lusa, ubah ketinggian skrin dan bantal juga, bukan ubat sahaja.',
+      },
+      {
+        q: 'Adakah sakit belakang kepala tanda darah tinggi?',
+        a: 'Biasanya tidak. Darah tinggi selalunya tiada sebarang tanda, jadi sakit kepala bukan cara untuk mengesannya. Satu-satunya cara ialah memeriksa tekanan darah. Jika anda kerap sakit kepala dan sudah lama tidak memeriksanya, buatlah di klinik atau farmasi. Jika anda memang ada darah tinggi dan kerap sakit kepala atau penglihatan kabur, jumpa doktor segera. Sakit kepala teruk semasa hamil atau selepas bersalin perlu diperiksa di hospital. Untuk sakit dada, hilang penglihatan atau sakit kepala mengejut yang sangat kuat, hubungi 999.',
+      },
+      {
+        q: 'Kenapa belakang kepala berdenyut atau kebas?',
+        a: 'Berdenyut lebih kerap dikaitkan dengan migrain. Rasa kebas, mencucuk atau terbakar di kulit kepala boleh datang daripada saraf di pangkal tengkorak. Kedua-duanya patut diperiksa doktor. Jika kebas melibatkan muka, tangan atau kaki, atau pertuturan terganggu, hubungi 999.',
+      },
       {
         q: 'Apa bezanya sakit kepala tegang dengan migrain?',
         a: 'Sakit kepala tegang biasanya dirasai di kedua-dua belah sebagai tekanan ketat yang berterusan, ringan hingga sederhana, dan tidak bertambah teruk apabila anda bergerak. Migrain lebih kerap satu sisi dan berdenyut, cenderung lebih teruk dengan aktiviti, dan biasanya membawa loya atau sensitif kepada cahaya dan bunyi. Itu pembahagian buku teks, dan kehidupan sebenar lebih bercelaru, kerana sesetengah orang mengalami kedua-duanya. Migrain ialah keadaan neurologi dan pengurusan perubatannya terletak pada doktor.',
@@ -1304,11 +1358,11 @@ export const conditionsMs: Condition[] = [
       },
       {
         q: 'Adakah kiropraktik akan menghentikan sakit kepala saya?',
-        a: 'Kami tidak boleh memberitahu anda begitu, dan anda patut berhati-hati dengan sesiapa yang berkata begitu. Apabila segmen leher yang tersekat dan otot yang terbeban menyumbang, mengembalikan pergerakan dan mengurangkan bebanan itu selalunya mengubah berapa banyak sakit kepala yang orang alami. Ia bergantung kepada gambaran yang ada, dan sesetengah orang tidak perasan banyak perbezaan. Kiropraktor anda akan memberitahu dengan jujur apa yang mereka jangka dan apa yang tidak.',
+        a: 'Kami tidak boleh memberitahu anda begitu, dan anda patut berhati-hati dengan sesiapa yang berkata begitu. Apabila segmen leher yang tersekat dan otot yang terbeban menyumbang, mengembalikan pergerakan dan mengurangkan bebanan itu selalunya mengubah berapa banyak sakit kepala yang orang alami. Ia bergantung pada keadaan anda, dan sesetengah orang tidak perasan banyak perbezaan. Kiropraktor anda akan memberitahu dengan jujur apa yang mereka jangka dan apa yang tidak.',
       },
       {
         q: 'Saya ambil ubat tahan sakit hampir setiap hari. Adakah itu masalah?',
-        a: 'Ia patut diperiksa. Ubat sakit kepala yang diambil pada lebih banyak hari daripada tidak boleh, dalam tempoh berbulan-bulan, menyuburkan kitaran di mana sakit kepala menjadi lebih kerap. Ia mempunyai nama yang diiktiraf, sakit kepala akibat penggunaan ubat berlebihan. Menukar atau menghentikan ubat bukan keputusan kami dan tidak patut dilakukan secara mendadak atas kata-kata kami. Bawa senarai apa yang anda ambil dan berapa kerap ke lawatan pertama anda, dan bangkitkan corak itu dengan doktor atau ahli farmasi yang membekalkannya.',
+        a: 'Ya, boleh jadi masalah. Ubat sakit kepala yang diambil 10 atau 15 hari sebulan atau lebih (bergantung pada jenis ubat), selama lebih tiga bulan, boleh menyebabkan sakit kepala datang lebih kerap. Ini dipanggil sakit kepala akibat penggunaan ubat berlebihan. Menukar atau menghentikan ubat bukan keputusan kami dan tidak patut dilakukan secara mendadak atas kata-kata kami. Bawa senarai apa yang anda ambil dan berapa kerap ke lawatan pertama anda, dan bangkitkan corak itu dengan doktor atau ahli farmasi yang membekalkannya.',
       },
       {
         q: 'Apa yang patut saya bawa ke lawatan pertama?',
@@ -1326,7 +1380,7 @@ export const conditionsMs: Condition[] = [
       },
       {
         q: 'Patutkah saya berjumpa seseorang tentang sakit kepala yang saya alami hampir setiap minggu?',
-        a: 'Ia berbaloi diperiksa. Sakit kepala sekali-sekala yang diuruskan dengan ubat tahan sakit adalah munasabah. Sakit kepala hampir setiap minggu, atau yang mengikut hari bekerja anda, berbaloi diperiksa dengan betul.',
+        a: 'Ya, eloklah diperiksa. Sakit kepala sekali-sekala yang diuruskan dengan ubat tahan sakit adalah munasabah. Sakit kepala hampir setiap minggu, atau yang mengikut hari bekerja anda, berbaloi diperiksa dengan betul.',
       },
       {
         q: 'Adakah kiropraktik tempat yang betul untuk bermula bagi sakit kepala?',
@@ -1353,6 +1407,18 @@ export const conditionsMs: Condition[] = [
       },
       {
         claim:
+          'Darah tinggi biasanya tidak menimbulkan sebarang gejala, dan satu-satunya cara mengetahuinya ialah dengan memeriksa tekanan darah.',
+        source: 'NHS, High blood pressure',
+        url: 'https://www.nhs.uk/conditions/high-blood-pressure/',
+      },
+      {
+        claim:
+          'Neuralgia oksipital jarang berlaku dan menyebabkan sakit seperti renjatan, terbakar atau berdenyut yang bermula di leher dan naik ke kepala.',
+        source: 'National Institute of Neurological Disorders and Stroke, Headache',
+        url: 'https://www.ninds.nih.gov/health-information/disorders/headache',
+      },
+      {
+        claim:
           'Sakit kepala jenis tegang digambarkan sebagai tekanan atau ketat, sering seperti diikat di sekeliling kepala, dan sakit kepala jenis tegang episodik dilaporkan oleh lebih 70 peratus sesetengah populasi.',
         source: 'World Health Organization, Headache disorders',
         url: 'https://www.who.int/news-room/fact-sheets/detail/headache-disorders',
@@ -1363,9 +1429,38 @@ export const conditionsMs: Condition[] = [
         source: 'World Health Organization, Headache disorders',
         url: 'https://www.who.int/news-room/fact-sheets/detail/headache-disorders',
       },
+      {
+        claim:
+          'Sakit kepala akibat penggunaan ubat berlebihan boleh berlaku apabila ubat sakit kepala diambil 10 atau 15 hari sebulan atau lebih, bergantung pada ubat, selama lebih tiga bulan.',
+        source: 'International Classification of Headache Disorders, ICHD-3, 8.2 Medication-overuse headache',
+        url: 'https://ichd-3.org/8-headache-attributed-to-a-substance-or-its-withdrawal/8-2-medication-overuse-headache-moh/',
+      },
+      {
+        claim:
+          'Neuralgia oksipital boleh membawa rasa kebas atau sakit apabila kulit kepala disentuh, dan titik di pangkal tengkorak sakit apabila ditekan.',
+        source: 'International Classification of Headache Disorders, ICHD-3, 13.4 Occipital neuralgia',
+        url: 'https://ichd-3.org/13-painful-cranial-neuropathies-and-other-facial-pains/13-4-occipital-neuralgia/',
+      },
+      {
+        claim:
+          'Sakit kepala yang mengejut dan sangat kuat, atau bersama kelemahan, kebas, sawan, keliru, mengantuk, hilang imbangan atau kehilangan penglihatan, memerlukan bantuan kecemasan. Rahang sakit ketika makan atau kulit kepala yang sakit perlu diperiksa segera.',
+        source: 'NHS, Headaches',
+        url: 'https://www.nhs.uk/symptoms/headaches/',
+      },
+      {
+        claim:
+          'Sakit kepala teruk semasa hamil atau selepas bersalin boleh menjadi tanda praeklampsia dan perlu diperiksa segera.',
+        source: 'NHS, Pre-eclampsia',
+        url: 'https://www.nhs.uk/conditions/pre-eclampsia/',
+      },
+      {
+        claim:
+          'Arteri leher yang koyak boleh menyebabkan sakit tajam di pangkal tengkorak dan belakang kepala, bersama pening, penglihatan berganda atau berjalan tidak stabil, dan memerlukan bantuan kecemasan.',
+        source: 'Harvard Health Publishing, Severe neck pain: a signal of something serious?',
+        url: 'https://www.harvardhealth.org/heart-health/severe-neck-pain-a-signal-of-something-serious',
+      },
     ],
-    // Same standing as every other ms record: adapted from clinic-reviewed English copy, not
-    // yet read by a Malay-speaking reviewer. Flip to `true` if that review is required first.
+    // Comparison, migraine/nerve cause and first four FAQs are ms-only.
     draft: false,
   },
   {
@@ -2623,6 +2718,214 @@ export const conditionsMs: Condition[] = [
     // Malay-speaking reviewer.
     // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     lastReviewed: '2026-12-23',
+    draft: false,
+  },
+  {
+    slug: 'plantar-fasciitis',
+    title: 'Jagaan Sakit Tumit dan Plantar Fasciitis di Cheras, Kuala Lumpur',
+    metaTitle: 'Sakit Tumit: Jagaan di Cheras',
+    metaDescription:
+      'Sakit tumit bila pijak lantai waktu pagi? Ketahui puncanya, sama ada tumit kiri atau kanan, tanda plantar fasciitis dan bila perlu dinilai di Cheras, Maluri.',
+    // Published 1 January 2027; review pending.
+    targetKeyword: 'sakit tumit',
+    related: ['knee-pain', 'sciatica'],
+    helpedBy: ['physiotherapy', 'sports-injury-rehabilitation', 'sports-massage'],
+
+    intro:
+      'Sakit di bawah tumit paling kerap datang daripada plantar fasciitis, iaitu keadaan apabila plantar fascia, jalur tisu tebal di tapak kaki, menanggung beban berlebihan. Tandanya jelas: rasa mencucuk pada beberapa langkah pertama waktu pagi, lega selepas berjalan sekejap, kemudian sakit semula selepas lama berdiri. Kebanyakan orang pulih tanpa pembedahan, cuma ia selalunya mengambil masa berbulan, bukan beberapa hari. Di sini, kami pastikan dahulu puncanya, kurangkan beban pada tumit, kemudian bina semula kekuatan kaki sedikit demi sedikit.',
+    symptoms: [
+      'Tumit terasa mencucuk pada langkah pertama selepas bangun tidur',
+      'Sakit datang semula bila bangun selepas lama memandu atau duduk bermesyuarat',
+      'Lega selepas berjalan beberapa minit, tetapi sakit semula menjelang petang',
+      'Ada satu titik di bahagian dalam tumit yang sakit bila ditekan',
+      'Lebih sakit selepas bersenam berbanding semasa bersenam',
+      'Tidak selesa berkaki ayam di atas jubin atau lantai keras',
+      'Sakit bila jari kaki ditarik ke atas atau naik tangga',
+    ],
+    causes: [
+      {
+        heading: 'Berjalan, berlari atau berdiri lebih daripada biasa',
+        body: 'Tapak kaki boleh menanggung beban yang sudah biasa baginya. Masalah selalunya bermula bila beban naik mendadak: program larian baharu, bercuti dan berjalan seharian, atau bertukar kerja daripada duduk kepada berdiri. Jururawat, guru, pekerja kilang dan pekerja kedai antara yang kerap mengalaminya.',
+      },
+      {
+        heading: 'Lantai jubin, kaki ayam dan selipar nipis',
+        body: 'Kebanyakan rumah di Malaysia berlantai jubin dan kita tidak memakai kasut di dalam rumah. Bila keluar pula, ramai memakai selipar yang rata. Tumit kurang mendapat kusyen, jadi tapak kaki menanggung lebih beban dan tumit yang sedang sakit akan terus terganggu.',
+      },
+      {
+        heading: 'Otot betis yang ketat atau lemah',
+        body: 'Bila betis ketat, buku lali kurang membengkok dan tapak kaki menanggung lebih tarikan pada setiap langkah. Kekuatan betis juga penting, kerana betis dan otot kecil kaki berkongsi kerja menyokong lengkung kaki.',
+      },
+      {
+        heading: 'Umur, berat badan dan bentuk kaki',
+        body: 'Ia paling kerap berlaku antara umur 40 hingga 60 tahun. Berat badan yang lebih tinggi, kaki leper atau lengkung yang tinggi boleh menambah tarikan. Ini tidak bermakna tumit anda akan sakit selamanya; pelan dibuat mengikut kaki anda.',
+      },
+    ],
+    approach: [
+      {
+        heading: 'Kami pastikan punca sakit tumit dahulu',
+        body: 'Penilaian melihat di mana titik sakitnya, pergerakan buku lali dan ibu jari kaki, kekuatan betis, serta cara anda berdiri dan berjalan. Pinggang turut diperiksa kerana saraf yang terganggu di situ boleh menyebabkan sakit atau kebas hingga ke tumit. X-ray hanya digunakan jika ada tanda masalah lain, seperti retak tulang akibat tekanan.',
+      },
+      {
+        heading: 'Meredakan tumit yang sedang sakit',
+        body: 'Pada peringkat awal, beban dikurangkan tanpa berhenti bergerak. Larian boleh ditukar kepada berbasikal atau berenang, kasut berkusyen dipakai di dalam rumah, pelapik tumit ditambah, dan lengkung kaki disokong dengan taping pada hari yang sibuk. Terapi manual pada betis dan tapak kaki boleh membuat anda lebih selesa berjalan.',
+      },
+      {
+        heading: 'Membina semula kekuatan kaki dan betis',
+        body: 'Bahagian paling penting ialah senaman, diterajui pasukan fisioterapi kami: mula dengan regangan tapak kaki dan betis, kemudian angkat tumit yang semakin mencabar mengikut kemampuan. Kebanyakannya dibuat di rumah dan kami laraskan jumlahnya dari semasa ke semasa.',
+      },
+      {
+        heading: 'Bila gelombang kejutan mungkin ditambah',
+        body: 'Jika tumit sudah berbulan sakit dan tiada perubahan, kami mungkin menambah gelombang kejutan (shockwave) bersama senaman. Belum pasti sama ada gelombang kejutan membantu sakit tumit, jadi ia hanya tambahan dan tidak menggantikan senaman.',
+      },
+      {
+        heading: 'Bila doktor perlu terlibat',
+        body: 'Jika masih tiada perubahan selepas beberapa bulan penjagaan yang konsisten, doktor boleh menilai pilihan lain seperti suntikan atau imbasan. Suntikan steroid boleh mengurangkan sakit tetapi boleh juga melemahkan tisu tapak kaki, jadi keputusan itu milik doktor. Jika anda menghidap diabetes, jumpa doktor tentang kaki anda dahulu sebelum bermula di sini, dan maklumkan perkembangannya kepada doktor.',
+      },
+    ],
+    redFlags: [
+      'Sakit tumit yang teruk secara tiba-tiba dengan bunyi "pop", atau langsung tidak boleh memijak selepas jatuh atau melompat',
+      'Bentuk kaki berubah, atau anda tidak boleh berjengket selepas kecederaan',
+      'Sakit yang timbul perlahan-lahan selepas latihan berat, terasa setiap kali memijak dan tulangnya sakit bila ditekan; ini boleh jadi retak tulang akibat tekanan',
+      'Tumit atau kaki panas, merah dan bengkak, atau sakit bersama demam',
+      'Menghidap diabetes dan kaki sakit, kebas atau ada luka. Jumpa doktor dengan segera',
+      'Kaki kebas, rasa terbakar atau hilang rasa, terutama jika semakin merebak',
+      'Sakit tumit bersama berat badan turun tanpa sebab, sejarah kanser, atau sakit berterusan sepanjang malam',
+      'Kanak-kanak yang sakit tumit dan berjalan terhincut-hincut',
+    ],
+    faqs: [
+      {
+        q: 'Kenapa tumit kaki kanan atau kiri sahaja yang sakit?',
+        a: 'Itu perkara biasa. Plantar fasciitis boleh kena sebelah kaki sahaja, dan ada juga orang yang sakit pada kedua-dua tumit. Sebelah kiri atau kanan tidak mengubah cara menjaganya. Yang lebih penting ialah di mana sakitnya dan bila ia paling teruk.',
+      },
+      {
+        q: 'Apakah punca sakit tumit kaki bagi wanita?',
+        a: 'Puncanya sama seperti lelaki: lama berdiri, beban yang naik mendadak, betis ketat, berat badan berlebihan dan kasut yang kurang kusyen. Elakkan kasut bertumit tinggi dan kasut muncung tirus semasa tumit sakit. Jika tumit mula sakit semasa mengandung, beritahu doktor atau jururawat di klinik ibu dan anak.',
+      },
+      {
+        q: 'Berapa lama sakit tumit plantar fasciitis akan pulih?',
+        a: 'Biasanya berbulan. Lebih daripada sembilan dalam sepuluh orang bertambah baik dalam masa kira-kira sepuluh bulan selepas memulakan langkah mudah, dan ramai yang rasa beza lebih awal. Ia cenderung lebih lama jika sudah lama dibiarkan atau kerja anda memerlukan anda berdiri sepanjang hari.',
+      },
+      {
+        q: 'Boleh terus berlari jika ada plantar fasciitis?',
+        a: 'Tidak semestinya perlu berhenti. Jika sakitnya ringan dan tidak bertambah pagi esoknya, larian yang lebih pendek, rata dan perlahan mungkin tidak mengapa. Jika langkah pertama esoknya lebih sakit, tukar kepada berbasikal atau berenang beberapa minggu, kemudian tambah semula. Untuk kembali bersukan secara berperingkat, lihat pemulihan kecederaan sukan kami.',
+        links: [{ phrase: 'pemulihan kecederaan sukan', href: '/services/sports-injury-rehabilitation' }],
+      },
+      {
+        q: 'Kasut apa yang sesuai untuk sakit tumit?',
+        a: 'Pilih kasut atau sandal yang ada kusyen di tumit, sedikit sokongan lengkung dan bahagian belakang yang memegang kaki. Selipar rata, kasut sukan yang sudah haus dan kasut nipis selalunya memburukkan keadaan. Simpan sepasang kasut berkusyen khas untuk di dalam rumah.',
+      },
+      {
+        q: 'Adakah taji tulang punca sakit tumit saya?',
+        a: 'Kemungkinan besar tidak. Ramai orang yang ada taji tulang pada X-ray langsung tidak sakit tumit, dan plantar fasciitis boleh reda walaupun taji itu masih ada. Jadi ia tidak banyak mengubah pelan.',
+      },
+      {
+        q: 'Senaman apa yang membantu sakit tumit?',
+        a: 'Tiga yang utama: regangan tapak kaki dengan menarik jari kaki, regangan betis di dinding, dan angkat tumit perlahan-lahan. Panduan senaman plantar fasciitis kami menunjukkan cara, kekerapan dan tahap sakit yang masih boleh diterima.',
+        links: [{ phrase: 'Panduan senaman plantar fasciitis', href: '/blog/plantar-fasciitis-exercises' }],
+      },
+      {
+        q: 'Bolehkah kiropraktor membantu sakit tumit?',
+        a: 'Kiropraktor boleh menyemak sama ada buku lali, pinggul atau pinggang turut terlibat dan melaraskan sendi itu jika perlu. Pelarasan tidak mengubah tisu tapak kaki itu sendiri. Kebanyakan pelan ialah senaman dan pengurusan beban, yang diterajui pasukan fisioterapi kami.',
+        links: [{ phrase: 'pasukan fisioterapi kami', href: '/services/physiotherapy' }],
+      },
+    ],
+    keyTakeaways: [
+      {
+        q: 'Apa itu plantar fasciitis?',
+        a: 'Sakit di bawah tumit kerana plantar fascia, jalur tisu yang menyokong lengkung kaki, menanggung beban berlebihan. Ia antara punca sakit tumit yang paling biasa dalam kalangan dewasa.',
+      },
+      {
+        q: 'Bagaimana saya tahu ini plantar fasciitis?',
+        a: 'Sakitnya di bawah tumit, paling tajam pada langkah pertama selepas tidur atau duduk, dan lega bila mula bergerak. Sakit di belakang tumit, rasa kebas atau sakit ketika berehat menunjukkan punca lain.',
+      },
+      {
+        q: 'Apa yang boleh dibuat hari ini?',
+        a: 'Pakai alas kaki berkusyen di rumah, kurangkan berdiri lama dan berlari, tuam tempat yang sakit dengan botol air sejuk beralas kain nipis sehingga 20 minit, dan regangkan tapak kaki sebelum turun dari katil. Jangan guna tuaman sejuk jika anda ada diabetes atau kaki kebas.',
+      },
+      {
+        q: 'Bila sakit tumit perlu diperiksa?',
+        a: 'Jika tiada perubahan selepas dua minggu dijaga sendiri, kerap berulang, atau mengubah cara anda berjalan. Pergi lebih awal jika anda ada diabetes, kaki kebas, atau sakit selepas kecederaan.',
+      },
+      {
+        q: 'Bila klinik dibuka?',
+        a: 'Tujuh hari seminggu, di Sunway Velocity, Maluri. Isnin hingga Khamis dan Sabtu sehingga 8 malam, Jumaat sehingga 5 petang, Ahad sehingga 3 petang.',
+      },
+    ],
+    qualifierConcerns: [
+      'Tumit saya sakit pada langkah pertama waktu pagi',
+      'Tumit saya sakit selepas berdiri atau berjalan seharian',
+      'Sakit tumit saya sudah lebih beberapa minggu',
+      'Saya mahu kembali berlari atau bersukan',
+      'Saya tidak pasti sama ada ia tumit atau saraf',
+    ],
+    citations: [
+      {
+        claim:
+          'Plantar fasciitis menyebabkan sakit di tapak kaki sekitar tumit dan lengkung, paling teruk ketika mula berjalan selepas tidur atau berehat. Jumpa doktor jika tiada perubahan selepas dua minggu penjagaan sendiri, jika kaki kebas, atau jika anda menghidap diabetes.',
+        source: 'NHS, Plantar fasciitis',
+        url: 'https://www.nhs.uk/conditions/plantar-fasciitis/',
+      },
+      {
+        claim:
+          'Lebih 90% penghidap plantar fasciitis bertambah baik dalam 10 bulan selepas memulakan langkah mudah. Taji tulang bukan punca sakit, kesan gelombang kejutan bercampur, dan suntikan steroid boleh melemahkan plantar fascia.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Plantar Fasciitis and Bone Spurs',
+        url: 'https://www.orthoinfo.org/en/diseases--conditions/plantar-fasciitis-and-bone-spurs/',
+      },
+      {
+        claim:
+          'Angkat tumit selang sehari dengan tuala di bawah jari kaki memberi hasil lebih baik pada bulan ketiga berbanding regangan tapak kaki (kedua-dua kumpulan memakai pelapik kasut), tanpa beza pada bulan kedua belas.',
+        source: 'Rathleff et al. (2015), Scandinavian Journal of Medicine & Science in Sports',
+        url: 'https://doi.org/10.1111/sms.12313',
+      },
+      {
+        claim:
+          'Sakit di belakang tumit, buku lali dan betis lebih menjurus kepada tendon Achilles, manakala sakit tajam mengejut dengan bengkak dan bunyi pop boleh jadi patah atau tendon Achilles putus.',
+        source: 'NHS, Heel pain',
+        url: 'https://www.nhs.uk/symptoms/foot-pain/heel-pain/',
+      },
+    ],
+    comparison: {
+      heading: 'Sakit tumit: plantar fasciitis, Achilles, retak tulang atau saraf?',
+      intro:
+        'Sakit tumit ada beberapa punca biasa, dan tempat serta waktu ia sakit ialah petunjuk terbaik. Jadual ini panduan kasar sahaja.',
+      columns: [
+        'Plantar fasciitis',
+        'Sakit tendon Achilles',
+        'Retak tulang akibat tekanan',
+        { label: 'Sakit saraf dari pinggang', href: '/conditions/sciatica' },
+      ],
+      rows: [
+        {
+          label: 'Di mana sakitnya',
+          cells: [
+            'Bawah tumit, ke arah lengkung kaki',
+            'Belakang tumit, naik ke betis',
+            'Dalam tulang tumit itu sendiri',
+            'Tumit atau tapak kaki, selalunya bersama betis',
+          ],
+        },
+        {
+          label: 'Bila paling sakit',
+          cells: [
+            'Langkah pertama dan selepas hari yang panjang',
+            'Langkah pertama, mendaki atau melompat',
+            'Setiap langkah, lega bila berehat',
+            'Ketika duduk, membongkok atau batuk',
+          ],
+        },
+        { label: 'Kebas', cells: ['Tidak', 'Tidak', 'Tidak', 'Kerap'] },
+        {
+          label: 'Langkah pertama',
+          cells: [
+            'Kurangkan beban, mula senaman, buat penilaian jika berlarutan',
+            'Kurangkan bukit dan lompatan, buat penilaian',
+            'Berhenti berlari dan jumpa doktor untuk imbasan',
+            'Jika kebas, jumpa doktor dahulu, kemudian periksa pinggang dan kaki',
+          ],
+        },
+      ],
+      note: 'Lebih daripada satu boleh berlaku serentak. Kami membezakannya dengan menekan titik sakit, melihat anda berjalan, serta menguji buku lali dan pinggang.',
+    },
     draft: false,
   },
 ]

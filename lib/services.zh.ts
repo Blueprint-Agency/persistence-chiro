@@ -749,11 +749,6 @@ export const servicesZh: Service[] = [
      * is a Latin-script query with its own 170/mo, and the Chinese page earns its own term.
      * 深层按摩 was measured at the same time and returned 0, so it is not used anywhere here.
      *
-     * ⚠️ NO `sports-injury-rehabilitation` LINK ANYWHERE ON THIS RECORD. That service has no
-     * Chinese entry, so `linkifyBody` and `WhereToGoNext` would both silently drop the link and
-     * leave prose pointing at a page a Chinese reader cannot reach. The copy sends those readers
-     * to 物理治疗 instead, which is live in this locale.
-     *
      * 冲击波疗法, not 冲击波治疗. 疗法 says "method of therapy" and carries none of the banned
      * 治疗 string, so the technique can be named without extending the whitelist in
      * `content.test.ts`. AGENTS.md is explicit that the Chinese banned-word list is a strong
@@ -765,19 +760,17 @@ export const servicesZh: Service[] = [
      */
     slug: 'sports-massage',
     title: 'Cheras, Kuala Lumpur 运动按摩',
-    metaTitle: 'Cheras 运动按摩 | Kuala Lumpur',
+    // Published 1 January 2027; review pending.
+    metaTitle: 'Cheras 按摩 | 先评估的运动按摩',
     metaDescription:
-      'Cheras, Maluri 的运动按摩,先评估再开始。适合训练累积的紧绷、久坐的颈肩,以及一直没好起来的旧伤。每周七天营业。',
+      '在 Cheras 找按摩?我们在 Maluri 的 Sunway Velocity 做运动按摩:先评估哪里紧、为什么紧,再做六十分钟徒手按摩。适合久坐肩颈紧、运动酸痛和旧伤,每天营业。',
     targetKeyword: '运动按摩',
     intro:
       'Cheras 的运动按摩,适合有训练习惯的人、整周坐在办公桌前的人,以及带着一个一直没真正好起来的旧伤的人。我们会先评估再动手,让这一个小时用在真正引起问题的组织上。',
+    // A real photograph of the clinic, until there are real sports massage photographs.
     heroImage: {
-      src: '/img/sports-massage-hero.webp',
-      alt: '治疗师站在诊疗床旁,双手沿着病患小腿进行运动按摩',
-    },
-    midImage: {
-      src: '/img/sports-massage-session.webp',
-      alt: '治疗师双手沿着病患小腿进行运动按摩',
+      src: '/img/clinic-reception.webp',
+      alt: 'Cheras, Kuala Lumpur 的 Persistence Chiropractic Care 诊所接待处',
     },
     assurances: ['先评估,才开始动手', '每次六十分钟', '每周七天营业 · Cheras, Maluri'],
     /**
@@ -837,6 +830,12 @@ export const servicesZh: Service[] = [
           'Dupuy et al. (2018), An Evidence-Based Approach for Choosing Post-exercise Recovery Techniques, Frontiers in Physiology',
         url: 'https://www.frontiersin.org/articles/10.3389/fphys.2018.00403/full',
       },
+      {
+        claim:
+          '一边小腿或大腿抽痛、肿胀,皮肤发红或变深,可能是深静脉血栓;同时呼吸困难或胸痛,就是急症。',
+        source: 'NHS, DVT (deep vein thrombosis)',
+        url: 'https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/',
+      },
     ],
     comparison: {
       heading: '运动按摩和 spa 按摩的分别',
@@ -846,7 +845,7 @@ export const servicesZh: Service[] = [
       rows: [
         {
           label: '由谁进行',
-          a: '脊骨神经科医师或物理治疗师,看评估结果决定。',
+          a: '脊椎矫正师或物理治疗师,看评估结果决定。',
           b: '按摩师,通常事前没有临床评估。',
         },
         {
@@ -883,8 +882,8 @@ export const servicesZh: Service[] = [
     },
     sections: [
       {
-        heading: 'Cheras, Kuala Lumpur 的运动按摩',
-        body: 'Cheras, Maluri 的运动按摩,处理的是自己不再松开的肌肉。你不需要有在打球才能来。我们看到的紧绷大多来自训练、办公桌和长途开车,而不是球场,做法两者一样:先找出什么在牵着这个部位,再动手。',
+        heading: '在 Cheras 找按摩?运动按摩适合这些人',
+        body: '在 Cheras 找按摩的话,我们做的是运动按摩,不是 spa 的放松按摩,处理的是自己松不开的肌肉。你不需要有在打球才能来。我们看到的紧绷大多来自训练、办公桌和长途开车,而不是球场,做法两者一样:先找出什么在牵着这个部位,再动手。',
       },
       {
         heading: '先评估,才开始动手',
@@ -901,28 +900,47 @@ export const servicesZh: Service[] = [
       },
       {
         heading: '运动按摩能做到什么,不能做到什么',
-        body: '规模最大的综合分析没有找到证据显示按摩会让人变强或变快,但在柔软度与训练后的酸痛上有小而真实的改善。所以它适合处理酸、紧、一直在保护的肌肉,不是表现提升的工具。',
+        body: '它不会让你变强或变快,但可能让紧绷的肌肉松一些,练后的酸痛也可能轻一点,幅度不大。所以它适合处理酸、紧、一直绷着的肌肉,不是提升表现的工具。',
       },
       {
         heading: '什么时候复健比再来一次按摩重要',
         body: '如果每次做完几天内同一个部位又紧回去,那再多按摩通常不是答案。这代表还有东西在持续牵着它,而这在按摩床上不会改变,我们会直接说,并转向分阶段的力量与复健安排。',
       },
+      {
+        heading: 'Maluri、Sunway Velocity 附近的运动按摩',
+        body: '诊所在 Sunway Velocity 的 Signature 2 底楼,就在 Maluri 的购物中心旁边。开车的话,从 Entry E 或 Entry F 进 Signature 2 停车场,再搭电梯到 G 楼。搭 LRT、MRT 或 Grab 来,先到 Sunway Velocity Mall,再照「位置与路线」页面的照片路线走。星期一至四和星期六开到晚上 8 点,星期五到下午 5 点,星期日到下午 3 点。想下班或练完再来,请先 WhatsApp 我们,预留足够一小时的时段。',
+      },
     ],
     helpsWith: ['back-pain', 'neck-pain', 'hip-pain', 'shoulder-imbalance'],
     relatedLinks: [
+      { href: '/services/sports-injury-rehabilitation', label: '运动伤害与复健' },
       { href: '/services/physiotherapy', label: 'Cheras 物理治疗' },
       { href: '/services/dry-needling', label: '肌肉一直松不开时的干针' },
       { href: '/services/chiropractic-care', label: '比较脊椎矫正护理' },
     ],
     faqs: [
       {
+        q: '你们在 Cheras 哪里?怎么预约运动按摩?',
+        a: '我们在 Signature 2 底楼,VO6-G-02,Maluri 的 Sunway Velocity 旁边。地图、停车入口和照片路线都在位置与路线页面。来之前请先在 WhatsApp 告诉我们你方便的日子和时间,我们会回复还有哪些时段。',
+        links: [{ phrase: '位置与路线页面', href: '/locate-us' }],
+      },
+      {
+        q: '运动按摩多少钱?',
+        a: '网站配套是一次运动按摩加一次理疗仪器,目前的价格写在本页上方和优惠页面。如果只想做运动按摩,请在 WhatsApp 问我们,预约前会先告诉你收费。',
+        links: [{ phrase: '优惠页面', href: '/offers' }],
+      },
+      {
         q: '运动按摩和一般按摩一样吗?',
-        a: '不一样。徒手的动作看起来可能相似,但我们这里的运动按摩是在评估之后进行,针对某一个部位、某一个原因,而不是整体放松。执行的人是脊骨神经科医师或物理治疗师,不是 spa 的按摩师。如果一块肌肉紧了好几个月、徒手怎么弄都松不开,我们可能会建议搭配干针。',
+        a: '不一样。徒手的动作看起来可能相似,但我们这里的运动按摩是在评估之后进行,针对某一个部位、某一个原因,而不是整体放松。执行的人是脊椎矫正师或物理治疗师,不是 spa 的按摩师。如果一块肌肉紧了好几个月、徒手怎么弄都松不开,我们可能会建议搭配干针。',
         links: [{ phrase: '干针', href: '/services/dry-needling' }],
       },
       {
         q: '运动按摩会痛吗?',
-        a: '有些部位会不舒服,尤其是保护了很久的组织,但不应该超过你还能正常呼吸的程度。力度按你的耐受度设定,过程中随时可以说太重。做完隔天有点像练完的酸,通常会自己退。',
+        a: '有些部位会不舒服,尤其是紧绷了很久的部位,但不应该超过你还能正常呼吸的程度。力度按你的耐受度设定,过程中随时可以说太重。做完隔天有点像练完的酸,通常会自己退。',
+      },
+      {
+        q: '什么情况下不应该做运动按摩?',
+        a: '如果一边小腿或大腿无故肿胀、发热、发红或疼痛,请先看医生,因为这可能是血栓。如果同时胸痛或呼吸困难,请马上去医院急诊。发烧,或该部位皮肤有伤口、感染时,请先不要做。如果你正在服用薄血药、怀孕、最近动过手术或刚受伤,请在开始前告诉我们。',
       },
       {
         q: '运动按摩应该多久做一次?',
@@ -934,16 +952,16 @@ export const servicesZh: Service[] = [
       },
       {
         q: '一定要有在运动才能做运动按摩吗?',
-        a: '不用,来做的人有不少并没有在打球。这个名字说的是处理的方式,不是限定给谁。颈肩在办公桌前紧起来、长途开车之后下背绷住、整周坐着造成的僵硬,都是常见的原因。如果你的问题是明确的伤而不是紧绷,先从物理治疗的评估开始通常比较合适。',
-        links: [{ phrase: '物理治疗', href: '/services/physiotherapy' }],
+        a: '不用,来做的人有不少并没有在打球。这个名字说的是处理的方式,不是限定给谁。颈肩在办公桌前紧起来、长途开车之后下背绷住、整周坐着造成的僵硬,都是常见的原因。如果你的问题是明确的伤而不是紧绷,先从运动伤害复健的评估开始通常比较合适。',
+        links: [{ phrase: '运动伤害复健', href: '/services/sports-injury-rehabilitation' }],
       },
       {
         q: '会由谁来进行?',
-        a: '脊骨神经科医师或物理治疗师,看评估结果和这个部位需要什么。两者都是有注册的执业人员,不是 spa 按摩师,而且评估你的人就是动手的人。我们的物理治疗师目前还没有在网站上列名,那是关于试用期的决定,与他们的资历无关,你也可以直接询问当天为你处理的人的注册资料。',
+        a: '脊椎矫正师或物理治疗师,看评估结果和这个部位需要什么。两者都是有注册的执业人员,不是 spa 按摩师,而且评估你的人就是动手的人。想先知道会由谁为你处理,或想了解对方的注册资料,预约前在 WhatsApp 问我们就可以。',
       },
     ],
     practitionersWithheld:
-      'Sports massage and shockwave are delivered by either a chiropractor or a physiotherapist depending on the presentation (client, 2026-09-03), and the physiotherapists cannot be named while they are within their probation period. Naming only the chiropractors here would imply they are the only people who deliver this.',
+      'Delivered by either a chiropractor or a physiotherapist depending on the presentation, so a section naming only the chiropractors would be wrong. See OPEN-ITEMS item 1.',
     draft: false,
   },
   {

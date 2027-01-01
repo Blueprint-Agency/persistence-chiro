@@ -215,6 +215,8 @@ export const RENAMED_POSTS: Record<string, string> = {
   'are-house-chores-a-pain-in-the-back-here-s-what-chiropractors-say': 'pulled-back-muscle',
   // pc067: the head term "ergonomic chair" (6,600/mo MY), which every supporting query contains.
   'health-benefits-of-ergonomic-chairs': 'ergonomic-chair',
+  // Published 1 January 2027; review pending.
+  'chiropractic-care-through-the-stages-of-a-woman-s-life': 'back-pain-during-pregnancy',
 }
 
 const RENAMED_POST_REDIRECTS: Redirect[] = Object.entries(RENAMED_POSTS).flatMap(

@@ -1360,57 +1360,22 @@ export const services: Service[] = [
      * block below, and it is the main reason this page can compete without more authority than
      * the clinics already there.
      *
-     * WE CANNOT NAME THE PRACTITIONER AND ALL THREE COMPETITORS DO. Renew names its therapist,
-     * Benphysio names six, Your Physio names thirteen, and every one of them leans on that as
-     * the trust signal. The physiotherapists here are still within probation and cannot be
-     * named (see OPEN-ITEMS.md), so this page answers "who will be doing this" in the FAQ with
-     * the profession and its registration instead of a name. Revisit when the names are freed.
+     * Either profession delivers this, so the FAQ answers who does it by profession. See
+     * OPEN-ITEMS.md item 1.
      */
     slug: 'sports-massage',
     title: 'Sports Massage in Cheras, Kuala Lumpur',
-    metaTitle: 'Sports Massage in Cheras, KL',
+    // Published 1 January 2027; review pending.
+    metaTitle: 'Sports Massage in Cheras, Maluri',
     metaDescription:
-      'Sports massage in Cheras, Maluri, assessed before it starts. For training loads, desk tension and injuries that never quite settled. Open seven days.',
-    targetKeyword: 'sports massage kl',
+      'Looking for a sports massage near you in Cheras or Maluri? 60 minutes at Sunway Velocity, assessed before it starts. Open seven days, book on WhatsApp.',
+    targetKeyword: 'sport massage near me',
     intro:
       'Sports massage in Cheras for people who train, people who sit at a desk all week, and people carrying something that never quite settled. It begins with an assessment rather than a menu, so the session is spent on the tissue actually causing the complaint.',
-    /**
-     * Replaced `therapy-neck.webp` on 2026-09-03. That frame is a real photograph of this
-     * clinic, but it shows a cervical hold, which on a sports massage page reads as an
-     * adjustment rather than as massage. It remains the physiotherapy page's mid image, where
-     * it is accurate.
-     *
-     * ⚠️ AI GENERATED, SO THE ALT CLAIMS NO LOCATION, and this is the most prominent instance
-     * of that on the site: the hero is what an OG card would be cropped from, so the image
-     * representing this page on WhatsApp or Facebook is not a photograph of this clinic. Do not
-     * add the Cheras modifier here, and do not set `ogImage` from it without deciding that
-     * question deliberately. Swap in real photography when the clinic can shoot it.
-     *
-     * Portrait 1080x1350, which is the `aspect-[4/5]` the hero uses from `lg` up. Mobile crops
-     * it to 4/3 around the centre, where the hands and the calf sit.
-     */
+    // A real photograph of the clinic, until there are real sports massage photographs.
     heroImage: {
-      src: '/img/sports-massage-hero.webp',
-      alt: 'Therapist working with both hands along a patient calf on a padded table during a sports massage',
-    },
-    /**
-     * The first image on this site that actually shows the service it sits next to. It replaced
-     * a cupping photograph on 2026-09-03, which was the closest thing the library held until
-     * this was commissioned.
-     *
-     * ⚠️ AI GENERATED, SO THE ALT CLAIMS NO LOCATION. It is not a photograph of this clinic,
-     * these practitioners or these patients, and alt text that named Cheras would be a claim
-     * about a room that does not exist. Every other real-clinic frame on the site carries the
-     * local modifier; this one must not, and neither must its zh/ms counterparts. Replace it
-     * with a real photograph when the clinic can shoot one, and add the modifier back then.
-     *
-     * The file is 1008x720, which is the same 1.4 ratio as the width={1400} height={1000} the
-     * templated route hardcodes for this slot. Matching the RATIO is what avoids Next's
-     * aspect-ratio warning, so there was no reason to upscale the frame to 1400 wide.
-     */
-    midImage: {
-      src: '/img/sports-massage-session.webp',
-      alt: 'Therapist working with both hands along a patient calf during a sports massage',
+      src: '/img/clinic-reception.webp',
+      alt: 'Reception desk at Persistence Chiropractic Care in Cheras, Kuala Lumpur',
     },
     assurances: [
       'Assessed before any hands on work begins',
@@ -1421,8 +1386,7 @@ export const services: Service[] = [
      * ⚠️ ALT TEXT CARRIES NO LOCAL MODIFIER, for the same reason recorded on the physiotherapy
      * and sports rehabilitation outcomes: these are the shared symptom illustrations, not
      * photographs of this clinic, these practitioners or these patients. No sports massage
-     * photograph exists yet, which is why the hero reuses the soft tissue frame from the
-     * physiotherapy page and this row reuses illustrations. Logged in OPEN-ITEMS.md.
+     * photograph exists yet, which is why this row reuses illustrations. Logged in OPEN-ITEMS.md.
      */
     outcomes: [
       {
@@ -1476,6 +1440,12 @@ export const services: Service[] = [
         source:
           'Dupuy et al. (2018), An Evidence-Based Approach for Choosing Post-exercise Recovery Techniques, Frontiers in Physiology',
         url: 'https://www.frontiersin.org/articles/10.3389/fphys.2018.00403/full',
+      },
+      {
+        claim:
+          'Throbbing pain and swelling in one calf or thigh, with red or darkened skin, can be a deep vein thrombosis. With breathlessness or chest pain it is an emergency.',
+        source: 'NHS, DVT (deep vein thrombosis)',
+        url: 'https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/',
       },
     ],
     /**
@@ -1551,11 +1521,15 @@ export const services: Service[] = [
       },
       {
         heading: 'What sports massage does, and what it does not',
-        body: 'The largest review of sports massage found no evidence it makes you stronger or faster, and small real gains in flexibility and soreness. Useful for tight muscle, not a performance upgrade.',
+        body: 'It will not make you stronger or faster. It can help tight muscle feel looser and take some of the edge off next-day soreness, usually by a small amount. That makes it useful for tight, tired muscle, and not a performance upgrade.',
       },
       {
         heading: 'When rehabilitation matters more than another massage',
         body: 'If the same area tightens back up within days of every session, something is still loading it. That does not change on a table, so we would point you at staged rehabilitation instead.',
+      },
+      {
+        heading: 'Sports massage near Maluri and Sunway Velocity',
+        body: 'We are on the ground floor at Signature 2, Sunway Velocity, next door to the mall in Maluri. Drivers can park at Signature 2 through Entry E or Entry F and take the lift up to G. If you are coming by train or Grab, head for Sunway Velocity Mall and follow the photo route on our Locate Us page. We are open until 8pm from Monday to Thursday and on Saturday, 5pm on Friday and 3pm on Sunday. For an evening session, message us first so there is time for the full hour.',
       },
     ],
     helpsWith: ['back-pain', 'neck-pain', 'hip-pain', 'shoulder-imbalance'],
@@ -1566,6 +1540,16 @@ export const services: Service[] = [
     ],
     faqs: [
       {
+        q: 'Where can I get a sports massage near me in Cheras?',
+        a: 'If you are around Maluri, Taman Maluri, Sunway Velocity or central Cheras, we are at VO6-G-02, Signature 2, on the ground floor. Our Locate Us page has the map, the parking entrance and a photo route from the mall. Send us a WhatsApp message with the day and time you would like, and we will tell you what is free.',
+        links: [{ phrase: 'Locate Us page', href: '/locate-us' }],
+      },
+      {
+        q: 'How much does a sports massage cost here?',
+        a: 'Our website bundle pairs one sports massage with one session of electromodalities, and the current price is shown above and on our offers page. For a sports massage on its own, message us on WhatsApp and we will tell you the fee before you book.',
+        links: [{ phrase: 'offers page', href: '/offers' }],
+      },
+      {
         q: 'Is sports massage the same as a normal massage?',
         a: 'No. The hands on work can look similar, but a sports massage here follows an assessment and is aimed at a specific area for a specific reason rather than at general relaxation. It is also carried out by a chiropractor or a physiotherapist rather than by a spa therapist. Where a muscle has stayed tight for months and will not release under hands, we may suggest dry needling alongside it.',
         links: [{ phrase: 'dry needling', href: '/services/dry-needling' }],
@@ -1573,6 +1557,10 @@ export const services: Service[] = [
       {
         q: 'Does sports massage hurt?',
         a: 'Some of it can be uncomfortable, particularly over tissue that has been guarding for a long time, but it should never be more than you can breathe through. Pressure is set to your tolerance and adjusted as we go, so say when it is too much. It is common to feel a little tender for a day afterwards in the way you would after a hard session, and that usually settles on its own.',
+      },
+      {
+        q: 'When should I not have a sports massage?',
+        a: 'See a doctor first if one calf or thigh is swollen, warm, red or painful for no clear reason, because that can be a blood clot. If you also have chest pain or feel short of breath, go to A&E straight away. Wait if you have a fever, or broken or infected skin over the area. Tell us before we start if you take blood thinners, are pregnant, or have had recent surgery or a fresh injury.',
       },
       {
         q: 'How often should I book a sports massage?',
@@ -1591,7 +1579,7 @@ export const services: Service[] = [
       },
       {
         q: 'Who carries out the sports massage?',
-        a: 'Either a chiropractor or a physiotherapist, depending on what the assessment finds and what the area needs. Both are registered practitioners rather than spa therapists, and the person who assesses you is the person who does the work. Our physiotherapists are not named on the site yet, which is a decision about their probation period rather than anything about their qualifications, and you are welcome to ask about the registration of whoever you see.',
+        a: 'Either a chiropractor or a physiotherapist, depending on what the assessment finds and what the area needs. Both are registered practitioners rather than spa therapists, and the person who assesses you is the person who does the work. If you would like to know who you will see, or about their registration, ask us on WhatsApp before you book.',
       },
     ],
     /**
@@ -1602,9 +1590,7 @@ export const services: Service[] = [
      * this section would otherwise answer, honestly and without a name.
      */
     practitionersWithheld:
-      'Sports massage and shockwave are delivered by either a chiropractor or a physiotherapist depending on the presentation (client, 2026-09-03), and the physiotherapists cannot be named while they are within their probation period. Naming only the chiropractors here would imply they are the only people who deliver this.',
-    // Reviewed by Valerie Na, confirmed by the user 2026-10-03.
-    lastReviewed: '2026-10-03',
+      'Delivered by either a chiropractor or a physiotherapist depending on the presentation, so a section naming only the chiropractors would be wrong. See OPEN-ITEMS item 1.',
     draft: false,
   },
   {

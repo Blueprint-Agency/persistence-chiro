@@ -1738,7 +1738,7 @@ export const conditions: Condition[] = [
         'Shoulder pain from posture, the rotator cuff, a frozen shoulder or the neck can feel alike at first. Where it hurts and what sets it off are the quickest clues. This is a rough guide, and the linked columns go to the page that covers that pattern in full.',
       columns: [
         { label: 'One-sided postural strain' },
-        { label: 'Rotator cuff related pain' },
+        { label: 'Rotator cuff related pain', href: '/conditions/rotator-cuff-injury' },
         { label: 'Frozen shoulder', href: '/conditions/frozen-shoulder' },
         { label: 'Pain from the neck', href: '/conditions/pinched-nerve' },
       ],
@@ -2839,11 +2839,11 @@ export const conditions: Condition[] = [
     comparison: {
       heading: 'Carpal tunnel, a pinched nerve in the neck, or an overworked elbow?',
       intro:
-        'Tingling and aching in the hand and forearm can start at the wrist, the neck or the elbow, and each is looked after differently. This is a rough guide to which one you might be dealing with, and the linked column goes to the page that covers it in full.',
+        'Tingling and aching in the hand and forearm can start at the wrist, the neck or the elbow, and each is looked after differently. This is a rough guide to which one you might be dealing with, and the linked columns go to the page that covers each in full.',
       columns: [
         { label: 'Carpal tunnel (wrist)' },
         { label: 'Pinched nerve in the neck', href: '/conditions/pinched-nerve' },
-        { label: 'Elbow and forearm overuse' },
+        { label: 'Elbow and forearm overuse', href: '/conditions/tennis-elbow' },
       ],
       rows: [
         {
@@ -2898,7 +2898,7 @@ export const conditions: Condition[] = [
     // The broadened shoulder pain page (pc053) should carry only a linked "Frozen shoulder"
     // comparison column, not its own frozen shoulder section, so the two never compete.
     targetKeyword: 'frozen shoulder treatment',
-    related: ['shoulder-imbalance', 'neck-pain'],
+    related: ['rotator-cuff-injury', 'shoulder-imbalance', 'neck-pain'],
     helpedBy: ['physiotherapy', 'sports-injury-rehabilitation'],
 
     intro:
@@ -2979,11 +2979,12 @@ export const conditions: Condition[] = [
       },
       {
         q: 'Is it frozen shoulder or a rotator cuff problem?',
-        a: 'The quickest clue is whether someone else can move your arm further than you can. With a rotator cuff problem the joint itself is free, so the arm usually goes further when moved for you. With frozen shoulder the capsule is tight, so it is stiff whoever moves it, especially when turning the arm outward. The examination confirms which one it is.',
+        a: 'The quickest clue is whether someone else can move your arm further than you can. With a rotator cuff problem the joint itself is free, so the arm usually goes further when moved for you. With frozen shoulder the capsule is tight, so it is stiff whoever moves it, especially when turning the arm outward. The examination confirms which one it is. Our rotator cuff injury page covers that side in full.',
+        links: [{ phrase: 'rotator cuff injury page', href: '/conditions/rotator-cuff-injury' }],
       },
       {
         q: 'Who looks after frozen shoulder at your clinic?',
-        a: 'Mostly our registered physiotherapists, since exercise and mobilisation make up most of the care, with a chiropractor screening the neck where the pain pattern suggests it is involved. Our physiotherapist profiles are not published yet, so if you would like to know more before booking, ask us on WhatsApp. You can read how we work on our physiotherapy page.',
+        a: 'Mostly our registered physiotherapists, since exercise and mobilisation make up most of the care, with a chiropractor screening the neck where the pain pattern suggests it is involved. You can meet our physiotherapist and read how we work on our physiotherapy page.',
         links: [{ phrase: 'physiotherapy page', href: '/services/physiotherapy' }],
       },
     ],
@@ -3042,7 +3043,7 @@ export const conditions: Condition[] = [
         'A painful, stiff shoulder can come from the joint capsule, the rotator cuff tendons, the neck or simply a long day at a desk, and each is looked after a little differently. This is a rough guide, and the linked columns go to the page that covers that pattern in full.',
       columns: [
         { label: 'Frozen shoulder' },
-        { label: 'Rotator cuff problem' },
+        { label: 'Rotator cuff problem', href: '/conditions/rotator-cuff-injury' },
         { label: 'Pain from the neck', href: '/conditions/pinched-nerve' },
         { label: 'Desk shoulder ache', href: '/conditions/shoulder-imbalance' },
       ],
@@ -3557,6 +3558,594 @@ export const conditions: Condition[] = [
     },
     // Reviewed by Valerie Na, confirmed by the user 2026-12-23.
     lastReviewed: '2026-12-23',
+    draft: false,
+  },
+  {
+    slug: 'plantar-fasciitis',
+    title: 'Plantar Fasciitis and Heel Pain Care in Cheras, Kuala Lumpur',
+    metaTitle: 'Plantar Fasciitis Care, Cheras KL',
+    metaDescription:
+      'Heel pain with your first steps in the morning? Plantar fasciitis assessed in Cheras, Maluri, with a loading plan, taping and shoe advice, step by step.',
+    // Published 1 January 2027; review pending.
+    targetKeyword: 'plantar fasciitis treatment',
+    related: ['knee-pain', 'sciatica'],
+    helpedBy: ['physiotherapy', 'sports-injury-rehabilitation', 'sports-massage'],
+
+    intro:
+      'Plantar fasciitis is pain under the heel from an overloaded plantar fascia, the thick band that runs from your heel bone to your toes and holds up the arch. The giveaway is a sharp pain with the first few steps in the morning that eases as you walk, then returns after a long day on your feet. Most people improve without surgery, but it can take months, not days. Care here starts by confirming that it is the plantar fascia, then brings the load on the foot down to what it can handle and builds it back up.',
+    symptoms: [
+      'A sharp pain under the heel with your first steps in the morning',
+      'The same pain when you stand up after a long drive or a long meeting',
+      'Pain that eases after a few minutes of walking, then builds up again by evening',
+      'A sore spot you can press on the inside edge of the heel',
+      'More pain after exercise than during it',
+      'Discomfort walking barefoot on tiles or hard floors',
+      'Pain when you pull your toes up or climb stairs',
+    ],
+    causes: [
+      {
+        heading: 'A sudden rise in walking, running or standing',
+        body: 'The plantar fascia copes well with what it is used to. Trouble tends to follow a jump in load: a new running plan, a holiday with long days of walking, or a job that moves from a chair to your feet. Nurses, teachers, factory and retail staff who stand on hard floors all day are common examples.',
+      },
+      {
+        heading: 'Hard tiles, bare feet and flat slippers',
+        body: 'Most Malaysian homes have tiled floors and a no-shoes rule, and many of us spend the rest of the day in flat slippers. Neither gives the heel much cushioning. That can add to the strain on the sole, and it keeps a sore heel irritated.',
+      },
+      {
+        heading: 'Tight or weak calf muscles',
+        body: 'When the calf is tight, the ankle bends less, and the sole of the foot takes more of the strain with each step. Calf strength matters as well, because the calf and the small muscles of the foot share the work of the arch.',
+      },
+      {
+        heading: 'Age, body weight and foot shape',
+        body: 'It is most common between 40 and 60. A higher body weight, flat feet or a high arch can add to the strain. None of these means you are stuck with it, and the plan is built around the foot you have.',
+      },
+    ],
+    approach: [
+      {
+        heading: 'First we check that it is plantar fasciitis',
+        body: 'The assessment covers where exactly it hurts, how the ankle and big toe move, how strong the calf is, and how you stand and walk. We also screen the lower back, because an irritated nerve there can send pain or tingling to the heel. X-ray is used only if the picture suggests something else, such as a stress fracture.',
+      },
+      {
+        heading: 'Settling the sore heel',
+        body: 'In the early stage the aim is to cut the load without stopping you moving. That may mean swapping runs for cycling or swimming, cushioned footwear indoors, a heel pad, and taping the arch for a busy day. Hands-on work to the calf and foot may make walking more comfortable while you build up.',
+      },
+      {
+        heading: 'Building the foot and calf back up',
+        body: 'The part that matters most is exercise, led by our physiotherapy side: stretches for the sole and calf first, then heel raises that get harder as the heel allows. You do most of it at home, and we adjust the amount as you go.',
+      },
+      {
+        heading: 'Where shockwave may fit',
+        body: 'When a heel has been sore for months and is not moving, we may add shockwave alongside the exercises. It is not certain that shockwave helps a sore heel, so it is an extra and never the plan itself.',
+      },
+      {
+        heading: 'When a doctor should be involved',
+        body: 'If the heel is not improving after several months of steady care, a doctor can look at other options, including an injection or a scan. Steroid injections can ease pain but can also weaken the plantar fascia, so that decision belongs with a doctor. If you have diabetes, see your doctor about the foot before you start here, and keep them informed as you go.',
+      },
+    ],
+    redFlags: [
+      'Sudden, severe heel pain with a pop or snap, or you cannot put weight on the foot after a fall or jump',
+      'A foot that has changed shape, or you cannot rise onto your toes after an injury',
+      'Heel pain that built up with heavy training and hurts every time you put weight on it, with the bone itself sore to press, which can be a stress fracture',
+      'A hot, red, swollen heel or foot, or heel pain with a fever',
+      'Diabetes with foot pain, numbness, or any cut or ulcer on the foot. See a doctor promptly',
+      'Tingling, burning or numbness in the foot, especially if it is spreading',
+      'Heel pain with unexplained weight loss, a history of cancer, or constant pain at night',
+      'A child with heel pain and a limp',
+    ],
+    faqs: [
+      {
+        q: 'How long does plantar fasciitis last?',
+        a: 'Usually months. More than nine in ten people improve within about ten months of starting simple measures, and many feel a difference well before that. It tends to take longer when the heel has been sore for a long time before anything changed, or when you have to stand all day for work.',
+      },
+      {
+        q: 'Should I stop running with plantar fasciitis?',
+        a: 'Not always. If the pain is mild and no worse the next morning, a shorter, flatter and slower run may be fine. If your first steps the next day are worse, swap to cycling or swimming for a few weeks and build back up. For a planned return to sport, sports injury rehabilitation works in stages.',
+        links: [{ phrase: 'sports injury rehabilitation', href: '/services/sports-injury-rehabilitation' }],
+      },
+      {
+        q: 'What shoes are best for plantar fasciitis in Malaysia?',
+        a: 'Shoes or sandals with a cushioned heel, some arch support and a back that holds your foot. Flat slippers, worn-out trainers and thin ballet flats tend to make it worse. Keep one cushioned pair just for indoors, so you are not barefoot on tiles first thing in the morning.',
+      },
+      {
+        q: 'Is it a heel spur?',
+        a: 'Possibly, but the spur is rarely the problem. Most people with a heel spur on an X-ray have no heel pain, and plantar fasciitis can settle with the spur still there. So a spur on a report does not change the plan much.',
+      },
+      {
+        q: 'Which exercises help plantar fasciitis?',
+        a: 'Three usually carry most of the work: a stretch for the sole with the toes pulled back, a calf stretch against a wall, and slow heel raises. Our plantar fasciitis exercises guide shows how to do each one, how often, and how much pain is fine.',
+        links: [{ phrase: 'plantar fasciitis exercises guide', href: '/blog/plantar-fasciitis-exercises' }],
+      },
+      {
+        q: 'Can a chiropractor help with heel pain?',
+        a: 'A chiropractor can check whether the ankle, hip or lower back is part of the picture and adjust those joints where they are. An adjustment does not change the plantar fascia itself. Most of the plan is loading and exercise, which our physiotherapy side leads.',
+        links: [{ phrase: 'physiotherapy side', href: '/services/physiotherapy' }],
+      },
+    ],
+    keyTakeaways: [
+      {
+        q: 'What is plantar fasciitis?',
+        a: 'Pain under the heel from an overloaded plantar fascia, the band that supports the arch of the foot. It is one of the most common causes of heel pain in adults.',
+      },
+      {
+        q: 'How do I know it is plantar fasciitis?',
+        a: 'The pain is under the heel, sharpest with the first steps after sleep or sitting, and eases once you get moving. Pain at the back of the heel, tingling or pain at rest points to something else.',
+      },
+      {
+        q: 'What can I do today?',
+        a: 'Wear something cushioned indoors, cut back on long standing and running, rest the sore spot on a cold bottle wrapped in a thin cloth for up to 20 minutes, and stretch the sole before your first steps. Skip the cold bottle if you have diabetes or numb feet.',
+      },
+      {
+        q: 'When should I have my heel checked?',
+        a: 'If it is no better after two weeks of looking after it, keeps coming back or changes how you walk. Go sooner if you have diabetes, numbness or pain after an injury.',
+      },
+      {
+        q: 'When are you open?',
+        a: 'Seven days a week, at Sunway Velocity in Maluri. Monday to Thursday and Saturday until 8pm, Friday until 5pm, Sunday until 3pm.',
+      },
+    ],
+    qualifierConcerns: [
+      'My heel hurts with the first steps in the morning',
+      'My heel aches after standing or walking all day',
+      'My heel pain has lasted more than a few weeks',
+      'I want to get back to running or sport',
+      'I am not sure whether it is my heel or a nerve',
+    ],
+    citations: [
+      {
+        claim:
+          'Plantar fasciitis causes pain on the bottom of the foot around the heel and arch, much worse when you first start walking after sleeping or resting. See a doctor if it has not improved after two weeks of self-care, if there is tingling or loss of feeling, or if you have diabetes.',
+        source: 'NHS, Plantar fasciitis',
+        url: 'https://www.nhs.uk/conditions/plantar-fasciitis/',
+      },
+      {
+        claim:
+          'More than 90% of people with plantar fasciitis improve within 10 months of starting simple measures. Heel spurs are not the cause of the pain, results with shockwave are mixed, and steroid injections can weaken the plantar fascia.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Plantar Fasciitis and Bone Spurs',
+        url: 'https://www.orthoinfo.org/en/diseases--conditions/plantar-fasciitis-and-bone-spurs/',
+      },
+      {
+        claim:
+          'Heel raises done every second day with a rolled towel under the toes gave better results at three months than stretching the sole, with shoe inserts in both groups, and no difference at twelve months.',
+        source: 'Rathleff et al. (2015), Scandinavian Journal of Medicine & Science in Sports',
+        url: 'https://doi.org/10.1111/sms.12313',
+      },
+      {
+        claim:
+          'Pain at the back of the heel, ankle and calf suggests the Achilles tendon, while sudden sharp pain with swelling and a popping sound can be a fracture or a ruptured Achilles tendon.',
+        source: 'NHS, Heel pain',
+        url: 'https://www.nhs.uk/symptoms/foot-pain/heel-pain/',
+      },
+    ],
+    comparison: {
+      heading: 'Plantar fasciitis, Achilles pain, a stress fracture or a nerve?',
+      intro:
+        'Heel pain has a few common sources, and where and when it hurts is the best clue. This is a rough guide to which one you may have.',
+      columns: [
+        'Plantar fasciitis',
+        'Achilles tendon pain',
+        'Stress fracture',
+        { label: 'Nerve pain from the back', href: '/conditions/sciatica' },
+      ],
+      rows: [
+        {
+          label: 'Where it hurts',
+          cells: [
+            'Under the heel, towards the arch',
+            'Back of the heel, up into the calf',
+            'Deep in the heel bone itself',
+            'Heel or sole, often with the calf or leg',
+          ],
+        },
+        {
+          label: 'When it is worst',
+          cells: [
+            'First steps, then after a long day',
+            'First steps, and going uphill or jumping',
+            'With every step, easing when you rest',
+            'With sitting, bending or coughing',
+          ],
+        },
+        {
+          label: 'Tingling or numbness',
+          cells: ['No', 'No', 'No', 'Often'],
+        },
+        {
+          label: 'What to do first',
+          cells: [
+            'Ease the load, start exercises, book in if it lasts',
+            'Ease off hills and jumps, have it assessed',
+            'Stop running and see a doctor for imaging',
+            'See a doctor first if there is tingling or numbness, then have the back and leg assessed',
+          ],
+        },
+      ],
+      note: 'More than one can be present at once. Pressing in the right places, watching you walk and testing the ankle and back is how we tell them apart.',
+    },
+    draft: false,
+  },
+  {
+    slug: 'rotator-cuff-injury',
+    title: 'Rotator Cuff Injury and Tear Care in Cheras, Kuala Lumpur',
+    metaTitle: 'Rotator Cuff Injury Care, Cheras',
+    metaDescription:
+      'Shoulder pain when you lift your arm or lie on that side? Rotator cuff injury assessed in Cheras, Maluri: strain or tear, when to scan, and how rehab works.',
+    // Published 1 January 2027; review pending.
+    targetKeyword: 'rotator cuff injury',
+    related: ['frozen-shoulder', 'shoulder-imbalance', 'pinched-nerve'],
+    helpedBy: ['physiotherapy', 'sports-injury-rehabilitation', 'sports-massage'],
+
+    intro:
+      'A rotator cuff injury is a sore, strained or torn tendon in the group of four muscles that hold your upper arm in its socket and help you lift and turn it. The usual story is pain on the outside of the upper arm when you reach up, put on a shirt or lie on that side at night. Most of these shoulders improve over a few months with the right exercises and no surgery. A tear from a fall, or an arm you suddenly cannot lift, is different and needs a doctor soon. The first visit is about telling those two apart.',
+    symptoms: [
+      'Pain on the outside of the upper arm when you lift it to the side or overhead',
+      'Trouble sleeping on that shoulder',
+      'A catch of pain putting on a shirt, a seat belt or a backpack',
+      'The arm feels weak when you lift a kettle or reach into a high cupboard',
+      'You use your other hand to help the arm up',
+      'Pain after badminton, swimming, the gym or a day of overhead work',
+      'Clicking or a grating feeling along with the pain',
+    ],
+    causes: [
+      {
+        heading: 'More overhead work than the tendon is used to',
+        body: 'Painting a ceiling, washing the fans before a festival, a new bench press routine, or back-to-back badminton nights can all ask more of the tendon than it is ready for. The pain often shows up that night or the day after.',
+      },
+      {
+        heading: 'Gradual wear with age',
+        body: 'The cuff tendons change as we get older, and tears become more common after 40. Most of these come on slowly, and many cause no pain at all. That is why a tear on a scan does not always explain a sore shoulder.',
+      },
+      {
+        heading: 'A fall or a heavy jerk',
+        body: 'Landing on an outstretched arm, slipping off a motorcycle or catching something heavy can tear a tendon in one go. It usually hurts sharply, sometimes with a snap, and the arm is weak straight away. This is the kind that should be seen quickly.',
+      },
+      {
+        heading: 'Weak shoulder blade muscles',
+        body: 'The shoulder blade is the base your arm works from. If the muscles around it tire early, the cuff has to do more to steady the joint. Long hours with rounded shoulders add to this, and smoking can weaken the tendons themselves.',
+      },
+    ],
+    approach: [
+      {
+        heading: 'Working out which kind of shoulder problem it is',
+        body: 'We compare how far you can lift the arm yourself with how far it goes when we lift it for you, and test the strength of each part of the cuff. The neck is checked too, since an irritated nerve there can feel like a shoulder problem. No single test proves a tear, so we look at the whole pattern.',
+      },
+      {
+        heading: 'Deciding whether you need a scan',
+        body: 'Most cuff pain does not need one at the start. If there was an injury, the arm is clearly weak, or a good spell of rehab is not helping, an ultrasound or MRI can show the tendon, and we will refer you for it. An X-ray shows bone, not the cuff.',
+      },
+      {
+        heading: 'Calming it down without putting the arm away',
+        body: 'For the first couple of weeks we change what the arm does rather than rest it completely: reach lower, carry close to your body, skip the overhead press, and support the arm on a pillow at night. Hands-on care may ease the muscles around the shoulder while you start moving.',
+      },
+      {
+        heading: 'Loading the cuff step by step',
+        body: 'Exercise is the main part, led by our physiotherapy side. It starts with light holds and turning the arm against a band, moves to lifting to shoulder height, and ends with the overhead work your job or sport needs. Some discomfort while you exercise is normal, as long as it settles within a few hours. If the pain keeps climbing or the arm gets weaker, stop and tell us.',
+      },
+      {
+        heading: 'When a doctor or surgeon should be involved',
+        body: 'A sudden tear with real weakness, especially in someone young or active, should go to an orthopaedic doctor early. If pain stops you sleeping or exercising, a doctor may also discuss an injection. We will refer you and pick the rehab back up afterwards.',
+      },
+    ],
+    redFlags: [
+      'You suddenly cannot lift the arm, with or without a fall or accident',
+      'The shoulder looks out of shape or is badly swollen',
+      'Shoulder pain with chest tightness, sweating, breathlessness, or pain spreading to the jaw or left arm. Call 999',
+      'A hot, red shoulder, or shoulder pain with a fever',
+      'Numbness, or pins and needles in the arm that do not go away',
+      'Shoulder pain with unexplained weight loss or a history of cancer',
+      'Severe pain and stiffness in both shoulders that came on within days',
+    ],
+    faqs: [
+      {
+        q: 'Can a rotator cuff tear heal without surgery?',
+        a: 'The torn tendon usually does not knit back by itself, but the shoulder can still do well. Around eight in ten people get less pain and better movement without an operation, because other muscles learn to share the work. Surgery is more often advised for a sudden tear, for younger or very active people, for those who work or play sport with the arm overhead, and when rehab has not helped.',
+      },
+      {
+        q: 'How do I know if my rotator cuff is torn or just strained?',
+        a: 'You cannot be sure at home. Clues that point to a tear are a clear injury, a snap, and an arm that is weak and not only sore. If you can lift the arm but it hurts on the way, tendon pain is more likely. An examination, and sometimes an ultrasound, settles it.',
+      },
+      {
+        q: 'How should I sleep with a rotator cuff injury?',
+        a: 'Lie on your back with a small pillow under the elbow of the sore arm, or on the good side hugging a pillow so the arm does not drop across your chest. Avoid lying on the sore shoulder or with that arm above your head.',
+      },
+      {
+        q: 'Which exercises should I avoid with a rotator cuff injury?',
+        a: 'For now, avoid heavy lifting, including bench press and overhead presses, upright rows, dips and behind-the-neck moves, along with smashes and hard serves. Bring them back last, one at a time and starting light, once you can lift the arm overhead without pain and your physiotherapist has checked its strength. Gentle movement should carry on, because a shoulder that stops moving gets stiffer.',
+      },
+      {
+        q: 'My MRI says partial tear. Should I be worried?',
+        a: 'Usually not. Partial tears are common, particularly after 40, and plenty of people have one without knowing. What matters is how strong the arm is and what you need it to do. A tear can get bigger over time, so have it checked again if the pain is building or the arm is getting weaker. Bring the report and we will read it against what we find.',
+      },
+      {
+        q: 'Is it my rotator cuff or a frozen shoulder?',
+        a: 'With a cuff problem, someone else can usually move your arm further than you can. With a frozen shoulder it is stiff whoever moves it, most of all when turning outwards. Our frozen shoulder page explains that pattern in full.',
+        links: [{ phrase: 'frozen shoulder page', href: '/conditions/frozen-shoulder' }],
+      },
+    ],
+    keyTakeaways: [
+      {
+        q: 'What is a rotator cuff injury?',
+        a: 'Pain, strain or a tear in one of the four tendons that steady the shoulder and help lift and turn the arm.',
+      },
+      {
+        q: 'Does a rotator cuff injury need surgery?',
+        a: 'Most do not. Steady strengthening over a few months is where it usually starts. A sudden tear with a weak arm is the main exception.',
+      },
+      {
+        q: 'How long does recovery take?',
+        a: 'Usually a few months of regular exercise. It can take six months or longer, so do not worry if progress feels slow.',
+      },
+      {
+        q: 'Should I rest my arm completely?',
+        a: 'No. Cut out what clearly makes it worse, and keep the arm moving below shoulder height. Full rest tends to make the shoulder stiff and weaker. The exception is after a fall or a sudden loss of strength: have it checked first.',
+      },
+      {
+        q: 'When are you open?',
+        a: 'Seven days a week, at Sunway Velocity in Maluri. Monday to Thursday and Saturday until 8pm, Friday until 5pm, Sunday until 3pm.',
+      },
+    ],
+    qualifierConcerns: [
+      'My shoulder hurts when I lift my arm',
+      'I cannot sleep on that side',
+      'My arm feels weak after a fall or a heavy lift',
+      'I have a scan report that says tear',
+      'I want to get back to badminton, swimming or the gym',
+    ],
+    citations: [
+      {
+        claim:
+          'Non-surgical care relieves pain and improves function in about 80 to 85% of people with a rotator cuff tear. Most tears come from gradual wear, are more common after 40 and can cause no symptoms.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Rotator Cuff Tears',
+        url: 'https://www.orthoinfo.org/en/diseases--conditions/rotator-cuff-tears/',
+      },
+      {
+        claim:
+          'In most cases rotator cuff related shoulder pain does not need X-rays or scans, and most people recover with exercise, though it can take at least 12 weeks to improve. Some pain during the exercises is fine if it settles quickly.',
+        source: 'Leicestershire Partnership NHS Trust, Rotator cuff related shoulder pain',
+        url: 'https://www.leicspart.nhs.uk/wp-content/uploads/2026/04/LPT-CHSMSK16-Rotator-Cuff-Related-Shoulder-Pain.pdf',
+      },
+      {
+        claim:
+          'Strengthening exercises are the best option for a weak, painful cuff tendon, and complete rest can lead to more pain.',
+        source: 'Health New Zealand, Rotator cuff problems',
+        url: 'https://www.healthnz.govt.nz/health-topics/conditions-treatments/bones-and-joints/rotator-cuff-problems',
+      },
+      {
+        claim:
+          'Get urgent help for sudden or very bad shoulder pain, an arm you cannot move, a change in shape, lasting pins and needles, loss of feeling, fever, or pain after an injury. Recovery from shoulder pain can take six months or longer.',
+        source: 'NHS, Shoulder pain',
+        url: 'https://www.nhs.uk/symptoms/shoulder-pain/',
+      },
+    ],
+    comparison: {
+      heading: 'Cuff tendon pain, a rotator cuff tear, or something else?',
+      intro:
+        'The same sore spot can come from four different problems. These are the clues we start from, and the linked columns go to the full page on each.',
+      columns: [
+        'Sore cuff tendon',
+        'Torn cuff tendon',
+        { label: 'Frozen shoulder', href: '/conditions/frozen-shoulder' },
+        { label: 'Nerve from the neck', href: '/conditions/pinched-nerve' },
+      ],
+      rows: [
+        {
+          label: 'How it starts',
+          cells: [
+            'After doing more than usual',
+            'A fall or jerk, or slowly with age',
+            'Creeps in over weeks, often for no reason',
+            'With neck stiffness or a long day at a screen',
+          ],
+        },
+        {
+          label: 'Lifting the arm',
+          cells: ['Possible, but it hurts partway', 'Weak, or you need the other hand', 'Stops short, whoever lifts it', 'Usually full'],
+        },
+        {
+          label: 'Strength',
+          cells: ['Mostly normal', 'Clearly reduced', 'Normal within the range you have', 'Can be weak in the hand or arm'],
+        },
+        {
+          label: 'Next step',
+          cells: [
+            'Assessment and a strength plan',
+            'Prompt assessment, often with a scan',
+            'Assessment, then care by stage',
+            'Neck and arm assessment',
+          ],
+        },
+      ],
+      note: 'A shoulder can have more than one of these. That is why we check the neck as well.',
+    },
+    draft: false,
+  },
+  {
+    slug: 'tennis-elbow',
+    title: 'Tennis Elbow (Lateral Epicondylitis) Care in Cheras, Kuala Lumpur',
+    metaTitle: 'Tennis Elbow Care in Cheras, KL',
+    metaDescription:
+      'Outer elbow pain when you grip, lift a pan or shake hands? Tennis elbow assessed in Cheras, Maluri, with a grip and load plan, brace advice and next steps.',
+    // Published 1 January 2027; review pending.
+    targetKeyword: 'tennis elbow treatment',
+    related: ['rotator-cuff-injury', 'carpal-tunnel-syndrome', 'pinched-nerve'],
+    helpedBy: ['physiotherapy', 'sports-injury-rehabilitation', 'sports-massage'],
+
+    intro:
+      'Tennis elbow, or lateral epicondylitis, is pain on the outer side of the elbow where the tendons that lift your wrist attach to the bone. It hurts when you grip: opening a jar, lifting a wok, wringing a cloth, shaking hands. Plenty of people who get it have never held a tennis racket. It usually settles without surgery, though it can take from a few weeks to more than a year. Easing off the grips that hurt and building the forearm up can help in the early weeks.',
+    symptoms: [
+      'Pain or burning on the bony bump at the outside of the elbow',
+      'Pain when you grip, twist or lift with your palm facing down',
+      'A weaker grip, so mugs and pans feel heavy',
+      'An ache that runs down the top of the forearm towards the wrist',
+      'Pain shaking hands or turning a door knob',
+      'Stiffness straightening the elbow in the morning',
+      'Pain that has built up over weeks, with no single injury',
+    ],
+    causes: [
+      {
+        heading: 'Gripping and twisting, again and again',
+        body: 'Cooks and hawkers, mechanics, plumbers, painters and hairdressers are all prone to it. So is anyone with a weekend of drilling, gardening or moving house behind them. The tendon is being asked to do more than it can recover from.',
+      },
+      {
+        heading: 'Hours on a mouse and keyboard',
+        body: 'With the wrist cocked back all day, the same forearm muscles never get a break. A mouse that sits too far away makes it worse, because you hold your whole arm out to reach it.',
+      },
+      {
+        heading: 'Lifting children and heavy bags palm down',
+        body: 'Picking a baby up under the arms, or lifting shopping bags with the palm facing the floor, loads exactly this tendon. New parents and grandparents often notice it on the arm they use the most.',
+      },
+      {
+        heading: 'Racket sports',
+        body: 'A late backhand in tennis, a tight grip in badminton, a racket strung too hard or a sudden increase in games can all start it. It is most common between 30 and 50.',
+      },
+    ],
+    approach: [
+      {
+        heading: 'Checking the elbow, the grip and the neck',
+        body: 'We press on the tendon, test your wrist and fingers against resistance, and compare your grip on both sides. The neck and shoulder are checked as well, because a nerve irritated higher up can also hurt at the elbow. A scan is rarely needed at the start.',
+      },
+      {
+        heading: 'Changing how you grip this week',
+        body: 'Lift with your palm facing up or sideways, use two hands for the wok, move the mouse in close, and carry bags on your forearm or shoulder. These small changes take load off the tendon while you get on with your day.',
+      },
+      {
+        heading: 'Loading the forearm slowly',
+        body: 'The main job is strength work, led by our physiotherapy side. It starts with holding a light weight still, then lowering it slowly, then lifting and turning. The tendon takes weeks to adapt, so the plan moves up in small steps.',
+      },
+      {
+        heading: 'Hands-on care and other help',
+        body: 'Work on the forearm muscles, taping, or one of our electromodalities may make gripping more comfortable while you build up. They are there to help you do the exercises. If the neck or upper back is stiff and part of the picture, a chiropractor may adjust those joints.',
+      },
+      {
+        heading: 'When a doctor should be involved',
+        body: 'If you are no better after several months of steady work, or the elbow is locked, swollen or numb, we will refer you. Talk a steroid injection through with your doctor first: it often eases the pain in the first weeks, but the pain is more likely to return within the year.',
+      },
+    ],
+    redFlags: [
+      'Elbow pain after a fall or injury, a snap or pop when it happened, or the elbow looks out of shape',
+      'You cannot bend or straighten the elbow',
+      'A hot, red, swollen elbow, or elbow pain with a fever',
+      'Numbness or tingling in the hand, or a hand that is getting weaker',
+      'You suddenly cannot lift your wrist or straighten your fingers',
+      'Sudden pain in either arm with pressure or tightness across the chest, sweating or breathlessness. Call 999',
+    ],
+    faqs: [
+      {
+        q: 'How long does tennis elbow take to heal?',
+        a: 'It ranges from a few weeks to more than a year. Mild cases that are caught early often settle within weeks. It tends to take longer if the same heavy gripping carries on at work every day, which is why changing the grip matters as much as the exercises.',
+      },
+      {
+        q: 'Do tennis elbow braces and bands work?',
+        a: 'They can take the edge off while you work or play. A forearm band sits just below the sore bump and is worn for the task, not all day and not in bed. Loosen it or take it off if your hand tingles or goes numb. It eases the load but does not strengthen anything, so use it alongside the exercises.',
+      },
+      {
+        q: 'What is the difference between golfer’s elbow and tennis elbow?',
+        a: 'Tennis elbow hurts on the outside and is brought on by lifting the wrist or gripping palm down. Golfer’s elbow hurts on the inside and comes with bending the wrist or gripping palm up. The approach is similar, but the exercises are turned the other way round.',
+      },
+      {
+        q: 'Should I rest my arm completely?',
+        a: 'Usually not. For a few weeks, stop or cut down whatever clearly sets it off, and keep the arm gently moving with everything else. Then build back up in small steps.',
+      },
+      {
+        q: 'How do I do housework or lift my baby without making it worse?',
+        a: 'Loop a wet cloth around the tap and twist it from there. Use a lighter pan and lift it with both hands. To pick up a child, squat down, with one hand under the bottom and one behind the back, and support a small baby’s head and neck. Avoid lifting from under the arms.',
+      },
+      {
+        q: 'Can I still play badminton or go to the gym?',
+        a: 'Often yes, with changes. Loosen your grip, shorten your sessions and skip smashes for now. At the gym, use lifting straps, and choose palms-up or neutral grips over palms-down ones. If the pain is worse the next morning, do less. Our sports injury rehabilitation plans the way back in stages.',
+        links: [{ phrase: 'sports injury rehabilitation', href: '/services/sports-injury-rehabilitation' }],
+      },
+      {
+        q: 'Could my elbow pain be coming from a nerve?',
+        a: 'It could. Pain with tingling, numbness or a weak hand points to a nerve at the elbow, wrist or neck more than to the tendon. Our pinched nerve page covers the neck side of this.',
+        links: [{ phrase: 'pinched nerve page', href: '/conditions/pinched-nerve' }],
+      },
+    ],
+    keyTakeaways: [
+      {
+        q: 'What is tennis elbow?',
+        a: 'Pain at the outside of the elbow from an overloaded forearm tendon, felt most when you grip or lift with the palm down.',
+      },
+      {
+        q: 'What helps with tennis elbow?',
+        a: 'Changing how you grip and lift, then building forearm strength slowly over weeks. Bands, hands-on care and pain relief can make that easier to do.',
+      },
+      {
+        q: 'What can I do for it today?',
+        a: 'Lift palm up, use two hands, bring the mouse closer, and use a warm or cold pack wrapped in a cloth for up to 20 minutes if it eases the ache.',
+      },
+      {
+        q: 'When should I get my elbow checked?',
+        a: 'If it is no better after two weeks of easing off, if it wakes you at night, or if your hand is numb or weak.',
+      },
+      {
+        q: 'When are you open?',
+        a: 'Seven days a week, at Sunway Velocity in Maluri. Monday to Thursday and Saturday until 8pm, Friday until 5pm, Sunday until 3pm.',
+      },
+    ],
+    qualifierConcerns: [
+      'The outside of my elbow hurts when I grip',
+      'My job involves cooking, tools or lifting',
+      'I use a mouse all day',
+      'My elbow pain keeps coming back',
+      'I want to get back to badminton, tennis or the gym',
+    ],
+    citations: [
+      {
+        claim:
+          'Tennis elbow causes pain around the outside of the elbow, worse with gripping and moving the wrist. It usually goes away with rest but can last over a year. A forearm strap can help, and physiotherapy may help if home measures have not worked.',
+        source: 'NHS, Tennis elbow',
+        url: 'https://www.nhs.uk/conditions/tennis-elbow/',
+      },
+      {
+        claim:
+          'Around 80 to 95% of people do well without surgery. Most are between 30 and 50, and painters, plumbers, carpenters, cooks, butchers and mechanics are prone to it.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Tennis Elbow (Lateral Epicondylitis)',
+        url: 'https://www.orthoinfo.org/en/diseases--conditions/tennis-elbow-lateral-epicondylitis/',
+      },
+      {
+        claim:
+          'People given a steroid injection for tennis elbow were more likely to have it come back within a year (54%) than those given a placebo injection (12%).',
+        source: 'Coombes et al. (2013), JAMA',
+        url: 'https://doi.org/10.1001/jama.2013.129',
+      },
+      {
+        claim: 'Golfer’s elbow affects the tendons on the inside of the elbow, and the ulnar nerve that runs just behind that bump can be irritated at the same time.',
+        source: 'American Academy of Orthopaedic Surgeons, OrthoInfo, Medial Epicondylitis (Golfer’s Elbow)',
+        url: 'https://www.orthoinfo.org/en/diseases--conditions/medial-epicondylitis-golfers-elbow/',
+      },
+      {
+        claim:
+          'Physiotherapy with exercise did better than waiting in the first six weeks. After a year there was no difference, and most people in both groups had done well.',
+        source: 'Bisset et al. (2006), BMJ',
+        url: 'https://doi.org/10.1136/bmj.38961.584653.AE',
+      },
+    ],
+    comparison: {
+      heading: 'Tennis elbow, golfer’s elbow, or a nerve?',
+      intro:
+        'Where it hurts and what sets it off usually tells these apart. The linked columns go to our pages on nerve problems at the neck and wrist.',
+      columns: [
+        'Tennis elbow',
+        'Golfer’s elbow',
+        { label: 'Nerve from the neck', href: '/conditions/pinched-nerve' },
+        { label: 'Nerve at the wrist', href: '/conditions/carpal-tunnel-syndrome' },
+      ],
+      rows: [
+        {
+          label: 'Where it hurts',
+          cells: ['Outside of the elbow', 'Inside of the elbow', 'Neck, shoulder and down the arm', 'Palm side of the hand, thumb to ring finger'],
+        },
+        {
+          label: 'What sets it off',
+          cells: ['Gripping palm down, lifting the wrist', 'Gripping palm up, bending the wrist', 'Turning or tilting the neck', 'Holding a phone, or sleeping'],
+        },
+        {
+          label: 'Tingling or numbness',
+          cells: ['No', 'Sometimes, in the ring and little fingers', 'Often', 'Yes, often at night'],
+        },
+      ],
+      note: 'They can overlap, and desk workers sometimes have two at once. That is why the whole arm is examined, not only the sore spot.',
+    },
     draft: false,
   },
 ]

@@ -48,13 +48,20 @@ import BoneHealthWebinar from '@/content/blog/blog-boost-your-bone-health-webina
 import MigraineRelief from '@/content/blog/chiropractic-care-a-fresh-perspective-on-migraine-relief.mdx'
 import TiRatanaCharityTalk from '@/content/blog/chiropractic-care-charity-talk-for-ti-ratana-welfare.mdx'
 import CareForAthletes from '@/content/blog/chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries.mdx'
-import StagesOfAWomansLife from '@/content/blog/chiropractic-care-through-the-stages-of-a-woman-s-life.mdx'
+import BackPainDuringPregnancy from '@/content/blog/back-pain-during-pregnancy.mdx'
 import DereksJourney from '@/content/blog/derek-s-journey-with-gonstead-chiropractic-care.mdx'
 import ErgonomicChair from '@/content/blog/ergonomic-chair.mdx'
 import LessPainMoreGain from '@/content/blog/less-pain-more-gain-with-regular-chiropractic-care.mdx'
 import SleepingPosition from '@/content/blog/sleeping-position.mdx'
 import SpikeHigher from '@/content/blog/spike-higher-play-longer.mdx'
 import ThreeYears from '@/content/blog/three-years-of-gratitude-and-growth-celebrating-wellness-world-spine-day-and-our-community.mdx'
+import PlantarFasciitisExercises from '@/content/blog/plantar-fasciitis-exercises.mdx'
+import HamstringStretches from '@/content/blog/hamstring-stretches.mdx'
+import QuadStretches from '@/content/blog/quad-stretches.mdx'
+import AnkleSprainRecovery from '@/content/blog/ankle-sprain-recovery.mdx'
+import LowerBackPainLeftSide from '@/content/blog/lower-back-pain-left-side.mdx'
+import YogaForFlexibility from '@/content/blog/yoga-for-flexibility.mdx'
+import YogaForPosture from '@/content/blog/yoga-for-posture.mdx'
 import BeginnerYogaPosesZh from '@/content/blog/zh/beginner-yoga-poses.mdx'
 import KneePainExercisesZh from '@/content/blog/zh/knee-pain-exercises.mdx'
 import WhatIsChiropracticZh from '@/content/blog/zh/what-is-chiropractic.mdx'
@@ -65,6 +72,14 @@ import ErgonomicChairZh from '@/content/blog/zh/ergonomic-chair.mdx'
 import PulledBackMuscleZh from '@/content/blog/zh/pulled-back-muscle.mdx'
 import BestPillowForNeckPainZh from '@/content/blog/zh/best-pillow-for-neck-pain.mdx'
 import SleepingPositionZh from '@/content/blog/zh/sleeping-position.mdx'
+import PlantarFasciitisExercisesZh from '@/content/blog/zh/plantar-fasciitis-exercises.mdx'
+import QuadStretchesZh from '@/content/blog/zh/quad-stretches.mdx'
+import AnkleSprainRecoveryZh from '@/content/blog/zh/ankle-sprain-recovery.mdx'
+import LowerBackPainLeftSideZh from '@/content/blog/zh/lower-back-pain-left-side.mdx'
+import YogaForPostureZh from '@/content/blog/zh/yoga-for-posture.mdx'
+import SciaticaExercisesZh from '@/content/blog/zh/sciatica-exercises.mdx'
+import LowerBackPainExercisesZh from '@/content/blog/zh/lower-back-pain-exercises.mdx'
+import BackPainDuringPregnancyZh from '@/content/blog/zh/back-pain-during-pregnancy.mdx'
 import BeginnerYogaPosesMs from '@/content/blog/ms/beginner-yoga-poses.mdx'
 import KneePainExercisesMs from '@/content/blog/ms/knee-pain-exercises.mdx'
 import WhatIsChiropracticMs from '@/content/blog/ms/what-is-chiropractic.mdx'
@@ -76,8 +91,25 @@ import PulledBackMuscleMs from '@/content/blog/ms/pulled-back-muscle.mdx'
 import BestPillowForNeckPainMs from '@/content/blog/ms/best-pillow-for-neck-pain.mdx'
 import SleepingPositionMs from '@/content/blog/ms/sleeping-position.mdx'
 import ScoliosisExercisesMs from '@/content/blog/ms/scoliosis-exercises.mdx'
+import PlantarFasciitisExercisesMs from '@/content/blog/ms/plantar-fasciitis-exercises.mdx'
+import QuadStretchesMs from '@/content/blog/ms/quad-stretches.mdx'
+import AnkleSprainRecoveryMs from '@/content/blog/ms/ankle-sprain-recovery.mdx'
+import LowerBackPainLeftSideMs from '@/content/blog/ms/lower-back-pain-left-side.mdx'
+import YogaForFlexibilityMs from '@/content/blog/ms/yoga-for-flexibility.mdx'
+import YogaForPostureMs from '@/content/blog/ms/yoga-for-posture.mdx'
+import SciaticaExercisesMs from '@/content/blog/ms/sciatica-exercises.mdx'
+import LowerBackPainExercisesMs from '@/content/blog/ms/lower-back-pain-exercises.mdx'
+import StiffNeckMs from '@/content/blog/ms/stiff-neck.mdx'
+import BackPainDuringPregnancyMs from '@/content/blog/ms/back-pain-during-pregnancy.mdx'
 
 export const postBodies: Record<string, ComponentType> = {
+  'yoga-for-posture': YogaForPosture,
+  'yoga-for-flexibility': YogaForFlexibility,
+  'lower-back-pain-left-side': LowerBackPainLeftSide,
+  'ankle-sprain-recovery': AnkleSprainRecovery,
+  'quad-stretches': QuadStretches,
+  'hamstring-stretches': HamstringStretches,
+  'plantar-fasciitis-exercises': PlantarFasciitisExercises,
   'gonstead-technique': GonsteadTechnique,
   'best-chiropractor-kuala-lumpur': BestChiropractorKualaLumpur,
   'dry-needling-vs-acupuncture': DryNeedlingVsAcupuncture,
@@ -117,7 +149,7 @@ export const postBodies: Record<string, ComponentType> = {
   'chiropractic-care-a-fresh-perspective-on-migraine-relief': MigraineRelief,
   'chiropractic-care-charity-talk-for-ti-ratana-welfare': TiRatanaCharityTalk,
   'chiropractic-care-for-athletes-optimising-performance-and-preventing-injuries': CareForAthletes,
-  'chiropractic-care-through-the-stages-of-a-woman-s-life': StagesOfAWomansLife,
+  'back-pain-during-pregnancy': BackPainDuringPregnancy,
   'derek-s-journey-with-gonstead-chiropractic-care': DereksJourney,
   'ergonomic-chair': ErgonomicChair,
   'less-pain-more-gain-with-regular-chiropractic-care': LessPainMoreGain,
@@ -133,6 +165,14 @@ export const postBodies: Record<string, ComponentType> = {
  * `content.test.ts` checks every published edition has a body.
  */
 const postBodiesZh: Record<string, ComponentType> = {
+  'back-pain-during-pregnancy': BackPainDuringPregnancyZh,
+  'lower-back-pain-exercises': LowerBackPainExercisesZh,
+  'sciatica-exercises': SciaticaExercisesZh,
+  'yoga-for-posture': YogaForPostureZh,
+  'lower-back-pain-left-side': LowerBackPainLeftSideZh,
+  'ankle-sprain-recovery': AnkleSprainRecoveryZh,
+  'quad-stretches': QuadStretchesZh,
+  'plantar-fasciitis-exercises': PlantarFasciitisExercisesZh,
   'beginner-yoga-poses': BeginnerYogaPosesZh,
   'knee-pain-exercises': KneePainExercisesZh,
   'what-is-chiropractic': WhatIsChiropracticZh,
@@ -146,6 +186,16 @@ const postBodiesZh: Record<string, ComponentType> = {
 }
 
 const postBodiesMs: Record<string, ComponentType> = {
+  'back-pain-during-pregnancy': BackPainDuringPregnancyMs,
+  'stiff-neck': StiffNeckMs,
+  'lower-back-pain-exercises': LowerBackPainExercisesMs,
+  'sciatica-exercises': SciaticaExercisesMs,
+  'yoga-for-posture': YogaForPostureMs,
+  'yoga-for-flexibility': YogaForFlexibilityMs,
+  'lower-back-pain-left-side': LowerBackPainLeftSideMs,
+  'ankle-sprain-recovery': AnkleSprainRecoveryMs,
+  'quad-stretches': QuadStretchesMs,
+  'plantar-fasciitis-exercises': PlantarFasciitisExercisesMs,
   'beginner-yoga-poses': BeginnerYogaPosesMs,
   'knee-pain-exercises': KneePainExercisesMs,
   'what-is-chiropractic': WhatIsChiropracticMs,
