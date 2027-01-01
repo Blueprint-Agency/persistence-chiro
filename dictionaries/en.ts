@@ -11,6 +11,7 @@ const en: Dictionary = {
     press: 'Press & publications',
     partnerWithUs: 'Partner with us',
     events: 'Events',
+    ourCommunity: 'Our Community',
     blog: 'Blog',
     bookNow: 'Book Now',
     locateUs: 'Locate Us',

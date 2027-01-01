@@ -83,6 +83,14 @@ export const clinic = {
    */
   whatsappUrl: 'https://wa.link/b0541h',
 
+  /**
+   * The clinic's WhatsApp community group invite (added 2027-01-01, client request). Used only
+   * by /about/our-community. It is a group invite, not the booking chat, so it does not go
+   * through `lib/whatsapp.ts`. `public/img/whatsapp-community-qr.webp` is a QR of this exact
+   * link: if the invite is ever reset, regenerate both together.
+   */
+  communityUrl: 'https://chat.whatsapp.com/BffJo4s4zFHAxkH5MlCNMn',
+
   socials: {
     instagram: 'https://www.instagram.com/persistencechiromy/',
     facebook: 'https://www.facebook.com/Persistence-Chiropractic-Care-107415958154457',

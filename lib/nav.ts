@@ -91,6 +91,10 @@ export const mainNav = (locale: Locale, dict: Dictionary): NavItem[] => [
       ...(pathExistsIn(locale, '/about/events')
         ? [{ href: pathFor(locale, '/about/events'), label: dict.nav.events }]
         : []),
+      // Added 2027-01-01 (client request). English-only, so zh/ms menus leave the row out.
+      ...(pathExistsIn(locale, '/about/our-community')
+        ? [{ href: pathFor(locale, '/about/our-community'), label: dict.nav.ourCommunity }]
+        : []),
       { href: pathFor(locale, '/press'), label: dict.nav.press },
       { href: pathFor(locale, '/partner-with-us'), label: dict.nav.partnerWithUs },
     ],

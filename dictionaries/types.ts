@@ -10,6 +10,8 @@ export type Dictionary = {
     partnerWithUs: string
     /** Points at /about/events, live in all three locales since 2026-12-10. */
     events: string
+    /** Points at /about/our-community. English only for now; zh/ms values are unused drafts. */
+    ourCommunity: string
     blog: string
     bookNow: string
     /**
