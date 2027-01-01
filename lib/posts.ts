@@ -2322,6 +2322,7 @@ export const posts: Post[] = [
     description:
       'Lower back pain exercises for a fresh flare-up and for a back that keeps coming back, what the research says about each, and when to stop. From Cheras.',
     datePublished: '2026-10-12',
+    dateModified: '2027-01-01',
     author: 'Persistence Chiropractic Care',
     linksTo: 'back-pain',
     heroImage: {
@@ -2391,9 +2392,13 @@ export const posts: Post[] = [
         source: 'National Institute for Health and Care Excellence (NICE), guideline NG59',
         url: 'https://www.nice.org.uk/guidance/ng59/chapter/Recommendations',
       },
+      {
+        claim:
+          'Trouble passing urine, numbness around the genitals or symptoms in both legs need emergency care.',
+        source: 'NHS, Back pain',
+        url: 'https://www.nhs.uk/conditions/back-pain/',
+      },
     ],
-    // Reviewed by Valerie Na, confirmed by the user 2026-10-19.
-    lastReviewed: '2026-10-19',
     draft: false,
   },
   {
@@ -2508,6 +2513,7 @@ export const posts: Post[] = [
     description:
       'Seven sciatica exercises and stretches, which ones suit which cause, and the one sign that tells you to stop. From a chiropractic and physio clinic in Cheras.',
     datePublished: '2026-10-03',
+    dateModified: '2027-01-01',
     author: 'Persistence Chiropractic Care',
     linksTo: 'sciatica',
     heroImage: {
@@ -2533,7 +2539,7 @@ export const posts: Post[] = [
       },
       {
         q: 'When should I see a doctor instead of exercising?',
-        a: 'Straight away with loss of bladder or bowel control, numbness around the groin, sciatica in both legs, worsening leg weakness, or fever or weight loss alongside new sciatica. Otherwise, get assessed if things have not improved after a few weeks.',
+        a: 'Go to the emergency department straight away if you have trouble peeing, lose bladder or bowel control, feel numb around the groin or bottom, have pain, weakness or numbness in both legs, or have leg weakness that is getting worse. See a doctor the same day for fever or weight loss alongside new sciatica. Otherwise, get assessed if things have not improved after a few weeks.',
       },
     ],
     faqs: [
@@ -2567,7 +2573,7 @@ export const posts: Post[] = [
       },
       {
         claim:
-          'Sciatica usually gets better in a few weeks to a few months, though it can sometimes last longer, and the NHS advises starting gentle exercise as soon as you can.',
+          'Sciatica usually gets better in a few weeks to a few months, though it can sometimes last longer, and the NHS advises starting gentle exercise as soon as you can. Sciatica on both sides, numbness around the genitals or bottom, or new trouble controlling pee or poo needs emergency care.',
         source: 'NHS, "Sciatica"',
         url: 'https://www.nhs.uk/conditions/sciatica/',
       },
@@ -2578,8 +2584,6 @@ export const posts: Post[] = [
         url: 'https://pubmed.ncbi.nlm.nih.gov/30273918/',
       },
     ],
-    // Reviewed by Valerie Na, confirmed by the user 2026-10-03.
-    lastReviewed: '2026-10-03',
     draft: false,
   },
   {

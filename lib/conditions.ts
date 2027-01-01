@@ -1939,7 +1939,7 @@ export const conditions: Condition[] = [
     helpedBy: ['dry-needling', 'physiotherapy'],
 
     intro:
-      'A tension headache is the common one: a dull, pressing tightness on both sides of the head, often described as a band or a tight hat, without the throbbing and the nausea that mark out a migraine. It is the most widely experienced headache there is, which is exactly why it gets dismissed. Most people manage it with a painkiller and carry on, and for an occasional headache that is a reasonable thing to do. It is worth a closer look when the headaches arrive most weeks, when they track your working day, or when the painkillers have quietly become a daily habit. What we can assess is whether the muscles and joints of the neck and upper back are part of what keeps setting them off.',
+      'A tension headache is the common one: a dull, pressing tightness on both sides of the head, often described as a band or a tight hat, without the throbbing and the nausea that mark out a migraine. It is the most widely experienced headache there is, which is exactly why it gets dismissed. Most people manage it with a painkiller and carry on, and for an occasional headache that is a reasonable thing to do. It is worth a closer look when the headaches arrive most weeks, when they track your working day, or when you take painkillers on 10 or more days a month. What we can assess is whether the muscles and joints of the neck and upper back are part of what keeps setting them off.',
     symptoms: [
       'Pressing or tightening pain on both sides of the head rather than one',
       'A band-like tightness around the forehead, temples or the back of the head',
@@ -1952,6 +1952,10 @@ export const conditions: Condition[] = [
     ],
     causes: [
       {
+        heading: 'Painkillers taken too often',
+        body: 'This one surprises people. If you take headache medication too often for more than three months, the headaches can come more often, not less. Too often means 10 or more days a month for some medicines, and 15 or more for others. It is called medication-overuse headache. We do not adjust your medication, so talk to your doctor or pharmacist about it.',
+      },
+      {
         heading: 'Sustained loading of the neck and shoulder muscles',
         body: 'Muscles held at a low level of contraction for hours become tender and refer pain into the head. A screen set too low, a laptop used without a stand, long stretches on a phone and driving in traffic all ask the muscles at the base of the skull to work continuously without ever fully letting go.',
       },
@@ -1962,10 +1966,6 @@ export const conditions: Condition[] = [
       {
         heading: 'Stress, sleep and jaw clenching',
         body: 'Poor sleep, an unsupportive pillow and low-grade clenching keep the muscles around the skull and jaw under tension overnight, so the area never gets a genuine rest period. These rarely explain a headache entirely, but they very often sit alongside whatever else is going on.',
-      },
-      {
-        heading: 'Painkillers taken too often',
-        body: 'This one surprises people. Taking headache medication on more days than not can, over months, make headaches more frequent rather than less. It is a recognised pattern with its own name, medication-overuse headache. We are not the right people to adjust your medication, but if the pattern fits, it is worth raising with your doctor or pharmacist rather than leaving unexamined.',
       },
     ],
     approach: [
@@ -1979,7 +1979,7 @@ export const conditions: Condition[] = [
       },
       {
         heading: 'What care involves where the neck is contributing',
-        body: 'Where the assessment points to restricted segments, the adjustment is specific to them and delivered by hand, and your chiropractor will explain what they found first. Where the surrounding muscle is a significant part of it, our physiotherapy side may add manual therapy or dry needling for the tender points at the base of the skull and across the shoulders, alongside a programme to build endurance in the deep neck muscles. We are aiming at better movement and less sustained load on that tissue. What that changes about the headaches themselves varies from person to person.',
+        body: 'Where the assessment points to restricted segments, the adjustment is specific to them and delivered by hand, and your chiropractor will explain what they found first. Where the surrounding muscle is a significant part of it, your plan may include manual therapy or dry needling for the tender points at the base of the skull and across the shoulders, alongside a programme to build endurance in the deep neck muscles. We are aiming at better movement and less sustained load on that tissue. What that changes about the headaches themselves varies from person to person.',
       },
       {
         heading: 'The part that happens outside the clinic',
@@ -1987,11 +1987,14 @@ export const conditions: Condition[] = [
       },
     ],
     redFlags: [
-      'A sudden, severe headache that reaches full intensity within seconds or minutes',
-      'The worst headache of your life, or one clearly unlike any you have had before',
-      'Headache with fever, neck stiffness, or a rash',
-      'Headache with weakness, numbness, confusion, difficulty speaking, or loss of vision',
-      'Any headache following a blow to the head, a fall, or a road accident',
+      'A sudden, severe headache that reaches full intensity within seconds or minutes. Call 999',
+      'The worst headache of your life, or one clearly unlike any you have had before. Go to the emergency department',
+      'Headache with fever, neck stiffness, or a rash. Go to the emergency department',
+      'Headache with weakness or numbness in the face or body, confusion, unusual drowsiness, a seizure, loss of balance, difficulty speaking, or loss of vision. Call 999',
+      'A new, severe headache or neck pain with dizziness, double vision, difficulty swallowing, or unsteadiness when walking. Call 999',
+      'Headache with a sore scalp or temples, or jaw pain when chewing. See a doctor the same day',
+      'A severe headache during pregnancy or in the weeks after giving birth. Call your maternity hospital or go to the emergency department straight away',
+      'Any headache following a blow to the head, a fall, or a road accident. Go to the emergency department',
       'A new headache beginning after the age of 50, or one steadily worsening over days and weeks',
       'Headache that is worse on lying down, coughing or straining, or that wakes you from sleep',
       'Headache alongside a history of cancer, a compromised immune system, or unexplained weight loss',
@@ -2012,7 +2015,7 @@ export const conditions: Condition[] = [
       },
       {
         q: 'I take painkillers most days. Is that a problem?',
-        a: 'It is worth looking at. Headache medication taken on more days than not can, over months, feed a cycle where headaches become more frequent. It has a recognised name, medication-overuse headache. Changing or stopping medication is not our decision to make and should not be done abruptly on our say-so. Bring a list of what you take and how often to your first visit, and raise the pattern with the doctor or pharmacist who supplies it.',
+        a: 'Yes, it can be. Headache medication taken on 10 or 15 days a month or more (depending on the medicine), for more than three months, can make headaches come more often. This is called medication-overuse headache. Changing or stopping medication is not our decision to make and should not be done abruptly on our say-so. Bring a list of what you take and how often to your first visit, and raise the pattern with the doctor or pharmacist who supplies it.',
       },
       {
         q: 'What should I bring to a first visit?',
@@ -2067,9 +2070,31 @@ export const conditions: Condition[] = [
         source: 'World Health Organization, Headache disorders',
         url: 'https://www.who.int/news-room/fact-sheets/detail/headache-disorders',
       },
+      {
+        claim:
+          'Medication-overuse headache can happen when headache medicine is taken on 10 or 15 days a month or more, depending on the medicine, for more than three months.',
+        source: 'International Classification of Headache Disorders, ICHD-3, 8.2 Medication-overuse headache',
+        url: 'https://ichd-3.org/8-headache-attributed-to-a-substance-or-its-withdrawal/8-2-medication-overuse-headache-moh/',
+      },
+      {
+        claim:
+          'A sudden, extremely painful headache, or one with weakness, numbness, a seizure, confusion, drowsiness, loss of balance or loss of vision, needs emergency care. Jaw pain when eating or a sore scalp needs urgent medical advice.',
+        source: 'NHS, Headaches',
+        url: 'https://www.nhs.uk/symptoms/headaches/',
+      },
+      {
+        claim:
+          'A severe headache in pregnancy or after the birth can be a sign of pre-eclampsia and needs checking straight away.',
+        source: 'NHS, Pre-eclampsia',
+        url: 'https://www.nhs.uk/conditions/pre-eclampsia/',
+      },
+      {
+        claim:
+          'A torn neck artery can cause a sharp pain at the base of the skull and back of the head, with dizziness, double vision or unsteady walking, and needs emergency care.',
+        source: 'Harvard Health Publishing, Severe neck pain: a signal of something serious?',
+        url: 'https://www.harvardhealth.org/heart-health/severe-neck-pain-a-signal-of-something-serious',
+      },
     ],
-    // Reviewed by Valerie Na, confirmed by the user 2026-10-03.
-    lastReviewed: '2026-10-03',
     draft: false,
   },
   {
