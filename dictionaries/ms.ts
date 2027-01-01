@@ -448,6 +448,27 @@ const ms: Dictionary = {
     allEvents: 'Semua acara, akan datang dan lepas',
     questionsAbout: (name) => `Ada soalan tentang ${name}?`,
   },
+  community: {
+    metaTitle: 'Komuniti Kami, Kumpulan WhatsApp',
+    metaDescription: 'Sertai komuniti WhatsApp Persistence Chiropractic untuk pengumuman klinik, acara dan ceramah kesihatan, promosi istimewa serta petua kesihatan.',
+    heading: 'Komuniti Kami',
+    intro: 'Komuniti Kami ialah kumpulan WhatsApp rasmi Persistence Chiropractic Care. Anda akan mendapat berita klinik, acara, tawaran dan petua kesihatan di sini.',
+    shareEyebrow: 'Di dalam kumpulan',
+    shareHeading: 'Apa yang kami kongsikan dalam komuniti kami',
+    shares: [
+      { title: 'Pengumuman penting dan kemas kini klinik', body: 'Berita terkini klinik, serta notis praktikal seperti perubahan waktu operasi.' },
+      { title: 'Acara, bengkel dan ceramah kesihatan akan datang', body: 'Butiran bengkel dan ceramah kesihatan yang akan diadakan, dan cara untuk menyertainya.' },
+      { title: 'Promosi istimewa, ganjaran pesakit dan hadiah percuma', body: 'Tawaran dan pakej semasa, ganjaran untuk pesakit serta hadiah percuma sesekali.' },
+      { title: 'Petua kesihatan berguna untuk menyokong perjalanan kesejahteraan anda', body: 'Petua praktikal yang boleh digunakan setiap hari.' },
+    ],
+    joinEyebrow: 'Sertai kami',
+    joinHeading: 'Sertai komuniti kami',
+    joinBody: 'Dapatkan maklumat terkini tentang acara, tawaran istimewa dan petua kesihatan, terus daripada klinik.',
+    joinScan: 'Imbas kod QR dengan kamera telefon anda, atau tekan butang di bawah untuk menyertai.',
+    joinButton: 'Sertai komuniti WhatsApp kami',
+    qrAlt: 'Kod QR untuk menyertai kumpulan komuniti WhatsApp Persistence Chiropractic Care',
+    qrCaption: 'Imbas dengan kamera telefon untuk menyertai',
+  },
 }
 
 export default ms

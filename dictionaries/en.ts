@@ -442,6 +442,27 @@ const en: Dictionary = {
     allEvents: 'All events, upcoming and past',
     questionsAbout: (name) => `Questions about ${name}?`,
   },
+  community: {
+    metaTitle: 'Our Community WhatsApp Group',
+    metaDescription: 'Join the Persistence Chiropractic WhatsApp community for clinic announcements, events and health talks, special promotions and health tips.',
+    heading: 'Our Community',
+    intro: 'Our Community is the official Persistence Chiropractic Care WhatsApp group. It keeps you informed with clinic news, events, offers and health tips.',
+    shareEyebrow: 'Inside the group',
+    shareHeading: 'What we share in our community',
+    shares: [
+      { title: 'Important announcements and clinic updates', body: 'News from the clinic, plus changes to opening hours and other practical notices.' },
+      { title: 'Upcoming events, workshops and health talks', body: 'Details of our upcoming workshops and health talks, and how to join them.' },
+      { title: 'Special promotions, patient perks and giveaways', body: 'Current offers and bundles, perks for our patients and the occasional giveaway.' },
+      { title: 'Useful health tips to support your wellness journey', body: 'Practical tips you can use day to day.' },
+    ],
+    joinEyebrow: 'Join us',
+    joinHeading: 'Join our community',
+    joinBody: 'Stay informed about upcoming events, special offers and health tips, straight from the clinic.',
+    joinScan: 'Scan the QR code with your phone camera, or tap the button below to join.',
+    joinButton: 'Join our WhatsApp community',
+    qrAlt: 'QR code to join the Persistence Chiropractic Care WhatsApp community group',
+    qrCaption: 'Scan with your phone camera to join',
+  },
 }
 
 export default en

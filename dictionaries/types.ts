@@ -496,4 +496,24 @@ export type Dictionary = {
     allEvents: string
     questionsAbout: (name: string) => string
   }
+  /**
+   * /about/our-community: the WhatsApp community group page. `shares` is exactly four entries,
+   * in the order the page's icons are drawn (announcements, events, offers, tips).
+   */
+  community: {
+    metaTitle: string
+    metaDescription: string
+    heading: string
+    intro: string
+    shareEyebrow: string
+    shareHeading: string
+    shares: { title: string; body: string }[]
+    joinEyebrow: string
+    joinHeading: string
+    joinBody: string
+    joinScan: string
+    joinButton: string
+    qrAlt: string
+    qrCaption: string
+  }
 }

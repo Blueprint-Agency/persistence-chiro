@@ -22,8 +22,7 @@ export const staticRoutes = [
   // In all three locales (lib/locale-availability.ts). Event pages append themselves in
   // app/sitemap.ts.
   '/about/events',
-  // English-only: not in STATIC_LOCALIZED_PATHS, and it falls through the practitioner-slug
-  // rule in `pathExistsIn` (no bio under that slug), so zh/ms correctly report it absent.
+  // In all three locales (lib/locale-availability.ts).
   '/about/our-community',
   '/press',
   '/blog',

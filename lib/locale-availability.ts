@@ -35,6 +35,7 @@ const STATIC_LOCALIZED_PATHS = new Set([
   // Every published offer has zh/ms copy (lib/pricing.*.ts), and the page chrome is in all
   // three dictionaries, so the page is live in all three from the day it was built.
   '/offers',
+  '/about/our-community',
 ])
 
 export function pathExistsIn(locale: Locale, path: string): boolean {
@@ -62,6 +63,10 @@ export function pathExistsIn(locale: Locale, path: string): boolean {
   if (path === '/about/events') return true
   const eventSlug = path.match(/^\/about\/events\/([^/]+)$/)?.[1]
   if (eventSlug) return Boolean(scheduledEventBySlugFor(locale, eventSlug))
+
+  // Before practitioners for the same reason as events: `/about/our-community` would otherwise
+  // match the profile pattern. The copy is the `community` dictionary group, in all three locales.
+  if (path === '/about/our-community') return true
 
   const practitionerSlug = path.match(/^\/about\/([^/]+)$/)?.[1]
   if (practitionerSlug) return hasBioFor(locale, practitionerSlug)

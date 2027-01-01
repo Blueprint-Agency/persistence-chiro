@@ -428,6 +428,27 @@ const zh: Dictionary = {
     allEvents: '所有活动(即将举行与过往)',
     questionsAbout: (name) => `对${name}有疑问?`,
   },
+  community: {
+    metaTitle: '我们的社群 WhatsApp 群组',
+    metaDescription: '加入 Persistence Chiropractic 的 WhatsApp 社群,获取诊所公告、活动与健康讲座、特别优惠、患者福利和健康小贴士。',
+    heading: '我们的社群',
+    intro: '我们的社群是 Persistence Chiropractic Care 的官方 WhatsApp 群组。你可以在这里了解诊所的最新消息、活动、优惠和健康小贴士。',
+    shareEyebrow: '群组内容',
+    shareHeading: '我们会在社群分享什么',
+    shares: [
+      { title: '重要公告与诊所动态', body: '诊所的最新消息,以及营业时间调整等实用通知。' },
+      { title: '即将举行的活动、工作坊与健康讲座', body: '了解即将举行的工作坊和健康讲座,以及参加方式。' },
+      { title: '特别优惠、患者福利与赠品', body: '目前的优惠和配套,患者专属福利,以及不定期的赠品活动。' },
+      { title: '实用健康小贴士,支持你的健康旅程', body: '简单实用,日常就能用上的小贴士。' },
+    ],
+    joinEyebrow: '加入我们',
+    joinHeading: '加入我们的社群',
+    joinBody: '加入群组,随时了解诊所的活动、特别优惠和健康小贴士。',
+    joinScan: '用手机相机扫描二维码,或点击下方按钮加入。',
+    joinButton: '加入 WhatsApp 社群',
+    qrAlt: '加入 Persistence Chiropractic Care WhatsApp 社群的二维码',
+    qrCaption: '用手机相机扫描即可加入',
+  },
 }
 
 export default zh
